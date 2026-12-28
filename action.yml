@@ -1,0 +1,27 @@
+name: "Open Contract Verifier"
+description: "Compile closed ITU-T ASN.1 <-> ISO SMT-LIB v2 contracts, run Microsoft Z3 black-box topology & Deontic legal proofs, and verify WCAG 2.2 architecture diagrams."
+inputs:
+  subcommand:
+    description: "CLI subcommand and arguments passed to open-contract-verifier"
+    required: false
+    default: "check-all --contracts-dir contracts"
+  python-version:
+    description: "Python runtime version"
+    required: false
+    default: "3.12"
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+    - name: Install open-contract-verifier
+      shell: bash
+      run: |
+        python -m pip install --upgrade pip
+        python -m pip install "${{ github.action_path }}"
+    - name: Execute open-contract-verifier
+      shell: bash
+      run: |
+        open-contract-verifier ${{ inputs.subcommand }}

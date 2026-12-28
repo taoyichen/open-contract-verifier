@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="urn:open-research-perimeter:banned-entities-overlay:1.0"
+           xmlns:ov="urn:open-research-perimeter:banned-entities-overlay:1.0"
+           elementFormDefault="qualified">
+  <xs:element name="BannedEntitiesOverlay">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="BannedPrimaryEntity" minOccurs="1" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="AutonomousSystemNumber" type="xs:unsignedInt" minOccurs="0" maxOccurs="unbounded"/>
+              <xs:element name="Ipv4CidrPrefix" type="xs:token" minOccurs="0" maxOccurs="unbounded"/>
+              <xs:element name="Ipv6CidrPrefix" type="xs:token" minOccurs="0" maxOccurs="unbounded"/>
+              <xs:element name="BannedCrawlerUserAgent" type="xs:token" minOccurs="0" maxOccurs="unbounded"/>
+              <xs:element name="BannedModelOrPackageToken" type="xs:token" minOccurs="0" maxOccurs="unbounded"/>
+              <xs:element name="AcquiredOrAffiliatedEntity" minOccurs="0" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:attribute name="entityIdentifier" type="xs:NCName" use="required"/>
+                  <xs:attribute name="legalDisplayName" type="xs:string" use="required"/>
+                  <xs:attribute name="relationshipKind" type="xs:token" use="required"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+            <xs:attribute name="entityIdentifier" type="xs:NCName" use="required"/>
+            <xs:attribute name="legalDisplayName" type="xs:string" use="required"/>
+            <xs:attribute name="disqualificationReason" type="xs:string" use="required"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="CustomDeonticSmtlib2Assertion" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:simpleContent>
+              <xs:extension base="xs:string">
+                <xs:attribute name="assertionIdentifier" type="xs:NCName" use="required"/>
+              </xs:extension>
+            </xs:simpleContent>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="overlayVersion" type="xs:token" use="required"/>
+      <xs:attribute name="legalNoticeSafeHarborPaths" type="xs:string" use="required"/>
+      <xs:assert test="contains(string(@legalNoticeSafeHarborPaths), '/LEGAL_CONTRACT.md')
+                       and contains(string(@legalNoticeSafeHarborPaths), '/robots.txt')"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

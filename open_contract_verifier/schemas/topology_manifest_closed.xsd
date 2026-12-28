@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="urn:cell-tower:contract:system-topology:1.0"
+           xmlns:tp="urn:cell-tower:contract:system-topology:1.0"
+           elementFormDefault="qualified">
+  <xs:element name="SystemTopologyManifest">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="CompositeBlackBoxes">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="CompositeBlackBox" minOccurs="1" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:attribute name="compositeIdentifier" type="xs:NCName" use="required"/>
+                  <xs:attribute name="displayTitle" type="xs:string" use="required"/>
+                  <xs:attribute name="repositoryName" type="xs:token" use="required"/>
+                  <xs:attribute name="isAirGappedOffline" type="xs:boolean" use="optional" default="false"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="LeafBlackBoxes">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="LeafBlackBox" minOccurs="1" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="InitialSecret" type="xs:NCName" minOccurs="0" maxOccurs="unbounded"/>
+                    <xs:element name="ForbiddenSecret" type="xs:NCName" minOccurs="0" maxOccurs="unbounded"/>
+                  </xs:sequence>
+                  <xs:attribute name="nodeIdentifier" type="xs:NCName" use="required"/>
+                  <xs:attribute name="displayTitle" type="xs:string" use="required"/>
+                  <xs:attribute name="parentCompositeIdentifier" type="xs:NCName" use="required"/>
+                  <xs:attribute name="privilegeRing" type="xs:string" use="required"/>
+                  <xs:attribute name="swappableGroup" type="xs:NCName" use="optional"/>
+                  <xs:attribute name="isCryptoOriginClient" type="xs:boolean" use="optional" default="false"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="ContractEdges">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ContractEdge" minOccurs="1" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="OriginInjectedSecret" type="xs:NCName" minOccurs="0" maxOccurs="unbounded"/>
+                  </xs:sequence>
+                  <xs:attribute name="edgeIdentifier" type="xs:token" use="required"/>
+                  <xs:attribute name="sourceNode" type="xs:NCName" use="required"/>
+                  <xs:attribute name="targetNode" type="xs:NCName" use="required"/>
+                  <xs:attribute name="asn1ContractType" type="xs:NCName" use="required"/>
+                  <xs:attribute name="interactionMode" use="required">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:token">
+                        <xs:enumeration value="SYNC_BLOCKING_RPC"/>
+                        <xs:enumeration value="ASYNC_MESSAGE_OR_POLL"/>
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="ciphertextWrappedUnderKey" type="xs:NCName" use="optional"/>
+                  <xs:attribute name="senderRateUpperBoundCents" type="xs:nonNegativeInteger" use="optional" default="250"/>
+                  <xs:attribute name="receiverRateUpperBoundCents" type="xs:nonNegativeInteger" use="optional" default="250"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="topologyVersion" type="xs:token" use="required"/>
+      <xs:attribute name="asn1ModuleName" type="xs:NCName" use="required"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

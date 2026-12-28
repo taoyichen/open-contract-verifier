@@ -1,0 +1,45 @@
+name: Verify Closed Contracts, Z3 Proofs & Publish Readiness
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install open-contract-verifier and pytest
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[development]"
+
+      - name: Run pytest positive and adversarial negative proof suite
+        run: pytest -v
+
+      - name: Run complete Gate G_CONTRACT (G_CONTRACT.1 through G_CONTRACT.6) and diagram parity check
+        run: |
+          open-contract-verifier check-all \
+            --contracts-dir contracts \
+            --diagrams-dir docs/architecture \
+            --check-diagrams
+
+      - name: Run Gate G0 and Gate G_PUB publish-readiness & clean-history check
+        run: |
+          open-contract-verifier check-publish-readiness --repo-root .
+          python guards/verify_clean_repository_perimeter.py .
+
+      - name: Run gitleaks secret scan across full Git history
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

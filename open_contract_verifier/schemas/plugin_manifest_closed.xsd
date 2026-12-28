@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="urn:cell-tower:contract:plugin-manifest:1.0"
+           xmlns:pm="urn:cell-tower:contract:plugin-manifest:1.0"
+           elementFormDefault="qualified">
+  <xs:element name="PluginManifest">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="RegistersClosedContract" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:attribute name="contractUri" type="xs:anyURI" use="required"/>
+            <xs:attribute name="contractVersion" type="xs:token" use="required"/>
+            <xs:attribute name="asn1TypeName" type="xs:NCName" use="required"/>
+            <xs:attribute name="zeroOpenWildcardsVerified" type="xs:boolean" use="required"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="CapabilityGrant" minOccurs="1" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:attribute name="targetContractUri" type="xs:anyURI" use="required"/>
+            <xs:attribute name="targetContractVersion" type="xs:token" use="required"/>
+            <xs:attribute name="accessMode" use="required">
+              <xs:simpleType>
+                <xs:restriction base="xs:token">
+                  <xs:enumeration value="read_only"/>
+                  <xs:enumeration value="read_and_write"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="pluginIdentifier" type="xs:token" use="required"/>
+      <xs:attribute name="executionTier" use="required">
+        <xs:simpleType>
+          <xs:restriction base="xs:token">
+            <xs:enumeration value="tier1_declarative_zero_ram"/>
+            <xs:enumeration value="tier2_polyglot_unix_socket"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="requestsRawDatabaseUrl" type="xs:boolean" use="required"/>
+      <xs:attribute name="permitsOpenWildcardFields" type="xs:boolean" use="required"/>
+      <xs:attribute name="wcag22AccessibleLabelsComplete" type="xs:boolean" use="required"/>
+
+      <xs:assert test="xs:boolean(string(@requestsRawDatabaseUrl)) eq false()
+                       and xs:boolean(string(@permitsOpenWildcardFields)) eq false()
+                       and xs:boolean(string(@wcag22AccessibleLabelsComplete)) eq true()"/>
+      <xs:assert test="every $registered in pm:RegistersClosedContract
+                       satisfies xs:boolean(string($registered/@zeroOpenWildcardsVerified)) eq true()"/>
+      <xs:assert test="every $grant in pm:CapabilityGrant
+                       satisfies not(contains(lower-case(string($grant/@targetContractUri)), ':vault:'))"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

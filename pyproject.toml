@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "open-contract-verifier"
+version = "1.0.0"
+description = "Formal closed-contract compiler (ITU-T ASN.1 <-> ISO SMT-LIB v2), Z3 black-box topology & Deontic legal prover, and WCAG 2.2 accessible multi-layer diagram generator"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+dependencies = [
+    "asn1tools>=0.169.0",
+    "lxml>=5.3.0",
+    "networkx>=3.3",
+    "xmlschema>=3.4.0",
+    "z3-solver>=4.13.0",
+]
+
+[project.optional-dependencies]
+development = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+open-contract-verifier = "open_contract_verifier.command_line_interface:run_command_line_interface"
+
+[tool.setuptools.packages.find]
+include = ["open_contract_verifier*"]
+
+[tool.setuptools.package-data]
+open_contract_verifier = ["schemas/*.xsd"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

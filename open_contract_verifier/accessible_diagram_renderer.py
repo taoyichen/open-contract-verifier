@@ -1,0 +1,449 @@
+"""Deterministic L0/L1/L2 Mermaid, WCAG 2.2 AA/AAA accessible SVG, and screen-reader HTML adjacency table renderer."""
+
+from __future__ import annotations
+
+import html
+from pathlib import Path
+from typing import Any
+
+from open_contract_verifier.closed_contract_compiler import (
+    ClosedContractViolationError,
+    CompiledClosedAsn1Specification,
+)
+from open_contract_verifier.hierarchical_topology_prover import (
+    ContractWiredEdgeDefinition,
+    LeafBlackBoxDefinition,
+    ParsedTopologyManifest,
+    load_and_validate_topology_manifest,
+)
+
+
+def _sanitize_mermaid_label(raw_text: str) -> str:
+    return raw_text.replace('"', "'").replace("<", "(").replace(">", ")")
+
+
+def _render_accessible_box_list_svg(
+    diagram_identifier: str,
+    diagram_title: str,
+    diagram_description: str,
+    boxes: list[tuple[str, str, str]],
+    edge_summaries: list[str],
+) -> str:
+    """
+    Renders a deterministic, high-contrast WCAG 2.2 AAA (`>= 12:1` contrast) vector SVG
+    with `role="img"`, `aria-labelledby`, `aria-describedby`, `<title>`, and `<desc>`.
+    """
+    box_height = 68
+    box_gap = 16
+    header_height = 92
+    edge_section_height = max(80, 32 + 24 * len(edge_summaries))
+    total_height = header_height + len(boxes) * (box_height + box_gap) + edge_section_height + 32
+    svg_width = 980
+
+    title_id = f"svg-title-{diagram_identifier}"
+    description_id = f"svg-description-{diagram_identifier}"
+
+    svg_lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        (
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {svg_width} {total_height}" '
+            f'width="{svg_width}" height="{total_height}" role="img" '
+            f'aria-labelledby="{title_id}" aria-describedby="{description_id}">'
+        ),
+        f'  <title id="{title_id}">{html.escape(diagram_title)}</title>',
+        f'  <desc id="{description_id}">{html.escape(diagram_description)}</desc>',
+        f'  <rect x="0" y="0" width="{svg_width}" height="{total_height}" fill="#0B132B"/>',
+        (
+            f'  <text x="28" y="42" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" '
+            f'font-size="22" font-weight="700">{html.escape(diagram_title)}</text>'
+        ),
+        (
+            f'  <text x="28" y="70" fill="#E0FBFC" font-family="system-ui, -apple-system, sans-serif" '
+            f'font-size="14">{html.escape(diagram_description)}</text>'
+        ),
+    ]
+
+    current_y = header_height
+    for box_identifier, primary_label, secondary_label in boxes:
+        svg_lines.extend(
+            [
+                (
+                    f'  <rect x="28" y="{current_y}" width="{svg_width - 56}" height="{box_height}" '
+                    f'rx="8" ry="8" fill="#1C2541" stroke="#6FFFE9" stroke-width="2"/>'
+                ),
+                (
+                    f'  <text x="46" y="{current_y + 28}" fill="#FFFFFF" '
+                    f'font-family="monospace" font-size="15" font-weight="700">'
+                    f'{html.escape(box_identifier)} — {html.escape(primary_label)}</text>'
+                ),
+                (
+                    f'  <text x="46" y="{current_y + 52}" fill="#E0FBFC" '
+                    f'font-family="system-ui, -apple-system, sans-serif" font-size="13">'
+                    f'{html.escape(secondary_label)}</text>'
+                ),
+            ]
+        )
+        current_y += box_height + box_gap
+
+    current_y += 12
+    svg_lines.append(
+        f'  <text x="28" y="{current_y}" fill="#6FFFE9" font-family="system-ui, -apple-system, sans-serif" '
+        f'font-size="16" font-weight="700">Verified Closed-Contract Wires (AST Shannon Bit Capacities)</text>'
+    )
+    current_y += 26
+    for edge_summary in edge_summaries:
+        svg_lines.append(
+            f'  <text x="36" y="{current_y}" fill="#FFFFFF" font-family="monospace" font-size="13">'
+            f'{html.escape(edge_summary)}</text>'
+        )
+        current_y += 24
+
+    svg_lines.append("</svg>\n")
+    return "\n".join(svg_lines)
+
+
+def _build_level1_quotient_mermaid(
+    manifest: ParsedTopologyManifest,
+    shannon_bits: dict[str, float],
+) -> tuple[str, list[tuple[str, str, str]], list[str]]:
+    lines = ["flowchart TB"]
+    svg_boxes: list[tuple[str, str, str]] = []
+    for composite_id, composite_box in manifest.composites_by_identifier.items():
+        member_count = sum(
+            1
+            for leaf in manifest.leaves_by_identifier.values()
+            if leaf.parent_composite_identifier == composite_id
+        )
+        clean_title = _sanitize_mermaid_label(composite_box.display_title)
+        lines.append(f'  {composite_id}["{clean_title} ({member_count} L2 Black Boxes)"]')
+        svg_boxes.append(
+            (
+                composite_id,
+                composite_box.display_title,
+                f"Repository: {composite_box.repository_name} · Internal L2 Black Boxes: {member_count}",
+            )
+        )
+
+    grouped_cross_edges: dict[tuple[str, str], list[str]] = {}
+    for call_edge in manifest.call_edges:
+        source_comp = manifest.leaves_by_identifier[call_edge.source_node].parent_composite_identifier
+        target_comp = manifest.leaves_by_identifier[call_edge.target_node].parent_composite_identifier
+        if source_comp != target_comp:
+            bits = shannon_bits[call_edge.asn1_contract_type]
+            label = f"{call_edge.asn1_contract_type} ({bits:.1f}b)"
+            bucket = grouped_cross_edges.setdefault((source_comp, target_comp), [])
+            if label not in bucket:
+                bucket.append(label)
+
+    edge_summaries: list[str] = []
+    for (source_comp, target_comp), contract_labels in sorted(grouped_cross_edges.items()):
+        joined_labels = " / ".join(contract_labels)
+        lines.append(f'  {source_comp} -->|"{joined_labels}"| {target_comp}')
+        edge_summaries.append(f"{source_comp} -> {target_comp} : {joined_labels}")
+
+    return "\n".join(lines) + "\n", svg_boxes, edge_summaries
+
+
+def _build_subgraph_zoom_mermaid(
+    manifest: ParsedTopologyManifest,
+    shannon_bits: dict[str, float],
+    target_composites: set[str],
+    subgraph_heading: str,
+) -> tuple[str, list[tuple[str, str, str]], list[str]]:
+    selected_nodes = {
+        node_id
+        for node_id, leaf in manifest.leaves_by_identifier.items()
+        if leaf.parent_composite_identifier in target_composites
+    }
+    relevant_edges: list[ContractWiredEdgeDefinition] = [
+        edge_item
+        for edge_item in manifest.call_edges
+        if edge_item.source_node in selected_nodes or edge_item.target_node in selected_nodes
+    ]
+    touched_nodes = set(selected_nodes)
+    for edge_item in relevant_edges:
+        touched_nodes.add(edge_item.source_node)
+        touched_nodes.add(edge_item.target_node)
+
+    lines = ["flowchart TB", f'  subgraph ZoomedView["{_sanitize_mermaid_label(subgraph_heading)}"]']
+    svg_boxes: list[tuple[str, str, str]] = []
+    for node_id in sorted(selected_nodes):
+        leaf: LeafBlackBoxDefinition = manifest.leaves_by_identifier[node_id]
+        lines.append(f'    {node_id}["{_sanitize_mermaid_label(leaf.display_title)}"]')
+        svg_boxes.append(
+            (
+                node_id,
+                leaf.display_title,
+                f"Privilege Ring: {leaf.privilege_ring} · Swappable Group: {leaf.swappable_group or 'fixed'}",
+            )
+        )
+    lines.append("  end")
+
+    for external_id in sorted(touched_nodes - selected_nodes):
+        ext_leaf = manifest.leaves_by_identifier[external_id]
+        lines.append(f'  {external_id}["External Boundary: {_sanitize_mermaid_label(ext_leaf.display_title)}"]')
+
+    edge_summaries: list[str] = []
+    for edge_item in relevant_edges:
+        bits = shannon_bits[edge_item.asn1_contract_type]
+        arrow = "<-->" if edge_item.interaction_mode == "SYNC_BLOCKING_RPC" else "-->"
+        cipher_note = f" [Sealed:{edge_item.ciphertext_wrapped_under_key}]" if edge_item.ciphertext_wrapped_under_key else ""
+        label = f"{edge_item.asn1_contract_type} ({bits:.1f} bits){cipher_note}"
+        lines.append(f'  {edge_item.source_node} {arrow}|"{label}"| {edge_item.target_node}')
+        edge_summaries.append(f"{edge_item.source_node} {arrow} {edge_item.target_node} : {label}")
+
+    return "\n".join(lines) + "\n", svg_boxes, edge_summaries
+
+
+def _build_accessible_html_and_markdown_tables(
+    manifest: ParsedTopologyManifest,
+    shannon_bits: dict[str, float],
+) -> tuple[str, list[str]]:
+    incoming_by_node: dict[str, list[str]] = {node_id: [] for node_id in manifest.leaves_by_identifier}
+    outgoing_by_node: dict[str, list[str]] = {node_id: [] for node_id in manifest.leaves_by_identifier}
+    for edge_item in manifest.call_edges:
+        bits = shannon_bits[edge_item.asn1_contract_type]
+        tag = f"{edge_item.asn1_contract_type} ({bits:.1f}b)"
+        if tag not in outgoing_by_node[edge_item.source_node]:
+            outgoing_by_node[edge_item.source_node].append(tag)
+        if tag not in incoming_by_node[edge_item.target_node]:
+            incoming_by_node[edge_item.target_node].append(tag)
+
+    markdown_table_lines = [
+        "| Black-Box Node Identifier | Parent `L1` Composite | Swappable Group | Privilege Ring | Accepted Closed Input Contracts | Emitted Closed Output Contracts | Forbidden Secrets (`Z3` Proven `UNSAT`) |",
+        "| :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
+    ]
+    html_rows: list[str] = []
+
+    for node_id in sorted(manifest.leaves_by_identifier.keys()):
+        leaf = manifest.leaves_by_identifier[node_id]
+        accepted_text = ", ".join(incoming_by_node[node_id]) or "—"
+        emitted_text = ", ".join(outgoing_by_node[node_id]) or "—"
+        forbidden_text = ", ".join(sorted(leaf.forbidden_secrets)) or "—"
+        swap_text = leaf.swappable_group or "—"
+
+        markdown_table_lines.append(
+            f"| `{node_id}` | `{leaf.parent_composite_identifier}` | `{swap_text}` | "
+            f"{leaf.privilege_ring} | `{accepted_text}` | `{emitted_text}` | `{forbidden_text}` |"
+        )
+        html_rows.append(
+            "        <tr>"
+            f'<th scope="row"><code>{html.escape(node_id)}</code></th>'
+            f"<td><code>{html.escape(leaf.parent_composite_identifier)}</code></td>"
+            f"<td><code>{html.escape(swap_text)}</code></td>"
+            f"<td>{html.escape(leaf.privilege_ring)}</td>"
+            f"<td><code>{html.escape(accepted_text)}</code></td>"
+            f"<td><code>{html.escape(emitted_text)}</code></td>"
+            f"<td><code>{html.escape(forbidden_text)}</code></td>"
+            "</tr>"
+        )
+
+    accessible_html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verified 35-Node Closed-Contract Black-Box Port Adjacency Matrix</title>
+  <style>
+    :root {{
+      color-scheme: light dark;
+    }}
+    body {{
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0B132B;
+      color: #FFFFFF;
+      line-height: 1.5;
+      margin: 0;
+      padding: 1.25rem;
+    }}
+    .skip-link {{
+      display: inline-flex;
+      align-items: center;
+      min-width: 48px;
+      min-height: 48px;
+      padding: 0.5rem 1rem;
+      background: #6FFFE9;
+      color: #0B132B;
+      font-weight: 700;
+      border-radius: 6px;
+      text-decoration: underline;
+    }}
+    .skip-link:focus-visible {{
+      outline: 3px solid #FFFFFF;
+      outline-offset: 3px;
+    }}
+    table {{
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }}
+    caption {{
+      text-align: left;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: #6FFFE9;
+    }}
+    th, td {{
+      border: 1px solid #5BC0BE;
+      padding: 0.65rem;
+      text-align: left;
+      vertical-align: top;
+    }}
+    thead th {{
+      background: #1C2541;
+      color: #FFFFFF;
+    }}
+  </style>
+</head>
+<body>
+  <header>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <h1>Verified Closed-Contract Black-Box Architecture &amp; Port Adjacency Matrix</h1>
+  </header>
+  <main id="main-content" tabindex="-1">
+    <section aria-labelledby="matrix-heading">
+      <h2 id="matrix-heading">Complete 35-Node Black-Box Port &amp; Secret-Isolation Table</h2>
+      <table>
+        <caption>Every L2 black-box node, its L1 composite shell, swappable equivalence class, closed ASN.1 input/output wires with AST-computed Shannon bit capacities, and Microsoft Z3-verified forbidden secret boundaries.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Black-Box Node Identifier</th>
+            <th scope="col">Parent L1 Composite</th>
+            <th scope="col">Swappable Group</th>
+            <th scope="col">Privilege Ring</th>
+            <th scope="col">Accepted Closed Input Contracts</th>
+            <th scope="col">Emitted Closed Output Contracts</th>
+            <th scope="col">Z3-Verified Forbidden Secrets</th>
+          </tr>
+        </thead>
+        <tbody>
+{chr(10).join(html_rows)}
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>
+"""
+    return accessible_html, markdown_table_lines
+
+
+def render_accessible_architecture_diagrams(
+    compiled_asn1: CompiledClosedAsn1Specification,
+    topology_xml_path: Path,
+    output_directory: Path,
+    check_existing_outputs: bool = False,
+) -> dict[str, Any]:
+    """
+    Deterministically compiles verified topology + ASN.1 contracts into L0/L1/L2 Mermaid,
+    WCAG 2.2 AA/AAA accessible `<svg role="img">` files, and screen-reader HTML/Markdown tables.
+    """
+    manifest = load_and_validate_topology_manifest(topology_xml_path)
+    shannon_bits = compiled_asn1.shannon_bit_capacity_by_type
+
+    l1_mermaid, l1_boxes, l1_edges = _build_level1_quotient_mermaid(manifest, shannon_bits)
+    tower_mermaid, tower_boxes, tower_edges = _build_subgraph_zoom_mermaid(
+        manifest,
+        shannon_bits,
+        {"L1_CellTowerAppliance", "L1_PluginEcosystem", "L1_SqlStorageSubsystem"},
+        "Level 2 Zoom-In: Cell-Tower Appliance, Zero-DDL Plugins & Swappable Nine-Table SQL Storage",
+    )
+    pod_mermaid, pod_boxes, pod_edges = _build_subgraph_zoom_mermaid(
+        manifest,
+        shannon_bits,
+        {"L1_GlassBoxAgentPod"},
+        "Level 2 Zoom-In: Repo 5 gemma4-harness (Fixed 9-Slot Non-Root UID 1000 Glass-Box GPU Agent Pod)",
+    )
+    accessible_html, markdown_table_lines = _build_accessible_html_and_markdown_tables(manifest, shannon_bits)
+
+    l1_svg = _render_accessible_box_list_svg(
+        "level1-constellation",
+        "Level 0 / Level 1 Global Black-Box Constellation & Quotient Shells",
+        f"Zoomed-out view of {len(manifest.composites_by_identifier)} composite black-box subsystems connected strictly by closed ITU-T ASN.1 contracts.",
+        l1_boxes,
+        l1_edges,
+    )
+    tower_svg = _render_accessible_box_list_svg(
+        "level2-cell-tower",
+        "Level 2 Zoom-In: Cell-Tower Appliance, Zero-DDL Plugins & Swappable SQL Storage",
+        "Internal L2 sub-graph showing T0..T6 Cell-Tower nodes, K1..K3 zero-DDL plugins, and S1A/S1B/S1C/S3 SQL storage engines.",
+        tower_boxes,
+        tower_edges,
+    )
+    pod_svg = _render_accessible_box_list_svg(
+        "level2-glass-box-pod",
+        "Level 2 Zoom-In: gemma4-harness Fixed 9-Slot Glass-Box GPU Agent Pod",
+        "Internal L2 sub-graph showing P1..P9B Pod black boxes with zero cloud billing keys, local WebCrypto CSR leaf signing, and disjoint P8/P9 MCP/search planes.",
+        pod_boxes,
+        pod_edges,
+    )
+
+    architecture_atlas_markdown = "\n".join(
+        [
+            "# Auto-Generated Multi-Layer (`L0 -> L1 -> L2`) Closed-Contract Architecture Atlas",
+            "",
+            "*Deterministically compiled by `open-contract-verifier render-diagrams` from verified `.asn` & topology XML (`0` manual edits, `WCAG 2.2 AA/AAA` screen-reader accessible).*",
+            "",
+            "## 1. `Level 0 / Level 1` — Zoomed-Out Composite Black-Box Constellation",
+            "",
+            "```mermaid",
+            l1_mermaid.strip(),
+            "```",
+            "",
+            "Accessible Vector Diagram: [level1_constellation.svg](level1_constellation.svg)",
+            "",
+            "## 2. `Level 2` Zoom-In #1 — Inside `gemma4-harness` (Fixed 9-Slot Non-Root Glass-Box GPU Agent Pod)",
+            "",
+            "```mermaid",
+            pod_mermaid.strip(),
+            "```",
+            "",
+            "Accessible Vector Diagram: [level2_glass_box_agent_pod.svg](level2_glass_box_agent_pod.svg)",
+            "",
+            "## 3. `Level 2` Zoom-In #2 — Inside Cell-Tower Appliance, Zero-DDL Plugins & Swappable SQL Storage",
+            "",
+            "```mermaid",
+            tower_mermaid.strip(),
+            "```",
+            "",
+            "Accessible Vector Diagram: [level2_cell_tower_plugins_storage.svg](level2_cell_tower_plugins_storage.svg)",
+            "",
+            "## 4. Screen-Reader-Accessible Complete 35-Node Port & Secret-Isolation Matrix",
+            "",
+            "Standalone HTML WCAG 2.2 Matrix: [accessible_port_adjacency_matrix.html](accessible_port_adjacency_matrix.html)",
+            "",
+            *markdown_table_lines,
+            "",
+        ]
+    )
+
+    rendered_files: dict[str, str] = {
+        "level1_constellation.mmd": l1_mermaid,
+        "level1_constellation.svg": l1_svg,
+        "level2_cell_tower_plugins_storage.mmd": tower_mermaid,
+        "level2_cell_tower_plugins_storage.svg": tower_svg,
+        "level2_glass_box_agent_pod.mmd": pod_mermaid,
+        "level2_glass_box_agent_pod.svg": pod_svg,
+        "accessible_port_adjacency_matrix.html": accessible_html,
+        "ARCHITECTURE_DIAGRAMS.md": architecture_atlas_markdown,
+    }
+
+    for relative_name, file_content in rendered_files.items():
+        target_path = output_directory / relative_name
+        if check_existing_outputs:
+            if not target_path.exists():
+                raise ClosedContractViolationError(f"Missing rendered diagram artifact: {target_path}")
+            if target_path.read_text(encoding="utf-8") != file_content:
+                raise ClosedContractViolationError(
+                    f"Diagram drift detected in {target_path}; re-run `open-contract-verifier render-diagrams`."
+                )
+        else:
+            target_path.parent.mkdir(parents=True, exist_ok=True)
+            target_path.write_text(file_content, encoding="utf-8")
+
+    return {
+        "output_directory": str(output_directory),
+        "rendered_file_count": len(rendered_files),
+        "rendered_files": sorted(rendered_files.keys()),
+    }
