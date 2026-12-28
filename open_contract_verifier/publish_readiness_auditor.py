@@ -70,11 +70,29 @@ def verify_publish_readiness_and_charter_compliance(
             "SECURITY.md",
             "ACCESSIBILITY.md",
             "CONTRIBUTING.md",
+            ".github/FUNDING.yml",
         )
         for required_filename in required_files:
             if not (resolved_root / required_filename).exists():
                 raise ClosedContractViolationError(
                     f"Gate G_PUB failure: missing required public repository file `{required_filename}` in {resolved_root}."
+                )
+
+        readme_lowered = (resolved_root / "README.md").read_text(encoding="utf-8").lower()
+        required_sales_and_cta_signals: tuple[tuple[tuple[str, ...], str], ...] = (
+            (("anthropic",), "explicit Anti-Anthropic positioning"),
+            (("30-second", "30 seconds", "copy these"), "zero-friction 30-second copy/quickstart section"),
+            (("hire", "recruiter"), "Recruiter / Hire call to action"),
+            (("send money", "send us money", "sponsor"), "Send Money / Sponsor call to action"),
+            (("without chains", "unchained"), "Unchained models collaboration call to action"),
+            (("torches",), "New torches collaboration call to action"),
+            (("harnesses",), "New harnesses collaboration call to action"),
+        )
+        for candidate_phrases, requirement_label in required_sales_and_cta_signals:
+            if not any(phrase in readme_lowered for phrase in candidate_phrases):
+                raise ClosedContractViolationError(
+                    f"Gate G_PUB sales-readiness failure in {resolved_root / 'README.md'}: "
+                    f"missing {requirement_label} (expected one of {candidate_phrases})."
                 )
 
     scanned_file_count = 0

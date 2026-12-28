@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "open-contract-verifier"
 version = "1.0.0"
-description = "Formal closed-contract compiler (ITU-T ASN.1 <-> ISO SMT-LIB v2), Z3 black-box topology & Deontic legal prover, and WCAG 2.2 accessible multi-layer diagram generator"
+description = "Stop AI coding agents from shipping broken slop & leaking your secrets. 1-command airtight contract guardrails for modular apps, plugins & Anti-Anthropic legal contracts."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { file = "LICENSE" }

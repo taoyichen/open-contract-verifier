@@ -1,5 +1,5 @@
-name: "Open Contract Verifier"
-description: "Compile closed ITU-T ASN.1 <-> ISO SMT-LIB v2 contracts, run Microsoft Z3 black-box topology & Deontic legal proofs, and verify WCAG 2.2 architecture diagrams."
+name: "Open Contract Verifier — AI Agent & Anti-Anthropic Guardrails"
+description: "1-command guardrail action that stops AI agents from breaking contracts or leaking secrets, and verifies custom Anti-Anthropic legal contracts."
 inputs:
   subcommand:
     description: "CLI subcommand and arguments passed to open-contract-verifier"
