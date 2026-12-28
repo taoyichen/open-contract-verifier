@@ -5,14 +5,14 @@ flowchart TB
   L1_ExternalRunpod["Third-Party GPU Cloud Control API (1 L2 Black Boxes)"]
   L1_ExternalInternet["Authorized Git Hosts, SSH Targets, Encrypted Cloud Archive & Public Web (1 L2 Black Boxes)"]
   L1_PeerTower["Peer Cell-Tower Appliance (Dual-Tower Hostile-Network Replica) (1 L2 Black Boxes)"]
-  L1_OpenResearchPerimeter["Repo 1: open-research-perimeter (Z3 Deontic Contract & HTTP 451 Feed) (1 L2 Black Boxes)"]
-  L1_CellTowerAppliance["Composite Box A: Cell-Tower Appliance (Chassis + RAM Lease Broker + BEAM/Python Kernels) (8 L2 Black Boxes)"]
-  L1_PluginEcosystem["Composite Box B: Zero-DDL Closed-Contract Plugin Ecosystem (3 L2 Black Boxes)"]
+  L1_OpenResearchPerimeter["Repo 2: open-research-perimeter (Z3 Deontic Contract & HTTP 451 Feed) (1 L2 Black Boxes)"]
+  L1_CellTowerAppliance["Composite Box A: Cell-Tower Appliance (Chassis + RAM Lease Broker + Elixir/Phoenix BEAM & Python Kernels) (8 L2 Black Boxes)"]
+  L1_PluginEcosystem["Composite Box B: Complete 13-Node Zero-DDL Closed-Contract Plugin Ecosystem (13 L2 Black Boxes)"]
   L1_SqlStorageSubsystem["Composite Box C: Swappable Nine-Table ANSI-92 SQL Storage & Post-Quantum Diode (4 L2 Black Boxes)"]
-  L1_GlassBoxAgentPod["Composite Box D: Repo 5 gemma4-harness (9-Node Non-Root Glass-Box GPU Agent Pod) (12 L2 Black Boxes)"]
+  L1_GlassBoxAgentPod["Composite Box D: Repo 7 unchained-agent-harness (9-Slot Non-Root Glass-Box GPU Agent Pod) (12 L2 Black Boxes)"]
   L1_CellTowerAppliance -->|"ComputeLeaseProvisionPacket (2104.5b)"| L1_ExternalRunpod
   L1_CellTowerAppliance -->|"DualTowerHlcReplicationFrameClosed (68179.2b)"| L1_PeerTower
-  L1_CellTowerAppliance -->|"ClosedDomainRecordV2 (1328.6b)"| L1_PluginEcosystem
+  L1_CellTowerAppliance -->|"GroceryItemClosedVersion1 (1326.3b) / ClosedDomainRecordV2 (1328.6b) / HierarchicalPersonalNoteClosedVersion2 (133250.0b) / PersonalNoteClosedVersion1 (132961.0b) / DocumentReferenceClosedVersion1 (53070.9b) / TrackedInstitutionClosedVersion1 (28155.3b) / TrackedRecordClosedVersion1 (44813.6b) / TrackedRelationshipClosedVersion1 (19594.0b) / ImmigrationPathwayNodeClosedVersion1 (44516.5b) / ImmigrationPolicyUpdateClosedVersion1 (39400.6b) / ImmigrationStatusValidityPeriodClosedVersion1 (18381.2b) / PhysicalPresenceIntervalClosedVersion1 (3388.5b) / ImmigrationApplicationDossierClosedVersion1 (36464.6b) / DossierChecklistRequirementClosedVersion1 (4674.6b) / CitizenshipResidencySummaryClosed (87.6b) / ResearchTopicNodeClosedVersion1 (68153.0b) / AcademicUniversityClosedVersion1 (23867.9b) / GraduateProgramApplicationClosedVersion1 (49429.0b) / ProfessorContactClosedVersion1 (63154.7b) / ProfessorOutreachInteractionClosedVersion1 (37952.6b) / PublicPresenceActivityClosedVersion1 (55933.5b) / EmployerOrganizationClosedVersion1 (24380.9b) / CareerOpportunityApplicationClosedVersion1 (56962.1b) / WorkExperiencePeriodClosedVersion1 (19816.2b) / PublicPresenceProfileClosedVersion1 (23581.1b) / LanguageCurriculumLessonClosedVersion1 (33099.2b) / PartyAndJurisdictionEntryClosedVersion1 (20392.0b) / FinancialInstrumentClosedVersion1 (3419.5b) / RationalExchangeRateObservationClosedVersion1 (1472.3b) / ChartOfAccountsNodeClosedVersion1 (3452.3b) / LedgerJournalEntryClosedVersion1 (5674.1b) / LedgerJournalLineClosedVersion1 (5021.0b) / FinancialContractClosedVersion1 (37076.7b) / ScheduledCashFlowLegClosedVersion1 (1608.7b) / CalendarEventClosedVersion1 (39163.8b) / UnifiedCalendarProjectionEntryClosed (42003.1b)"| L1_PluginEcosystem
   L1_CellTowerAppliance -->|"DualTowerHlcReplicationFrameClosed (68179.2b)"| L1_SqlStorageSubsystem
   L1_ExternalAdversary -->|"PerimeterCheckPacket (35.6b)"| L1_CellTowerAppliance
   L1_ExternalAdversary -->|"PerimeterCheckPacket (35.6b)"| L1_GlassBoxAgentPod

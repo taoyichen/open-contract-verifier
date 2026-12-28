@@ -244,11 +244,18 @@ def verify_hierarchical_black_box_topology(
         if not parent_composite.is_air_gapped_offline:
             online_call_graph.add_node(leaf_node.node_identifier)
     for call_edge in manifest.call_edges:
-        online_call_graph.add_edge(
-            call_edge.source_node,
-            call_edge.target_node,
-            contract=call_edge.asn1_contract_type,
-        )
+        if online_call_graph.has_edge(call_edge.source_node, call_edge.target_node):
+            existing_contracts: set[str] = set(
+                online_call_graph[call_edge.source_node][call_edge.target_node]["contracts"]
+            )
+            existing_contracts.add(call_edge.asn1_contract_type)
+            online_call_graph[call_edge.source_node][call_edge.target_node]["contracts"] = frozenset(existing_contracts)
+        else:
+            online_call_graph.add_edge(
+                call_edge.source_node,
+                call_edge.target_node,
+                contracts=frozenset({call_edge.asn1_contract_type}),
+            )
     if not networkx.is_weakly_connected(online_call_graph):
         raise ClosedContractViolationError("Online system topology graph contains disconnected island components!")
 
@@ -284,15 +291,27 @@ def verify_hierarchical_black_box_topology(
                 f"Illegal private-MCP-to-public-search exfiltration bridge (`P8 -> P9`): {dataflow_edge.edge_identifier}"
             )
 
-    # Cut-set survivability when all optional plugins (`optional_plugin`) are removed
+    # Cut-set survivability when any single optional plugin OR all optional plugins (`optional_plugin`) are unplugged
+    optional_plugin_node_identifiers = [
+        leaf_node.node_identifier
+        for leaf_node in manifest.leaves_by_identifier.values()
+        if leaf_node.swappable_group == "optional_plugin" and leaf_node.node_identifier in online_call_graph
+    ]
+    for single_plugin_identifier in optional_plugin_node_identifiers:
+        graph_without_single_plugin = online_call_graph.copy()
+        graph_without_single_plugin.remove_node(single_plugin_identifier)
+        if not networkx.is_weakly_connected(graph_without_single_plugin):
+            raise ClosedContractViolationError(
+                f"Unplugging single optional plugin `{single_plugin_identifier}` disconnected the system topology!"
+            )
+
     graph_without_optional_plugins = online_call_graph.copy()
-    for leaf_node in manifest.leaves_by_identifier.values():
-        if leaf_node.swappable_group == "optional_plugin" and leaf_node.node_identifier in graph_without_optional_plugins:
-            graph_without_optional_plugins.remove_node(leaf_node.node_identifier)
+    for optional_identifier in optional_plugin_node_identifiers:
+        graph_without_optional_plugins.remove_node(optional_identifier)
     if not networkx.is_weakly_connected(graph_without_optional_plugins):
         raise ClosedContractViolationError("Removing optional plugins disconnected the core Cell-Tower topology!")
 
-    # Liskov port-signature equivalence across every swappable black-box group
+    # Liskov port-signature equivalence across every swappable black-box group (checking all parallel contract wires)
     swappable_groups: dict[str, list[str]] = {}
     for leaf_node in manifest.leaves_by_identifier.values():
         if leaf_node.swappable_group and leaf_node.swappable_group != "optional_plugin":
@@ -301,20 +320,20 @@ def verify_hierarchical_black_box_topology(
     for group_name, group_members in swappable_groups.items():
         reference_member = group_members[0]
         reference_incoming = {
-            (predecessor, online_call_graph[predecessor][reference_member]["contract"])
+            (predecessor, online_call_graph[predecessor][reference_member]["contracts"])
             for predecessor in online_call_graph.predecessors(reference_member)
         }
         reference_outgoing = {
-            (successor, online_call_graph[reference_member][successor]["contract"])
+            (successor, online_call_graph[reference_member][successor]["contracts"])
             for successor in online_call_graph.successors(reference_member)
         }
         for candidate_member in group_members[1:]:
             candidate_incoming = {
-                (predecessor, online_call_graph[predecessor][candidate_member]["contract"])
+                (predecessor, online_call_graph[predecessor][candidate_member]["contracts"])
                 for predecessor in online_call_graph.predecessors(candidate_member)
             }
             candidate_outgoing = {
-                (successor, online_call_graph[candidate_member][successor]["contract"])
+                (successor, online_call_graph[candidate_member][successor]["contracts"])
                 for successor in online_call_graph.successors(candidate_member)
             }
             if candidate_incoming != reference_incoming or candidate_outgoing != reference_outgoing:
@@ -517,6 +536,7 @@ def verify_plugin_manifest_and_contracts(
     plugin_manifest_xml_path: Path,
     asn1_contract_path: Path | None = None,
     lens_smtlib2_paths: list[Path] | None = None,
+    precompiled_asn1: CompiledClosedAsn1Specification | None = None,
 ) -> dict[str, Any]:
     """
     Self-service verifier (`open-contract-verifier check-plugin`) for plugin authors:
@@ -542,14 +562,16 @@ def verify_plugin_manifest_and_contracts(
     execution_tier = str(root_element.attrib["executionTier"])
 
     compiled_asn1_summary: dict[str, Any] | None = None
-    if asn1_contract_path is not None:
+    compiled_spec = precompiled_asn1
+    if compiled_spec is None and asn1_contract_path is not None:
         compiled_spec = compile_closed_asn1_specification(asn1_contract_path.read_text(encoding="utf-8"))
+    if compiled_spec is not None:
         for registered_node in root_element.xpath("pm:RegistersClosedContract", namespaces=namespace_map):
             declared_type_name = str(registered_node.attrib["asn1TypeName"])
             if declared_type_name not in compiled_spec.shannon_bit_capacity_by_type:
                 raise ClosedContractViolationError(
                     f"Plugin `{plugin_identifier}` registers ASN.1 type `{declared_type_name}` "
-                    f"not present in {asn1_contract_path.name}."
+                    f"not present in compiled ASN.1 module `{compiled_spec.module_name}`."
                 )
         compiled_asn1_summary = {
             "module_name": compiled_spec.module_name,

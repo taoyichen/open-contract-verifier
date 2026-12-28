@@ -40,13 +40,14 @@ def test_complete_reference_system_passes_all_subgates(tmp_path: Path) -> None:
     assert (diagrams_output / "level1_constellation.svg").exists()
     assert (diagrams_output / "level2_glass_box_agent_pod.svg").exists()
     assert (diagrams_output / "level2_cell_tower_plugins_storage.svg").exists()
+    assert (diagrams_output / "level2_plugin_ecosystem_contracts.svg").exists()
     assert (diagrams_output / "accessible_port_adjacency_matrix.html").exists()
 
     # Verify `--check` mode succeeds with zero drift
     compiled_spec = compile_closed_asn1_specification(
         (CONTRACTS_DIRECTORY / "MainframeClosedSystemContracts.asn").read_text(encoding="utf-8")
     )
-    assert compiled_spec.total_types_compiled == 32
+    assert compiled_spec.total_types_compiled == 92
     render_accessible_architecture_diagrams(
         compiled_spec,
         CONTRACTS_DIRECTORY / "system_topology_35_nodes.xml",
@@ -124,7 +125,26 @@ def test_canonical_bijection_blocks_trailing_bytes_and_unknown_keys() -> None:
 def test_bidirectional_lens_prover_catches_vacuous_premises_and_broken_getput() -> None:
     lens_files = sorted((CONTRACTS_DIRECTORY / "lenses").glob("*.smt2"))
     report = verify_bidirectional_lenses_and_projections(lens_files)
-    assert report["total_lenses_and_projections_proven"] == 2
+    assert report["total_lenses_and_projections_proven"] == 4
+
+    theory_files = sorted((CONTRACTS_DIRECTORY / "theories").glob("*.smt2"))
+    theory_report = verify_bidirectional_lenses_and_projections(theory_files)
+    assert theory_report["total_lenses_and_projections_proven"] == 8
+
+    compiled_spec = compile_closed_asn1_specification(
+        (CONTRACTS_DIRECTORY / "MainframeClosedSystemContracts.asn").read_text(encoding="utf-8")
+    )
+    plugin_manifests = sorted((CONTRACTS_DIRECTORY / "plugins").glob("*.xml"))
+    assert len(plugin_manifests) == 11
+    for manifest_file in plugin_manifests:
+        manifest_report = verify_plugin_manifest_and_contracts(
+            manifest_file,
+            precompiled_asn1=compiled_spec,
+        )
+        assert manifest_report["requests_raw_database_url"] is False
+        assert manifest_report["permits_open_wildcard_fields"] is False
+        assert manifest_report["wcag22_accessible_labels_complete"] is True
+        assert manifest_report["zero_vault_uri_grants"] is True
 
     vacuous_smt2 = """
     (set-logic ALL)
@@ -187,6 +207,34 @@ def test_topology_prover_catches_deadlock_cycle_key_leak_and_p8_p9_bridge(tmp_pa
     p8_p9_path.write_text(p8_p9_bridge_xml, encoding="utf-8")
     with pytest.raises(ClosedContractViolationError, match="P8 -> P9"):
         verify_hierarchical_black_box_topology(compiled_spec, p8_p9_path)
+
+    # 4. Inject illegal direct `Plugin -> Plugin` bypass (`K7 -> K13` bypassing Data Broker `T5`) -> caught immediately!
+    plugin_bypass_xml = base_topology_xml.replace(
+        "</ContractEdges>",
+        '  <ContractEdge edgeIdentifier="IllegalPluginToPluginBypass" '
+        'sourceNode="K7_Plugin_ImmigrationAndPhysicalPresence" '
+        'targetNode="K13_Plugin_UnifiedCalendarAndIcsAlerts" '
+        'asn1ContractType="UnifiedCalendarProjectionEntryClosed" '
+        'interactionMode="SYNC_BLOCKING_RPC"/>\n  </ContractEdges>',
+    )
+    plugin_bypass_path = tmp_path / "plugin_bypass.xml"
+    plugin_bypass_path.write_text(plugin_bypass_xml, encoding="utf-8")
+    with pytest.raises(ClosedContractViolationError, match="Plugin -> Plugin"):
+        verify_hierarchical_black_box_topology(compiled_spec, plugin_bypass_path)
+
+    # 5. Inject illegal direct `Plugin -> SQL` bypass (`K12 -> S1A` bypassing Data Broker `T5`) -> caught immediately!
+    sql_bypass_xml = base_topology_xml.replace(
+        "</ContractEdges>",
+        '  <ContractEdge edgeIdentifier="IllegalPluginToSqlBypass" '
+        'sourceNode="K12_Plugin_DoubleEntryFinancialLedger" '
+        'targetNode="S1A_SqlEngine_PostgreSQL19" '
+        'asn1ContractType="LedgerJournalEntryClosedVersion1" '
+        'interactionMode="SYNC_BLOCKING_RPC"/>\n  </ContractEdges>',
+    )
+    sql_bypass_path = tmp_path / "sql_bypass.xml"
+    sql_bypass_path.write_text(sql_bypass_xml, encoding="utf-8")
+    with pytest.raises(ClosedContractViolationError, match="Plugin -> SQL"):
+        verify_hierarchical_black_box_topology(compiled_spec, sql_bypass_path)
 
 
 def test_plugin_verifier_rejects_database_url_wildcards_and_vault_uris(tmp_path: Path) -> None:

@@ -12,14 +12,14 @@ flowchart TB
   L1_ExternalRunpod["Third-Party GPU Cloud Control API (1 L2 Black Boxes)"]
   L1_ExternalInternet["Authorized Git Hosts, SSH Targets, Encrypted Cloud Archive & Public Web (1 L2 Black Boxes)"]
   L1_PeerTower["Peer Cell-Tower Appliance (Dual-Tower Hostile-Network Replica) (1 L2 Black Boxes)"]
-  L1_OpenResearchPerimeter["Repo 1: open-research-perimeter (Z3 Deontic Contract & HTTP 451 Feed) (1 L2 Black Boxes)"]
-  L1_CellTowerAppliance["Composite Box A: Cell-Tower Appliance (Chassis + RAM Lease Broker + BEAM/Python Kernels) (8 L2 Black Boxes)"]
-  L1_PluginEcosystem["Composite Box B: Zero-DDL Closed-Contract Plugin Ecosystem (3 L2 Black Boxes)"]
+  L1_OpenResearchPerimeter["Repo 2: open-research-perimeter (Z3 Deontic Contract & HTTP 451 Feed) (1 L2 Black Boxes)"]
+  L1_CellTowerAppliance["Composite Box A: Cell-Tower Appliance (Chassis + RAM Lease Broker + Elixir/Phoenix BEAM & Python Kernels) (8 L2 Black Boxes)"]
+  L1_PluginEcosystem["Composite Box B: Complete 13-Node Zero-DDL Closed-Contract Plugin Ecosystem (13 L2 Black Boxes)"]
   L1_SqlStorageSubsystem["Composite Box C: Swappable Nine-Table ANSI-92 SQL Storage & Post-Quantum Diode (4 L2 Black Boxes)"]
-  L1_GlassBoxAgentPod["Composite Box D: Repo 5 gemma4-harness (9-Node Non-Root Glass-Box GPU Agent Pod) (12 L2 Black Boxes)"]
+  L1_GlassBoxAgentPod["Composite Box D: Repo 7 unchained-agent-harness (9-Slot Non-Root Glass-Box GPU Agent Pod) (12 L2 Black Boxes)"]
   L1_CellTowerAppliance -->|"ComputeLeaseProvisionPacket (2104.5b)"| L1_ExternalRunpod
   L1_CellTowerAppliance -->|"DualTowerHlcReplicationFrameClosed (68179.2b)"| L1_PeerTower
-  L1_CellTowerAppliance -->|"ClosedDomainRecordV2 (1328.6b)"| L1_PluginEcosystem
+  L1_CellTowerAppliance -->|"GroceryItemClosedVersion1 (1326.3b) / ClosedDomainRecordV2 (1328.6b) / HierarchicalPersonalNoteClosedVersion2 (133250.0b) / PersonalNoteClosedVersion1 (132961.0b) / DocumentReferenceClosedVersion1 (53070.9b) / TrackedInstitutionClosedVersion1 (28155.3b) / TrackedRecordClosedVersion1 (44813.6b) / TrackedRelationshipClosedVersion1 (19594.0b) / ImmigrationPathwayNodeClosedVersion1 (44516.5b) / ImmigrationPolicyUpdateClosedVersion1 (39400.6b) / ImmigrationStatusValidityPeriodClosedVersion1 (18381.2b) / PhysicalPresenceIntervalClosedVersion1 (3388.5b) / ImmigrationApplicationDossierClosedVersion1 (36464.6b) / DossierChecklistRequirementClosedVersion1 (4674.6b) / CitizenshipResidencySummaryClosed (87.6b) / ResearchTopicNodeClosedVersion1 (68153.0b) / AcademicUniversityClosedVersion1 (23867.9b) / GraduateProgramApplicationClosedVersion1 (49429.0b) / ProfessorContactClosedVersion1 (63154.7b) / ProfessorOutreachInteractionClosedVersion1 (37952.6b) / PublicPresenceActivityClosedVersion1 (55933.5b) / EmployerOrganizationClosedVersion1 (24380.9b) / CareerOpportunityApplicationClosedVersion1 (56962.1b) / WorkExperiencePeriodClosedVersion1 (19816.2b) / PublicPresenceProfileClosedVersion1 (23581.1b) / LanguageCurriculumLessonClosedVersion1 (33099.2b) / PartyAndJurisdictionEntryClosedVersion1 (20392.0b) / FinancialInstrumentClosedVersion1 (3419.5b) / RationalExchangeRateObservationClosedVersion1 (1472.3b) / ChartOfAccountsNodeClosedVersion1 (3452.3b) / LedgerJournalEntryClosedVersion1 (5674.1b) / LedgerJournalLineClosedVersion1 (5021.0b) / FinancialContractClosedVersion1 (37076.7b) / ScheduledCashFlowLegClosedVersion1 (1608.7b) / CalendarEventClosedVersion1 (39163.8b) / UnifiedCalendarProjectionEntryClosed (42003.1b)"| L1_PluginEcosystem
   L1_CellTowerAppliance -->|"DualTowerHlcReplicationFrameClosed (68179.2b)"| L1_SqlStorageSubsystem
   L1_ExternalAdversary -->|"PerimeterCheckPacket (35.6b)"| L1_CellTowerAppliance
   L1_ExternalAdversary -->|"PerimeterCheckPacket (35.6b)"| L1_GlassBoxAgentPod
@@ -38,11 +38,11 @@ flowchart TB
 
 Accessible Vector Diagram: [level1_constellation.svg](level1_constellation.svg)
 
-## 2. `Level 2` Zoom-In #1 — Inside `gemma4-harness` (Fixed 9-Slot Non-Root Glass-Box GPU Agent Pod)
+## 2. `Level 2` Zoom-In #1 — Inside `unchained-agent-harness` (Fixed 9-Slot Non-Root UID 1000 Glass-Box GPU Agent Pod)
 
 ```mermaid
 flowchart TB
-  subgraph ZoomedView["Level 2 Zoom-In: Repo 5 gemma4-harness (Fixed 9-Slot Non-Root UID 1000 Glass-Box GPU Agent Pod)"]
+  subgraph ZoomedView["Level 2 Zoom-In: unchained-agent-harness (Fixed 9-Slot Non-Root UID 1000 Glass-Box GPU Agent Pod)"]
     P1_PodCsrAndRamTlsKeygen["P1: Ephemeral RAM ECDSA P-256 TLS Keygen & Public PKCS#10 CSR Emitter"]
     P2_PodMutualTlsAndHttp451Nginx["P2: Pod Mutual TLS 1.3 (:8443 444 Raw Drop) & HTTP 451 Edge Proxy"]
     P3_DirectMtlsWorkloadSecretBroker["P3: Direct Mutual TLS RAM Secret Broker (/dev/shm 0600 ssh-agent & Host-Pinned Proxy)"]
@@ -61,7 +61,7 @@ flowchart TB
   EXT_Git_Ssh_CloudDrive_Web["External Boundary: External Git Hosts, SSH Servers, Encrypted Cloud Backup & Public Web"]
   EXT_RunpodCloudApi["External Boundary: GPU Cloud Provider Control Plane API"]
   R1_LegalRuleMlAndOverlayFeed["External Boundary: R1: Verified Deontic Legal & Banned-Entity HTTP 451 Rule Feed"]
-  T3_ComputeLeaseBroker_RamOnly["External Boundary: T3: Isolated RAM-Only Compute Lease Broker (0 SQL Edges, 0 Plugin Edges, 0 TLS Keys)"]
+  T3_ComputeLeaseBroker_RamOnly["External Boundary: T3: Isolated RAM-Only Compute Lease & Emergency Wind-Down Broker (0 SQL Edges, 0 Plugin Edges)"]
   R1_LegalRuleMlAndOverlayFeed -->|"PerimeterCheckPacket (35.6 bits)"| P2_PodMutualTlsAndHttp451Nginx
   EXT_ExcludedCrawler_Anthropic <-->|"PerimeterCheckPacket (35.6 bits)"| P2_PodMutualTlsAndHttp451Nginx
   P1_PodCsrAndRamTlsKeygen -->|"PodPublicPkcs10CsrPacket (1056.0 bits)"| EXT_ClientBrowser_PasskeyOrigin
@@ -107,10 +107,20 @@ Accessible Vector Diagram: [level2_glass_box_agent_pod.svg](level2_glass_box_age
 
 ```mermaid
 flowchart TB
-  subgraph ZoomedView["Level 2 Zoom-In: Cell-Tower Appliance, Zero-DDL Plugins & Swappable Nine-Table SQL Storage"]
-    K1_Tier1DeclarativePlugin_V1["K1: Tier-1 Declarative Closed-Contract Plugin (0 MB RAM, Version 1 via Lens)"]
-    K2_Tier2PolyglotSocketPlugin_V2["K2: Tier-2 Sandboxed Polyglot Unix-Socket Plugin (ASN.1 DER + 5s Circuit Breaker)"]
-    K3_DormantCollectionVaultViewer["K3: Dormant Closed-Record Collection Vault (/data/ Zero-Plugin Fallback UI)"]
+  subgraph ZoomedView["Level 2 Zoom-In: Cell-Tower Appliance (Elixir/Phoenix BEAM and Python), 13 Zero-DDL Plugins & Swappable SQL Storage"]
+    K10_Plugin_PublicPresenceAndCadence["K10: Public Presence Profiles & Proof-of-Work Cadence Plugin (/presence/)"]
+    K11_Plugin_LanguageCurriculum["K11: Structured 150-Lesson Language Curriculum Progress Plugin (/french/)"]
+    K12_Plugin_DoubleEntryFinancialLedger["K12: Double-Entry Zero-Sum Financial Ledger & Scheduled Cash-Flow Plugin (/finance/)"]
+    K13_Plugin_UnifiedCalendarAndIcsAlerts["K13: Unified Multi-Plugin Calendar, +3/+7 Day Shifts & RFC 5545 VALARM .ics Feed (/calendar/)"]
+    K1_Tier1DeclarativePlugin_V1["K1: Tier-1 Declarative Grocery Plugin (0 MB RAM, Version 1 via Bidirectional Lens)"]
+    K2_Tier2PolyglotSocketPlugin_V2["K2: Tier-2 Sandboxed Polyglot Unix-Socket Grocery Plugin (ASN.1 DER + 5s Circuit Breaker)"]
+    K3_DormantCollectionVaultViewer["K3: Dormant Closed-Record Collection Vault (/data/ Always-On Zero-Plugin Fallback & CSV/JSON Exporter)"]
+    K4_Plugin_PersonalNotes["K4: Personal Notes & Hierarchical Markdown Tree Plugin (/notes/ + Raw UTF-8 .txt Export)"]
+    K5_Plugin_DocumentCatalog["K5: Reference-Only Document Catalog Plugin (/documents/, 0 Binary Blobs + SHA-256 Checksums)"]
+    K6_Plugin_EntityAndInstitutionTracking["K6: Entity, Institution & Downstream Update Checklist Hub (/entity-tracking/ CMDB)"]
+    K7_Plugin_ImmigrationAndPhysicalPresence["K7: Immigration Pathways, Dossiers & 1,095-Day Physical Presence Plugin (/immigration/)"]
+    K8_Plugin_GraduateAcademicsAndOutreach["K8: Research Topics, Universities, Graduate Programs & Professor Outreach Plugin (/academics/)"]
+    K9_Plugin_CareerAndWorkExperience["K9: Employers, Career Applications & Non-Overlapping Skilled Work Experience Plugin (/career/)"]
     S1A_SqlEngine_PostgreSQL19["S1A: PostgreSQL 19 Portable Nine-Table ANSI-92 Storage Engine"]
     S1B_SqlEngine_SQLite3Wal["S1B: SQLite 3 WAL Portable Nine-Table ANSI-92 Storage Engine"]
     S1C_SqlEngine_IbmDb2Odbc["S1C: IBM Mainframe DB2 / Enterprise ODBC Nine-Table ANSI-92 Storage Engine"]
@@ -118,11 +128,11 @@ flowchart TB
     T0_Layer0ImmutableWatchdog["T0: Layer-0 Immutable Boot Watchdog (0555 chattr +i / chflags uchg)"]
     T1_MutualTlsAndHttp451Nginx["T1: Static Mutual TLS 1.3 & HTTP 451 Edge Router (:443 -) :8000/:8001)"]
     T2_Layer1SignedSlotUpgrader["T2: Layer-1 Unprivileged OpenSSH Commit-Verified Blue/Green Slot Upgrader"]
-    T3_ComputeLeaseBroker_RamOnly["T3: Isolated RAM-Only Compute Lease Broker (0 SQL Edges, 0 Plugin Edges, 0 TLS Keys)"]
-    T4A_OperationalKernel_BEAM["T4A: Operational Kernel Slot A (Erlang/OTP 27 :asn1 + wax_ + Phoenix LiveView)"]
-    T4B_OperationalKernel_Python["T4B: Operational Kernel Slot B (Python 3.14 asn1tools + webauthn + runpod)"]
-    T5_ClosedContractDataBrokerAndLenses["T5: Closed-Contract Data Broker & SMT-Proven Bidirectional Lens Engine"]
-    T6_DualTowerHlcSyncEngine["T6: Dual-Tower HLC Join-Semilattice Replication Engine (ASN.1 UPER)"]
+    T3_ComputeLeaseBroker_RamOnly["T3: Isolated RAM-Only Compute Lease & Emergency Wind-Down Broker (0 SQL Edges, 0 Plugin Edges)"]
+    T4A_OperationalKernel_BEAM["T4A: Operational Kernel Slot A (Elixir + Phoenix LiveView + Bandit + Ecto + wax_ + Req on Erlang/OTP BEAM :asn1/:crypto)"]
+    T4B_OperationalKernel_Python["T4B: Operational Kernel Slot B (Python FastAPI/Uvicorn + SQLAlchemy/psycopg + asn1tools + webauthn + runpod)"]
+    T5_ClosedContractDataBrokerAndLenses["T5: Closed-Contract Data Broker & SMT-Proven Bidirectional Lens / Cross-Plugin Projection Engine"]
+    T6_DualTowerHlcSyncEngine["T6: Dual-Tower HLC Join-Semilattice & Conflict-Preserving Replication Engine (ASN.1 UPER)"]
   end
   EXT_ClientBrowser_PasskeyOrigin["External Boundary: Client Browser WebCrypto (Passkey PRF + Local @peculiar/x509 CSR Signer)"]
   EXT_ExcludedCrawler_Anthropic["External Boundary: Disqualified Enclosure Crawler / AS399358 Adversary"]
@@ -144,14 +154,25 @@ flowchart TB
   EXT_ClientBrowser_PasskeyOrigin <-->|"VaultPasskeyCiphertextEnvelope (66785.6 bits) [Sealed:PasskeyPrfWrappingKey]"| T1_MutualTlsAndHttp451Nginx
   T1_MutualTlsAndHttp451Nginx <-->|"VaultPasskeyCiphertextEnvelope (66785.6 bits) [Sealed:PasskeyPrfWrappingKey]"| T4A_OperationalKernel_BEAM
   T1_MutualTlsAndHttp451Nginx <-->|"VaultPasskeyCiphertextEnvelope (66785.6 bits) [Sealed:PasskeyPrfWrappingKey]"| T4B_OperationalKernel_Python
+  T1_MutualTlsAndHttp451Nginx <-->|"SystemHealthAndOperationsTelemetryClosed (93.6 bits)"| T4A_OperationalKernel_BEAM
+  T1_MutualTlsAndHttp451Nginx <-->|"SystemHealthAndOperationsTelemetryClosed (93.6 bits)"| T4B_OperationalKernel_Python
   T2_Layer1SignedSlotUpgrader -->|"SlotControlSignalPacket (4.0 bits)"| T4A_OperationalKernel_BEAM
   T2_Layer1SignedSlotUpgrader -->|"SlotControlSignalPacket (4.0 bits)"| T4B_OperationalKernel_Python
   T3_ComputeLeaseBroker_RamOnly -->|"ComputeLeaseScalarTelemetryClosed (66.8 bits)"| T4A_OperationalKernel_BEAM
   T3_ComputeLeaseBroker_RamOnly -->|"ComputeLeaseScalarTelemetryClosed (66.8 bits)"| T4B_OperationalKernel_Python
+  T3_ComputeLeaseBroker_RamOnly -->|"EmergencyPodWindDownReportClosed (28.0 bits)"| T4A_OperationalKernel_BEAM
+  T3_ComputeLeaseBroker_RamOnly -->|"EmergencyPodWindDownReportClosed (28.0 bits)"| T4B_OperationalKernel_Python
   T4A_OperationalKernel_BEAM <-->|"ClosedDomainRecordV2 (1328.6 bits)"| T5_ClosedContractDataBrokerAndLenses
   T4B_OperationalKernel_Python <-->|"ClosedDomainRecordV2 (1328.6 bits)"| T5_ClosedContractDataBrokerAndLenses
+  T4A_OperationalKernel_BEAM <-->|"WorkspaceSystemConfigurationClosed (1314.0 bits)"| T5_ClosedContractDataBrokerAndLenses
+  T4B_OperationalKernel_Python <-->|"WorkspaceSystemConfigurationClosed (1314.0 bits)"| T5_ClosedContractDataBrokerAndLenses
+  T4A_OperationalKernel_BEAM <-->|"ExtendedPodLoadingParametersClosed (80514.2 bits)"| T5_ClosedContractDataBrokerAndLenses
+  T4B_OperationalKernel_Python <-->|"ExtendedPodLoadingParametersClosed (80514.2 bits)"| T5_ClosedContractDataBrokerAndLenses
+  T4A_OperationalKernel_BEAM <-->|"UnifiedCalendarProjectionEntryClosed (42003.1 bits)"| T5_ClosedContractDataBrokerAndLenses
+  T4B_OperationalKernel_Python <-->|"UnifiedCalendarProjectionEntryClosed (42003.1 bits)"| T5_ClosedContractDataBrokerAndLenses
   T4A_OperationalKernel_BEAM -->|"DualTowerHlcReplicationFrameClosed (68179.2 bits) [Sealed:PasskeyPrfWrappingKey]"| T6_DualTowerHlcSyncEngine
   T4B_OperationalKernel_Python -->|"DualTowerHlcReplicationFrameClosed (68179.2 bits) [Sealed:PasskeyPrfWrappingKey]"| T6_DualTowerHlcSyncEngine
+  T6_DualTowerHlcSyncEngine -->|"SynchronizationConflictReviewEntryClosed (150593.0 bits)"| T5_ClosedContractDataBrokerAndLenses
   T4A_OperationalKernel_BEAM <-->|"DualTowerHlcReplicationFrameClosed (68179.2 bits) [Sealed:PasskeyPrfWrappingKey]"| S1A_SqlEngine_PostgreSQL19
   T4A_OperationalKernel_BEAM <-->|"DualTowerHlcReplicationFrameClosed (68179.2 bits) [Sealed:PasskeyPrfWrappingKey]"| S1B_SqlEngine_SQLite3Wal
   T4A_OperationalKernel_BEAM <-->|"DualTowerHlcReplicationFrameClosed (68179.2 bits) [Sealed:PasskeyPrfWrappingKey]"| S1C_SqlEngine_IbmDb2Odbc
@@ -161,14 +182,121 @@ flowchart TB
   S1A_SqlEngine_PostgreSQL19 -->|"PostQuantumAgeBackupEnvelope (131104.0 bits) [Sealed:OfflineAgePqPrivateKey]"| S3_PostQuantumAgeBackupDiode
   S1B_SqlEngine_SQLite3Wal -->|"PostQuantumAgeBackupEnvelope (131104.0 bits) [Sealed:OfflineAgePqPrivateKey]"| S3_PostQuantumAgeBackupDiode
   S1C_SqlEngine_IbmDb2Odbc -->|"PostQuantumAgeBackupEnvelope (131104.0 bits) [Sealed:OfflineAgePqPrivateKey]"| S3_PostQuantumAgeBackupDiode
-  T5_ClosedContractDataBrokerAndLenses <-->|"ClosedDomainRecordV2 (1328.6 bits)"| K1_Tier1DeclarativePlugin_V1
+  T5_ClosedContractDataBrokerAndLenses <-->|"GroceryItemClosedVersion1 (1326.3 bits)"| K1_Tier1DeclarativePlugin_V1
   T5_ClosedContractDataBrokerAndLenses <-->|"ClosedDomainRecordV2 (1328.6 bits)"| K2_Tier2PolyglotSocketPlugin_V2
   T5_ClosedContractDataBrokerAndLenses <-->|"ClosedDomainRecordV2 (1328.6 bits)"| K3_DormantCollectionVaultViewer
+  T5_ClosedContractDataBrokerAndLenses <-->|"HierarchicalPersonalNoteClosedVersion2 (133250.0 bits)"| K4_Plugin_PersonalNotes
+  T5_ClosedContractDataBrokerAndLenses <-->|"PersonalNoteClosedVersion1 (132961.0 bits)"| K4_Plugin_PersonalNotes
+  T5_ClosedContractDataBrokerAndLenses <-->|"DocumentReferenceClosedVersion1 (53070.9 bits)"| K5_Plugin_DocumentCatalog
+  T5_ClosedContractDataBrokerAndLenses <-->|"TrackedInstitutionClosedVersion1 (28155.3 bits)"| K6_Plugin_EntityAndInstitutionTracking
+  T5_ClosedContractDataBrokerAndLenses <-->|"TrackedRecordClosedVersion1 (44813.6 bits)"| K6_Plugin_EntityAndInstitutionTracking
+  T5_ClosedContractDataBrokerAndLenses <-->|"TrackedRelationshipClosedVersion1 (19594.0 bits)"| K6_Plugin_EntityAndInstitutionTracking
+  T5_ClosedContractDataBrokerAndLenses <-->|"DocumentReferenceClosedVersion1 (53070.9 bits)"| K6_Plugin_EntityAndInstitutionTracking
+  T5_ClosedContractDataBrokerAndLenses <-->|"HierarchicalPersonalNoteClosedVersion2 (133250.0 bits)"| K6_Plugin_EntityAndInstitutionTracking
+  T5_ClosedContractDataBrokerAndLenses <-->|"ImmigrationPathwayNodeClosedVersion1 (44516.5 bits)"| K7_Plugin_ImmigrationAndPhysicalPresence
+  T5_ClosedContractDataBrokerAndLenses <-->|"ImmigrationPolicyUpdateClosedVersion1 (39400.6 bits)"| K7_Plugin_ImmigrationAndPhysicalPresence
+  T5_ClosedContractDataBrokerAndLenses <-->|"ImmigrationStatusValidityPeriodClosedVersion1 (18381.2 bits)"| K7_Plugin_ImmigrationAndPhysicalPresence
+  T5_ClosedContractDataBrokerAndLenses <-->|"PhysicalPresenceIntervalClosedVersion1 (3388.5 bits)"| K7_Plugin_ImmigrationAndPhysicalPresence
+  T5_ClosedContractDataBrokerAndLenses <-->|"ImmigrationApplicationDossierClosedVersion1 (36464.6 bits)"| K7_Plugin_ImmigrationAndPhysicalPresence
+  T5_ClosedContractDataBrokerAndLenses <-->|"DossierChecklistRequirementClosedVersion1 (4674.6 bits)"| K7_Plugin_ImmigrationAndPhysicalPresence
+  T5_ClosedContractDataBrokerAndLenses <-->|"CitizenshipResidencySummaryClosed (87.6 bits)"| K7_Plugin_ImmigrationAndPhysicalPresence
+  T5_ClosedContractDataBrokerAndLenses <-->|"ResearchTopicNodeClosedVersion1 (68153.0 bits)"| K8_Plugin_GraduateAcademicsAndOutreach
+  T5_ClosedContractDataBrokerAndLenses <-->|"AcademicUniversityClosedVersion1 (23867.9 bits)"| K8_Plugin_GraduateAcademicsAndOutreach
+  T5_ClosedContractDataBrokerAndLenses <-->|"GraduateProgramApplicationClosedVersion1 (49429.0 bits)"| K8_Plugin_GraduateAcademicsAndOutreach
+  T5_ClosedContractDataBrokerAndLenses <-->|"ProfessorContactClosedVersion1 (63154.7 bits)"| K8_Plugin_GraduateAcademicsAndOutreach
+  T5_ClosedContractDataBrokerAndLenses <-->|"ProfessorOutreachInteractionClosedVersion1 (37952.6 bits)"| K8_Plugin_GraduateAcademicsAndOutreach
+  T5_ClosedContractDataBrokerAndLenses <-->|"ImmigrationPathwayNodeClosedVersion1 (44516.5 bits)"| K8_Plugin_GraduateAcademicsAndOutreach
+  T5_ClosedContractDataBrokerAndLenses <-->|"PublicPresenceActivityClosedVersion1 (55933.5 bits)"| K8_Plugin_GraduateAcademicsAndOutreach
+  T5_ClosedContractDataBrokerAndLenses <-->|"EmployerOrganizationClosedVersion1 (24380.9 bits)"| K9_Plugin_CareerAndWorkExperience
+  T5_ClosedContractDataBrokerAndLenses <-->|"CareerOpportunityApplicationClosedVersion1 (56962.1 bits)"| K9_Plugin_CareerAndWorkExperience
+  T5_ClosedContractDataBrokerAndLenses <-->|"WorkExperiencePeriodClosedVersion1 (19816.2 bits)"| K9_Plugin_CareerAndWorkExperience
+  T5_ClosedContractDataBrokerAndLenses <-->|"ImmigrationPathwayNodeClosedVersion1 (44516.5 bits)"| K9_Plugin_CareerAndWorkExperience
+  T5_ClosedContractDataBrokerAndLenses <-->|"PublicPresenceActivityClosedVersion1 (55933.5 bits)"| K9_Plugin_CareerAndWorkExperience
+  T5_ClosedContractDataBrokerAndLenses <-->|"PublicPresenceProfileClosedVersion1 (23581.1 bits)"| K10_Plugin_PublicPresenceAndCadence
+  T5_ClosedContractDataBrokerAndLenses <-->|"PublicPresenceActivityClosedVersion1 (55933.5 bits)"| K10_Plugin_PublicPresenceAndCadence
+  T5_ClosedContractDataBrokerAndLenses <-->|"LanguageCurriculumLessonClosedVersion1 (33099.2 bits)"| K11_Plugin_LanguageCurriculum
+  T5_ClosedContractDataBrokerAndLenses <-->|"PartyAndJurisdictionEntryClosedVersion1 (20392.0 bits)"| K12_Plugin_DoubleEntryFinancialLedger
+  T5_ClosedContractDataBrokerAndLenses <-->|"FinancialInstrumentClosedVersion1 (3419.5 bits)"| K12_Plugin_DoubleEntryFinancialLedger
+  T5_ClosedContractDataBrokerAndLenses <-->|"RationalExchangeRateObservationClosedVersion1 (1472.3 bits)"| K12_Plugin_DoubleEntryFinancialLedger
+  T5_ClosedContractDataBrokerAndLenses <-->|"ChartOfAccountsNodeClosedVersion1 (3452.3 bits)"| K12_Plugin_DoubleEntryFinancialLedger
+  T5_ClosedContractDataBrokerAndLenses <-->|"LedgerJournalEntryClosedVersion1 (5674.1 bits)"| K12_Plugin_DoubleEntryFinancialLedger
+  T5_ClosedContractDataBrokerAndLenses <-->|"LedgerJournalLineClosedVersion1 (5021.0 bits)"| K12_Plugin_DoubleEntryFinancialLedger
+  T5_ClosedContractDataBrokerAndLenses <-->|"FinancialContractClosedVersion1 (37076.7 bits)"| K12_Plugin_DoubleEntryFinancialLedger
+  T5_ClosedContractDataBrokerAndLenses <-->|"ScheduledCashFlowLegClosedVersion1 (1608.7 bits)"| K12_Plugin_DoubleEntryFinancialLedger
+  T5_ClosedContractDataBrokerAndLenses <-->|"CalendarEventClosedVersion1 (39163.8 bits)"| K13_Plugin_UnifiedCalendarAndIcsAlerts
+  T5_ClosedContractDataBrokerAndLenses <-->|"UnifiedCalendarProjectionEntryClosed (42003.1 bits)"| K13_Plugin_UnifiedCalendarAndIcsAlerts
 ```
 
 Accessible Vector Diagram: [level2_cell_tower_plugins_storage.svg](level2_cell_tower_plugins_storage.svg)
 
-## 4. Screen-Reader-Accessible Complete 35-Node Port & Secret-Isolation Matrix
+## 4. `Level 2` Zoom-In #3 — Complete 13-Node Zero-DDL Plugin Ecosystem & Cross-Contract Projections
+
+```mermaid
+flowchart TB
+  subgraph ZoomedView["Level 2 Zoom-In: Complete 13-Node Zero-DDL Plugin Ecosystem & T5 Broker-Mediated Cross-Contract Projections"]
+    K10_Plugin_PublicPresenceAndCadence["K10: Public Presence Profiles & Proof-of-Work Cadence Plugin (/presence/)"]
+    K11_Plugin_LanguageCurriculum["K11: Structured 150-Lesson Language Curriculum Progress Plugin (/french/)"]
+    K12_Plugin_DoubleEntryFinancialLedger["K12: Double-Entry Zero-Sum Financial Ledger & Scheduled Cash-Flow Plugin (/finance/)"]
+    K13_Plugin_UnifiedCalendarAndIcsAlerts["K13: Unified Multi-Plugin Calendar, +3/+7 Day Shifts & RFC 5545 VALARM .ics Feed (/calendar/)"]
+    K1_Tier1DeclarativePlugin_V1["K1: Tier-1 Declarative Grocery Plugin (0 MB RAM, Version 1 via Bidirectional Lens)"]
+    K2_Tier2PolyglotSocketPlugin_V2["K2: Tier-2 Sandboxed Polyglot Unix-Socket Grocery Plugin (ASN.1 DER + 5s Circuit Breaker)"]
+    K3_DormantCollectionVaultViewer["K3: Dormant Closed-Record Collection Vault (/data/ Always-On Zero-Plugin Fallback & CSV/JSON Exporter)"]
+    K4_Plugin_PersonalNotes["K4: Personal Notes & Hierarchical Markdown Tree Plugin (/notes/ + Raw UTF-8 .txt Export)"]
+    K5_Plugin_DocumentCatalog["K5: Reference-Only Document Catalog Plugin (/documents/, 0 Binary Blobs + SHA-256 Checksums)"]
+    K6_Plugin_EntityAndInstitutionTracking["K6: Entity, Institution & Downstream Update Checklist Hub (/entity-tracking/ CMDB)"]
+    K7_Plugin_ImmigrationAndPhysicalPresence["K7: Immigration Pathways, Dossiers & 1,095-Day Physical Presence Plugin (/immigration/)"]
+    K8_Plugin_GraduateAcademicsAndOutreach["K8: Research Topics, Universities, Graduate Programs & Professor Outreach Plugin (/academics/)"]
+    K9_Plugin_CareerAndWorkExperience["K9: Employers, Career Applications & Non-Overlapping Skilled Work Experience Plugin (/career/)"]
+  end
+  T5_ClosedContractDataBrokerAndLenses["External Boundary: T5: Closed-Contract Data Broker & SMT-Proven Bidirectional Lens / Cross-Plugin Projection Engine"]
+  T5_ClosedContractDataBrokerAndLenses <-->|"GroceryItemClosedVersion1 (1326.3 bits)"| K1_Tier1DeclarativePlugin_V1
+  T5_ClosedContractDataBrokerAndLenses <-->|"ClosedDomainRecordV2 (1328.6 bits)"| K2_Tier2PolyglotSocketPlugin_V2
+  T5_ClosedContractDataBrokerAndLenses <-->|"ClosedDomainRecordV2 (1328.6 bits)"| K3_DormantCollectionVaultViewer
+  T5_ClosedContractDataBrokerAndLenses <-->|"HierarchicalPersonalNoteClosedVersion2 (133250.0 bits)"| K4_Plugin_PersonalNotes
+  T5_ClosedContractDataBrokerAndLenses <-->|"PersonalNoteClosedVersion1 (132961.0 bits)"| K4_Plugin_PersonalNotes
+  T5_ClosedContractDataBrokerAndLenses <-->|"DocumentReferenceClosedVersion1 (53070.9 bits)"| K5_Plugin_DocumentCatalog
+  T5_ClosedContractDataBrokerAndLenses <-->|"TrackedInstitutionClosedVersion1 (28155.3 bits)"| K6_Plugin_EntityAndInstitutionTracking
+  T5_ClosedContractDataBrokerAndLenses <-->|"TrackedRecordClosedVersion1 (44813.6 bits)"| K6_Plugin_EntityAndInstitutionTracking
+  T5_ClosedContractDataBrokerAndLenses <-->|"TrackedRelationshipClosedVersion1 (19594.0 bits)"| K6_Plugin_EntityAndInstitutionTracking
+  T5_ClosedContractDataBrokerAndLenses <-->|"DocumentReferenceClosedVersion1 (53070.9 bits)"| K6_Plugin_EntityAndInstitutionTracking
+  T5_ClosedContractDataBrokerAndLenses <-->|"HierarchicalPersonalNoteClosedVersion2 (133250.0 bits)"| K6_Plugin_EntityAndInstitutionTracking
+  T5_ClosedContractDataBrokerAndLenses <-->|"ImmigrationPathwayNodeClosedVersion1 (44516.5 bits)"| K7_Plugin_ImmigrationAndPhysicalPresence
+  T5_ClosedContractDataBrokerAndLenses <-->|"ImmigrationPolicyUpdateClosedVersion1 (39400.6 bits)"| K7_Plugin_ImmigrationAndPhysicalPresence
+  T5_ClosedContractDataBrokerAndLenses <-->|"ImmigrationStatusValidityPeriodClosedVersion1 (18381.2 bits)"| K7_Plugin_ImmigrationAndPhysicalPresence
+  T5_ClosedContractDataBrokerAndLenses <-->|"PhysicalPresenceIntervalClosedVersion1 (3388.5 bits)"| K7_Plugin_ImmigrationAndPhysicalPresence
+  T5_ClosedContractDataBrokerAndLenses <-->|"ImmigrationApplicationDossierClosedVersion1 (36464.6 bits)"| K7_Plugin_ImmigrationAndPhysicalPresence
+  T5_ClosedContractDataBrokerAndLenses <-->|"DossierChecklistRequirementClosedVersion1 (4674.6 bits)"| K7_Plugin_ImmigrationAndPhysicalPresence
+  T5_ClosedContractDataBrokerAndLenses <-->|"CitizenshipResidencySummaryClosed (87.6 bits)"| K7_Plugin_ImmigrationAndPhysicalPresence
+  T5_ClosedContractDataBrokerAndLenses <-->|"ResearchTopicNodeClosedVersion1 (68153.0 bits)"| K8_Plugin_GraduateAcademicsAndOutreach
+  T5_ClosedContractDataBrokerAndLenses <-->|"AcademicUniversityClosedVersion1 (23867.9 bits)"| K8_Plugin_GraduateAcademicsAndOutreach
+  T5_ClosedContractDataBrokerAndLenses <-->|"GraduateProgramApplicationClosedVersion1 (49429.0 bits)"| K8_Plugin_GraduateAcademicsAndOutreach
+  T5_ClosedContractDataBrokerAndLenses <-->|"ProfessorContactClosedVersion1 (63154.7 bits)"| K8_Plugin_GraduateAcademicsAndOutreach
+  T5_ClosedContractDataBrokerAndLenses <-->|"ProfessorOutreachInteractionClosedVersion1 (37952.6 bits)"| K8_Plugin_GraduateAcademicsAndOutreach
+  T5_ClosedContractDataBrokerAndLenses <-->|"ImmigrationPathwayNodeClosedVersion1 (44516.5 bits)"| K8_Plugin_GraduateAcademicsAndOutreach
+  T5_ClosedContractDataBrokerAndLenses <-->|"PublicPresenceActivityClosedVersion1 (55933.5 bits)"| K8_Plugin_GraduateAcademicsAndOutreach
+  T5_ClosedContractDataBrokerAndLenses <-->|"EmployerOrganizationClosedVersion1 (24380.9 bits)"| K9_Plugin_CareerAndWorkExperience
+  T5_ClosedContractDataBrokerAndLenses <-->|"CareerOpportunityApplicationClosedVersion1 (56962.1 bits)"| K9_Plugin_CareerAndWorkExperience
+  T5_ClosedContractDataBrokerAndLenses <-->|"WorkExperiencePeriodClosedVersion1 (19816.2 bits)"| K9_Plugin_CareerAndWorkExperience
+  T5_ClosedContractDataBrokerAndLenses <-->|"ImmigrationPathwayNodeClosedVersion1 (44516.5 bits)"| K9_Plugin_CareerAndWorkExperience
+  T5_ClosedContractDataBrokerAndLenses <-->|"PublicPresenceActivityClosedVersion1 (55933.5 bits)"| K9_Plugin_CareerAndWorkExperience
+  T5_ClosedContractDataBrokerAndLenses <-->|"PublicPresenceProfileClosedVersion1 (23581.1 bits)"| K10_Plugin_PublicPresenceAndCadence
+  T5_ClosedContractDataBrokerAndLenses <-->|"PublicPresenceActivityClosedVersion1 (55933.5 bits)"| K10_Plugin_PublicPresenceAndCadence
+  T5_ClosedContractDataBrokerAndLenses <-->|"LanguageCurriculumLessonClosedVersion1 (33099.2 bits)"| K11_Plugin_LanguageCurriculum
+  T5_ClosedContractDataBrokerAndLenses <-->|"PartyAndJurisdictionEntryClosedVersion1 (20392.0 bits)"| K12_Plugin_DoubleEntryFinancialLedger
+  T5_ClosedContractDataBrokerAndLenses <-->|"FinancialInstrumentClosedVersion1 (3419.5 bits)"| K12_Plugin_DoubleEntryFinancialLedger
+  T5_ClosedContractDataBrokerAndLenses <-->|"RationalExchangeRateObservationClosedVersion1 (1472.3 bits)"| K12_Plugin_DoubleEntryFinancialLedger
+  T5_ClosedContractDataBrokerAndLenses <-->|"ChartOfAccountsNodeClosedVersion1 (3452.3 bits)"| K12_Plugin_DoubleEntryFinancialLedger
+  T5_ClosedContractDataBrokerAndLenses <-->|"LedgerJournalEntryClosedVersion1 (5674.1 bits)"| K12_Plugin_DoubleEntryFinancialLedger
+  T5_ClosedContractDataBrokerAndLenses <-->|"LedgerJournalLineClosedVersion1 (5021.0 bits)"| K12_Plugin_DoubleEntryFinancialLedger
+  T5_ClosedContractDataBrokerAndLenses <-->|"FinancialContractClosedVersion1 (37076.7 bits)"| K12_Plugin_DoubleEntryFinancialLedger
+  T5_ClosedContractDataBrokerAndLenses <-->|"ScheduledCashFlowLegClosedVersion1 (1608.7 bits)"| K12_Plugin_DoubleEntryFinancialLedger
+  T5_ClosedContractDataBrokerAndLenses <-->|"CalendarEventClosedVersion1 (39163.8 bits)"| K13_Plugin_UnifiedCalendarAndIcsAlerts
+  T5_ClosedContractDataBrokerAndLenses <-->|"UnifiedCalendarProjectionEntryClosed (42003.1 bits)"| K13_Plugin_UnifiedCalendarAndIcsAlerts
+```
+
+Accessible Vector Diagram: [level2_plugin_ecosystem_contracts.svg](level2_plugin_ecosystem_contracts.svg)
+
+## 5. Screen-Reader-Accessible Complete 45-Node Port & Secret-Isolation Matrix
 
 Standalone HTML WCAG 2.2 Matrix: [accessible_port_adjacency_matrix.html](accessible_port_adjacency_matrix.html)
 
@@ -181,9 +309,19 @@ Standalone HTML WCAG 2.2 Matrix: [accessible_port_adjacency_matrix.html](accessi
 | `EXT_OfflineRootCaKeystore` | `L1_OfflinePki` | `—` | Air-Gapped Offline Hardware | `—` | `—` | `—` |
 | `EXT_PeerCellTower` | `L1_PeerTower` | `—` | Unprivileged Peer Service | `DualTowerHlcReplicationFrameClosed (68179.2b)` | `DualTowerHlcReplicationFrameClosed (68179.2b)` | `MasterRunpodApiKey, OfflineAgePqPrivateKey, PasskeyPrfWrappingKey, PodServerOnlyIssuerKey, RcloneEncryptedArchiveToken, RootCaSigningPrivateKey, WorkloadRuntimeSecrets` |
 | `EXT_RunpodCloudApi` | `L1_ExternalRunpod` | `—` | Third-Party Cloud Control API | `ComputeLeaseProvisionPacket (2104.5b)` | `PodContainerLaunchPacketClosed (60.5b)` | `OfflineAgePqPrivateKey, PasskeyPrfWrappingKey, PodServerOnlyIssuerKey, RcloneEncryptedArchiveToken, RootCaSigningPrivateKey, WorkloadRuntimeSecrets` |
-| `K1_Tier1DeclarativePlugin_V1` | `L1_PluginEcosystem` | `optional_plugin` | Zero-Code Declarative Schema | `ClosedDomainRecordV2 (1328.6b)` | `—` | `MasterRunpodApiKey, PasskeyPrfWrappingKey, PodServerOnlyIssuerKey, WorkloadRuntimeSecrets` |
-| `K2_Tier2PolyglotSocketPlugin_V2` | `L1_PluginEcosystem` | `optional_plugin` | Sandboxed Plugin User (0 DB Credentials) | `ClosedDomainRecordV2 (1328.6b)` | `—` | `MasterRunpodApiKey, PasskeyPrfWrappingKey, PodServerOnlyIssuerKey, WorkloadRuntimeSecrets` |
-| `K3_DormantCollectionVaultViewer` | `L1_PluginEcosystem` | `—` | Read/Export Fallback View | `ClosedDomainRecordV2 (1328.6b)` | `—` | `MasterRunpodApiKey, PasskeyPrfWrappingKey, PodServerOnlyIssuerKey, WorkloadRuntimeSecrets` |
+| `K10_Plugin_PublicPresenceAndCadence` | `L1_PluginEcosystem` | `optional_plugin` | Zero-DDL Closed-Contract Plugin | `PublicPresenceProfileClosedVersion1 (23581.1b), PublicPresenceActivityClosedVersion1 (55933.5b)` | `—` | `MasterRunpodApiKey, OfflineAgePqPrivateKey, PasskeyPrfWrappingKey, PodServerOnlyIssuerKey, RcloneEncryptedArchiveToken, RootCaSigningPrivateKey, WorkloadRuntimeSecrets` |
+| `K11_Plugin_LanguageCurriculum` | `L1_PluginEcosystem` | `optional_plugin` | Zero-DDL Closed-Contract Plugin | `LanguageCurriculumLessonClosedVersion1 (33099.2b)` | `—` | `MasterRunpodApiKey, OfflineAgePqPrivateKey, PasskeyPrfWrappingKey, PodServerOnlyIssuerKey, RcloneEncryptedArchiveToken, RootCaSigningPrivateKey, WorkloadRuntimeSecrets` |
+| `K12_Plugin_DoubleEntryFinancialLedger` | `L1_PluginEcosystem` | `optional_plugin` | Zero-DDL Closed-Contract Plugin | `PartyAndJurisdictionEntryClosedVersion1 (20392.0b), FinancialInstrumentClosedVersion1 (3419.5b), RationalExchangeRateObservationClosedVersion1 (1472.3b), ChartOfAccountsNodeClosedVersion1 (3452.3b), LedgerJournalEntryClosedVersion1 (5674.1b), LedgerJournalLineClosedVersion1 (5021.0b), FinancialContractClosedVersion1 (37076.7b), ScheduledCashFlowLegClosedVersion1 (1608.7b)` | `—` | `MasterRunpodApiKey, OfflineAgePqPrivateKey, PasskeyPrfWrappingKey, PodServerOnlyIssuerKey, RcloneEncryptedArchiveToken, RootCaSigningPrivateKey, WorkloadRuntimeSecrets` |
+| `K13_Plugin_UnifiedCalendarAndIcsAlerts` | `L1_PluginEcosystem` | `optional_plugin` | Zero-DDL Closed-Contract Plugin | `CalendarEventClosedVersion1 (39163.8b), UnifiedCalendarProjectionEntryClosed (42003.1b)` | `—` | `MasterRunpodApiKey, OfflineAgePqPrivateKey, PasskeyPrfWrappingKey, PodServerOnlyIssuerKey, RcloneEncryptedArchiveToken, RootCaSigningPrivateKey, WorkloadRuntimeSecrets` |
+| `K1_Tier1DeclarativePlugin_V1` | `L1_PluginEcosystem` | `optional_plugin` | Zero-Code Declarative Schema | `GroceryItemClosedVersion1 (1326.3b)` | `—` | `MasterRunpodApiKey, OfflineAgePqPrivateKey, PasskeyPrfWrappingKey, PodServerOnlyIssuerKey, RcloneEncryptedArchiveToken, RootCaSigningPrivateKey, WorkloadRuntimeSecrets` |
+| `K2_Tier2PolyglotSocketPlugin_V2` | `L1_PluginEcosystem` | `optional_plugin` | Sandboxed Plugin User (0 DB Credentials) | `ClosedDomainRecordV2 (1328.6b)` | `—` | `MasterRunpodApiKey, OfflineAgePqPrivateKey, PasskeyPrfWrappingKey, PodServerOnlyIssuerKey, RcloneEncryptedArchiveToken, RootCaSigningPrivateKey, WorkloadRuntimeSecrets` |
+| `K3_DormantCollectionVaultViewer` | `L1_PluginEcosystem` | `—` | Read/Export Fallback View | `ClosedDomainRecordV2 (1328.6b)` | `—` | `MasterRunpodApiKey, OfflineAgePqPrivateKey, PasskeyPrfWrappingKey, PodServerOnlyIssuerKey, RcloneEncryptedArchiveToken, RootCaSigningPrivateKey, WorkloadRuntimeSecrets` |
+| `K4_Plugin_PersonalNotes` | `L1_PluginEcosystem` | `optional_plugin` | Zero-DDL Closed-Contract Plugin | `HierarchicalPersonalNoteClosedVersion2 (133250.0b), PersonalNoteClosedVersion1 (132961.0b)` | `—` | `MasterRunpodApiKey, OfflineAgePqPrivateKey, PasskeyPrfWrappingKey, PodServerOnlyIssuerKey, RcloneEncryptedArchiveToken, RootCaSigningPrivateKey, WorkloadRuntimeSecrets` |
+| `K5_Plugin_DocumentCatalog` | `L1_PluginEcosystem` | `optional_plugin` | Zero-DDL Closed-Contract Plugin | `DocumentReferenceClosedVersion1 (53070.9b)` | `—` | `MasterRunpodApiKey, OfflineAgePqPrivateKey, PasskeyPrfWrappingKey, PodServerOnlyIssuerKey, RcloneEncryptedArchiveToken, RootCaSigningPrivateKey, WorkloadRuntimeSecrets` |
+| `K6_Plugin_EntityAndInstitutionTracking` | `L1_PluginEcosystem` | `optional_plugin` | Zero-DDL Closed-Contract Plugin | `TrackedInstitutionClosedVersion1 (28155.3b), TrackedRecordClosedVersion1 (44813.6b), TrackedRelationshipClosedVersion1 (19594.0b), DocumentReferenceClosedVersion1 (53070.9b), HierarchicalPersonalNoteClosedVersion2 (133250.0b)` | `—` | `MasterRunpodApiKey, OfflineAgePqPrivateKey, PasskeyPrfWrappingKey, PodServerOnlyIssuerKey, RcloneEncryptedArchiveToken, RootCaSigningPrivateKey, WorkloadRuntimeSecrets` |
+| `K7_Plugin_ImmigrationAndPhysicalPresence` | `L1_PluginEcosystem` | `optional_plugin` | Zero-DDL Closed-Contract Plugin | `ImmigrationPathwayNodeClosedVersion1 (44516.5b), ImmigrationPolicyUpdateClosedVersion1 (39400.6b), ImmigrationStatusValidityPeriodClosedVersion1 (18381.2b), PhysicalPresenceIntervalClosedVersion1 (3388.5b), ImmigrationApplicationDossierClosedVersion1 (36464.6b), DossierChecklistRequirementClosedVersion1 (4674.6b), CitizenshipResidencySummaryClosed (87.6b)` | `—` | `MasterRunpodApiKey, OfflineAgePqPrivateKey, PasskeyPrfWrappingKey, PodServerOnlyIssuerKey, RcloneEncryptedArchiveToken, RootCaSigningPrivateKey, WorkloadRuntimeSecrets` |
+| `K8_Plugin_GraduateAcademicsAndOutreach` | `L1_PluginEcosystem` | `optional_plugin` | Zero-DDL Closed-Contract Plugin | `ResearchTopicNodeClosedVersion1 (68153.0b), AcademicUniversityClosedVersion1 (23867.9b), GraduateProgramApplicationClosedVersion1 (49429.0b), ProfessorContactClosedVersion1 (63154.7b), ProfessorOutreachInteractionClosedVersion1 (37952.6b), ImmigrationPathwayNodeClosedVersion1 (44516.5b), PublicPresenceActivityClosedVersion1 (55933.5b)` | `—` | `MasterRunpodApiKey, OfflineAgePqPrivateKey, PasskeyPrfWrappingKey, PodServerOnlyIssuerKey, RcloneEncryptedArchiveToken, RootCaSigningPrivateKey, WorkloadRuntimeSecrets` |
+| `K9_Plugin_CareerAndWorkExperience` | `L1_PluginEcosystem` | `optional_plugin` | Zero-DDL Closed-Contract Plugin | `EmployerOrganizationClosedVersion1 (24380.9b), CareerOpportunityApplicationClosedVersion1 (56962.1b), WorkExperiencePeriodClosedVersion1 (19816.2b), ImmigrationPathwayNodeClosedVersion1 (44516.5b), PublicPresenceActivityClosedVersion1 (55933.5b)` | `—` | `MasterRunpodApiKey, OfflineAgePqPrivateKey, PasskeyPrfWrappingKey, PodServerOnlyIssuerKey, RcloneEncryptedArchiveToken, RootCaSigningPrivateKey, WorkloadRuntimeSecrets` |
 | `P1_PodCsrAndRamTlsKeygen` | `L1_GlassBoxAgentPod` | `—` | Pod UID 1000 /run/pod-tls 0400 | `SignedCaFalseServerAuthLeafPacket (20.5b)` | `PodPublicPkcs10CsrPacket (1056.0b), SignedCaFalseServerAuthLeafPacket (20.5b)` | `MasterRunpodApiKey, PasskeyPrfWrappingKey, PodServerOnlyIssuerKey, RootCaSigningPrivateKey, WorkloadRuntimeSecrets` |
 | `P2_PodMutualTlsAndHttp451Nginx` | `L1_GlassBoxAgentPod` | `—` | Pod UID 1000 Edge Proxy | `PerimeterCheckPacket (35.6b), SignedCaFalseServerAuthLeafPacket (20.5b), GlassBoxAgentRpcPacketClosed (131584.0b)` | `GlassBoxAgentRpcPacketClosed (131584.0b), InferenceSlotsScalarTelemetryClosed (42.4b)` | `MasterRunpodApiKey, PasskeyPrfWrappingKey, PodServerOnlyIssuerKey, RootCaSigningPrivateKey` |
 | `P3_DirectMtlsWorkloadSecretBroker` | `L1_GlassBoxAgentPod` | `—` | Pod UID 1000 /dev/shm 0600 | `DirectMtlsWorkloadHydrationClosed (81920.0b), GlassBoxAgentRpcPacketClosed (131584.0b), SlotControlSignalPacket (4.0b)` | `DirectMtlsWorkloadHydrationClosed (81920.0b)` | `MasterRunpodApiKey, PasskeyPrfWrappingKey, PodServerOnlyIssuerKey, RootCaSigningPrivateKey` |
@@ -202,10 +340,10 @@ Standalone HTML WCAG 2.2 Matrix: [accessible_port_adjacency_matrix.html](accessi
 | `S1C_SqlEngine_IbmDb2Odbc` | `L1_SqlStorageSubsystem` | `swap_sql_storage_engine` | Unprivileged ODBC Session | `DualTowerHlcReplicationFrameClosed (68179.2b)` | `PostQuantumAgeBackupEnvelope (131104.0b)` | `MasterRunpodApiKey, PasskeyPrfWrappingKey, PodServerOnlyIssuerKey, RcloneEncryptedArchiveToken, WorkloadRuntimeSecrets` |
 | `S3_PostQuantumAgeBackupDiode` | `L1_SqlStorageSubsystem` | `—` | Public-Recipient Encryption Diode | `PostQuantumAgeBackupEnvelope (131104.0b)` | `PostQuantumAgeBackupEnvelope (131104.0b)` | `MasterRunpodApiKey, OfflineAgePqPrivateKey, PasskeyPrfWrappingKey, WorkloadRuntimeSecrets` |
 | `T0_Layer0ImmutableWatchdog` | `L1_CellTowerAppliance` | `—` | Kernel-Immutable Watchdog | `—` | `SlotControlSignalPacket (4.0b)` | `MasterRunpodApiKey, PasskeyPrfWrappingKey, PodServerOnlyIssuerKey, WorkloadRuntimeSecrets` |
-| `T1_MutualTlsAndHttp451Nginx` | `L1_CellTowerAppliance` | `—` | Unprivileged Edge Proxy | `PerimeterCheckPacket (35.6b), VaultPasskeyCiphertextEnvelope (66785.6b)` | `VaultPasskeyCiphertextEnvelope (66785.6b)` | `MasterRunpodApiKey, PasskeyPrfWrappingKey, PodServerOnlyIssuerKey, WorkloadRuntimeSecrets` |
+| `T1_MutualTlsAndHttp451Nginx` | `L1_CellTowerAppliance` | `—` | Unprivileged Edge Proxy | `PerimeterCheckPacket (35.6b), VaultPasskeyCiphertextEnvelope (66785.6b)` | `VaultPasskeyCiphertextEnvelope (66785.6b), SystemHealthAndOperationsTelemetryClosed (93.6b)` | `MasterRunpodApiKey, PasskeyPrfWrappingKey, PodServerOnlyIssuerKey, WorkloadRuntimeSecrets` |
 | `T2_Layer1SignedSlotUpgrader` | `L1_CellTowerAppliance` | `—` | Unprivileged Service User | `SlotControlSignalPacket (4.0b)` | `SlotControlSignalPacket (4.0b)` | `MasterRunpodApiKey, PasskeyPrfWrappingKey, PodServerOnlyIssuerKey, WorkloadRuntimeSecrets` |
-| `T3_ComputeLeaseBroker_RamOnly` | `L1_CellTowerAppliance` | `—` | Isolated Volatile RAM Actor | `ComputeLeaseProvisionPacket (2104.5b), SinglePodLeaseReleaseWebhookClosed (6.0b)` | `ComputeLeaseProvisionPacket (2104.5b), ComputeLeaseScalarTelemetryClosed (66.8b)` | `OfflineAgePqPrivateKey, PasskeyPrfWrappingKey, PodServerOnlyIssuerKey, RcloneEncryptedArchiveToken, RootCaSigningPrivateKey, WorkloadRuntimeSecrets` |
-| `T4A_OperationalKernel_BEAM` | `L1_CellTowerAppliance` | `swap_operational_kernel` | Unprivileged Operational User | `VaultPasskeyCiphertextEnvelope (66785.6b), SlotControlSignalPacket (4.0b), ComputeLeaseScalarTelemetryClosed (66.8b)` | `ClosedDomainRecordV2 (1328.6b), DualTowerHlcReplicationFrameClosed (68179.2b)` | `MasterRunpodApiKey, PasskeyPrfWrappingKey, PodServerOnlyIssuerKey, RcloneEncryptedArchiveToken, WorkloadRuntimeSecrets` |
-| `T4B_OperationalKernel_Python` | `L1_CellTowerAppliance` | `swap_operational_kernel` | Unprivileged Operational User | `VaultPasskeyCiphertextEnvelope (66785.6b), SlotControlSignalPacket (4.0b), ComputeLeaseScalarTelemetryClosed (66.8b)` | `ClosedDomainRecordV2 (1328.6b), DualTowerHlcReplicationFrameClosed (68179.2b)` | `MasterRunpodApiKey, PasskeyPrfWrappingKey, PodServerOnlyIssuerKey, RcloneEncryptedArchiveToken, WorkloadRuntimeSecrets` |
-| `T5_ClosedContractDataBrokerAndLenses` | `L1_CellTowerAppliance` | `—` | Unprivileged Operational User | `ClosedDomainRecordV2 (1328.6b)` | `ClosedDomainRecordV2 (1328.6b)` | `MasterRunpodApiKey, PasskeyPrfWrappingKey, PodServerOnlyIssuerKey, WorkloadRuntimeSecrets` |
-| `T6_DualTowerHlcSyncEngine` | `L1_CellTowerAppliance` | `—` | Unprivileged Operational User | `DualTowerHlcReplicationFrameClosed (68179.2b)` | `DualTowerHlcReplicationFrameClosed (68179.2b)` | `MasterRunpodApiKey, PasskeyPrfWrappingKey, PodServerOnlyIssuerKey, WorkloadRuntimeSecrets` |
+| `T3_ComputeLeaseBroker_RamOnly` | `L1_CellTowerAppliance` | `—` | Isolated Volatile RAM Actor | `ComputeLeaseProvisionPacket (2104.5b), SinglePodLeaseReleaseWebhookClosed (6.0b)` | `ComputeLeaseProvisionPacket (2104.5b), ComputeLeaseScalarTelemetryClosed (66.8b), EmergencyPodWindDownReportClosed (28.0b)` | `OfflineAgePqPrivateKey, PasskeyPrfWrappingKey, PodServerOnlyIssuerKey, RcloneEncryptedArchiveToken, RootCaSigningPrivateKey, WorkloadRuntimeSecrets` |
+| `T4A_OperationalKernel_BEAM` | `L1_CellTowerAppliance` | `swap_operational_kernel` | Unprivileged Operational User | `VaultPasskeyCiphertextEnvelope (66785.6b), SystemHealthAndOperationsTelemetryClosed (93.6b), SlotControlSignalPacket (4.0b), ComputeLeaseScalarTelemetryClosed (66.8b), EmergencyPodWindDownReportClosed (28.0b)` | `ClosedDomainRecordV2 (1328.6b), WorkspaceSystemConfigurationClosed (1314.0b), ExtendedPodLoadingParametersClosed (80514.2b), UnifiedCalendarProjectionEntryClosed (42003.1b), DualTowerHlcReplicationFrameClosed (68179.2b)` | `MasterRunpodApiKey, PasskeyPrfWrappingKey, PodServerOnlyIssuerKey, RcloneEncryptedArchiveToken, WorkloadRuntimeSecrets` |
+| `T4B_OperationalKernel_Python` | `L1_CellTowerAppliance` | `swap_operational_kernel` | Unprivileged Operational User | `VaultPasskeyCiphertextEnvelope (66785.6b), SystemHealthAndOperationsTelemetryClosed (93.6b), SlotControlSignalPacket (4.0b), ComputeLeaseScalarTelemetryClosed (66.8b), EmergencyPodWindDownReportClosed (28.0b)` | `ClosedDomainRecordV2 (1328.6b), WorkspaceSystemConfigurationClosed (1314.0b), ExtendedPodLoadingParametersClosed (80514.2b), UnifiedCalendarProjectionEntryClosed (42003.1b), DualTowerHlcReplicationFrameClosed (68179.2b)` | `MasterRunpodApiKey, PasskeyPrfWrappingKey, PodServerOnlyIssuerKey, RcloneEncryptedArchiveToken, WorkloadRuntimeSecrets` |
+| `T5_ClosedContractDataBrokerAndLenses` | `L1_CellTowerAppliance` | `—` | Unprivileged Operational User | `ClosedDomainRecordV2 (1328.6b), WorkspaceSystemConfigurationClosed (1314.0b), ExtendedPodLoadingParametersClosed (80514.2b), UnifiedCalendarProjectionEntryClosed (42003.1b), SynchronizationConflictReviewEntryClosed (150593.0b)` | `GroceryItemClosedVersion1 (1326.3b), ClosedDomainRecordV2 (1328.6b), HierarchicalPersonalNoteClosedVersion2 (133250.0b), PersonalNoteClosedVersion1 (132961.0b), DocumentReferenceClosedVersion1 (53070.9b), TrackedInstitutionClosedVersion1 (28155.3b), TrackedRecordClosedVersion1 (44813.6b), TrackedRelationshipClosedVersion1 (19594.0b), ImmigrationPathwayNodeClosedVersion1 (44516.5b), ImmigrationPolicyUpdateClosedVersion1 (39400.6b), ImmigrationStatusValidityPeriodClosedVersion1 (18381.2b), PhysicalPresenceIntervalClosedVersion1 (3388.5b), ImmigrationApplicationDossierClosedVersion1 (36464.6b), DossierChecklistRequirementClosedVersion1 (4674.6b), CitizenshipResidencySummaryClosed (87.6b), ResearchTopicNodeClosedVersion1 (68153.0b), AcademicUniversityClosedVersion1 (23867.9b), GraduateProgramApplicationClosedVersion1 (49429.0b), ProfessorContactClosedVersion1 (63154.7b), ProfessorOutreachInteractionClosedVersion1 (37952.6b), PublicPresenceActivityClosedVersion1 (55933.5b), EmployerOrganizationClosedVersion1 (24380.9b), CareerOpportunityApplicationClosedVersion1 (56962.1b), WorkExperiencePeriodClosedVersion1 (19816.2b), PublicPresenceProfileClosedVersion1 (23581.1b), LanguageCurriculumLessonClosedVersion1 (33099.2b), PartyAndJurisdictionEntryClosedVersion1 (20392.0b), FinancialInstrumentClosedVersion1 (3419.5b), RationalExchangeRateObservationClosedVersion1 (1472.3b), ChartOfAccountsNodeClosedVersion1 (3452.3b), LedgerJournalEntryClosedVersion1 (5674.1b), LedgerJournalLineClosedVersion1 (5021.0b), FinancialContractClosedVersion1 (37076.7b), ScheduledCashFlowLegClosedVersion1 (1608.7b), CalendarEventClosedVersion1 (39163.8b), UnifiedCalendarProjectionEntryClosed (42003.1b)` | `MasterRunpodApiKey, PasskeyPrfWrappingKey, PodServerOnlyIssuerKey, WorkloadRuntimeSecrets` |
+| `T6_DualTowerHlcSyncEngine` | `L1_CellTowerAppliance` | `—` | Unprivileged Operational User | `DualTowerHlcReplicationFrameClosed (68179.2b)` | `DualTowerHlcReplicationFrameClosed (68179.2b), SynchronizationConflictReviewEntryClosed (150593.0b)` | `MasterRunpodApiKey, PasskeyPrfWrappingKey, PodServerOnlyIssuerKey, WorkloadRuntimeSecrets` |

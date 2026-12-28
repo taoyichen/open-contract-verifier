@@ -1,5 +1,9 @@
 MainframeClosedSystemContracts DEFINITIONS AUTOMATIC TAGS ::= BEGIN
 
+    -- =========================================================================
+    -- 1. Legal Perimeter, Slot Control, Vault & GPU Compute Control Contracts
+    -- =========================================================================
+
     PerimeterDecisionKind ::= ENUMERATED {
         allowLegalNoticeDocument(0),
         denyHttp451UnavailableForLegalReasons(1),
@@ -54,6 +58,12 @@ MainframeClosedSystemContracts DEFINITIONS AUTOMATIC TAGS ::= BEGIN
         quantized4Bit(2)
     }
 
+    RopeScalingMethodEnum ::= ENUMERATED {
+        none(0),
+        linear(1),
+        yarn(2)
+    }
+
     ServerLeafRoleEnum ::= ENUMERATED {
         serverAuthNonCaLeafOnly(0)
     }
@@ -67,6 +77,40 @@ MainframeClosedSystemContracts DEFINITIONS AUTOMATIC TAGS ::= BEGIN
         maximumHourlyRateCentsUsd   INTEGER (1..250),
         maximumRuntimeMinutes       INTEGER (1..360),
         idleShutdownMinutes         INTEGER (1..60)
+    }
+
+    ExtendedPodLoadingParametersClosed ::= SEQUENCE {
+        profileIdentifier               UTF8String (SIZE (1..64)),
+        profileTitle                    UTF8String (SIZE (1..160)),
+        contextWindowTokens             INTEGER (4096..1048576),
+        yarnOriginalContextTokens       INTEGER (4096..1048576),
+        ropeScalingMethod               RopeScalingMethodEnum,
+        ropeScalingFactorHundredths     INTEGER (100..1600),
+        offloadedGpuLayers              INTEGER (0..999),
+        flashAttentionEnabled           BOOLEAN,
+        cacheTypeKey                    KeyValueQuantizationEnum,
+        cacheTypeValue                  KeyValueQuantizationEnum,
+        minimumVirtualRamGigabytes      INTEGER (8..640),
+        graphicsProcessorCount          INTEGER (1..8),
+        containerDiskGigabytes          INTEGER (10..500),
+        containerImageReference         UTF8String (SIZE (1..300)),
+        modelRepositoryReference        UTF8String (SIZE (1..300)),
+        modelFilename                   UTF8String (SIZE (1..300)),
+        multimodalProjectorFilename     UTF8String (SIZE (0..300)),
+        modelAlias                      UTF8String (SIZE (1..128)),
+        logicalBatchSize                INTEGER (64..16384),
+        physicalMicroBatchSize          INTEGER (32..8192),
+        parallelDecodingSlots           INTEGER (1..32),
+        prefixCacheReuseTokens          INTEGER (0..32768),
+        disableMemoryMapping            BOOLEAN,
+        enableJinjaChatTemplate         BOOLEAN,
+        enableInferenceRequestLogging   BOOLEAN,
+        inferenceLogVerbosity           INTEGER (0..4),
+        encryptedArchiveFolderReference UTF8String (SIZE (0..300)),
+        mcpServersConfigurationText     UTF8String (SIZE (2..8192)),
+        maximumHourlyRateCentsUsd       INTEGER (1..250),
+        maximumRuntimeMinutes           INTEGER (1..360),
+        idleShutdownMinutes             INTEGER (1..60)
     }
 
     ComputeLeaseProvisionPacket ::= SEQUENCE {
@@ -111,6 +155,51 @@ MainframeClosedSystemContracts DEFINITIONS AUTOMATIC TAGS ::= BEGIN
         remainingLeaseMinutes       INTEGER (0..360)
     }
 
+    EmergencyPodWindDownReportClosed ::= SEQUENCE {
+        terminatedPodCount              INTEGER (0..64),
+        remainingActivePodCount         INTEGER (0..64),
+        remainingWarmServerlessCount    INTEGER (0..64),
+        verifiedHourlySpendCentsUsd     INTEGER (0..250),
+        windDownReason                  LeaseExitReasonEnum
+    }
+
+    SystemHealthAndOperationsTelemetryClosed ::= SEQUENCE {
+        activeOperationalSlotPort       INTEGER (8000..8001),
+        databaseHealthy                 BOOLEAN,
+        selfUpgradeQueued               BOOLEAN,
+        peerSynchronizationHealthy      BOOLEAN,
+        cpuUtilizationPermille          INTEGER (0..1000),
+        memoryUsedMegabytes             INTEGER (0..1048576),
+        swapUsedMegabytes               INTEGER (0..1048576),
+        diskFreeMegabytes               INTEGER (0..1073741824),
+        monthlyEgressMegabytes          INTEGER (0..800)
+    }
+
+    WorkspaceSystemConfigurationClosed ::= SEQUENCE {
+        configurationIdentifier             UTF8String (SIZE (8..36)),
+        activeTimeZoneIdentifier            UTF8String (SIZE (1..128)),
+        selfUpgradeQueued                   BOOLEAN,
+        manualPeerSynchronizationQueued     BOOLEAN
+    }
+
+    SynchronizationConflictReviewEntryClosed ::= SEQUENCE {
+        conflictIdentifier              UTF8String (SIZE (8..36)),
+        targetContractUri               UTF8String (SIZE (8..160)),
+        conflictingRecordIdentifier     UTF8String (SIZE (8..36)),
+        winningNodeIdentifier           UTF8String (SIZE (1..64)),
+        winningHybridLogicalClock       INTEGER (0..18446744073709551615),
+        losingNodeIdentifier            UTF8String (SIZE (1..64)),
+        losingHybridLogicalClock        INTEGER (0..18446744073709551615),
+        winningCanonicalDerSha256       UTF8String (SIZE (64)),
+        losingCanonicalDerBase64        UTF8String (SIZE (1..16384)),
+        conflictResolved                BOOLEAN,
+        resolutionNotes                 UTF8String (SIZE (0..2000))
+    }
+
+    -- =========================================================================
+    -- 2. Reference Template Plugins (Grocery Checklist Version 1 <-> Version 2)
+    -- =========================================================================
+
     PurchaseStatusEnum ::= ENUMERATED {
         needed(0),
         purchased(1)
@@ -139,13 +228,6 @@ MainframeClosedSystemContracts DEFINITIONS AUTOMATIC TAGS ::= BEGIN
         aisleCategory               AisleCategoryEnum
     }
 
-    PersonalNoteClosedVersion1 ::= SEQUENCE {
-        recordIdentifier            UTF8String (SIZE (8..36)),
-        noteTitle                   UTF8String (SIZE (1..200)),
-        markdownBodyText            UTF8String (SIZE (1..16384)),
-        pinnedToDashboard           BOOLEAN
-    }
-
     ApplicationRecordClosedVersion1 ::= SEQUENCE {
         recordIdentifier            UTF8String (SIZE (8..36)),
         applicationSubjectTitle     UTF8String (SIZE (1..200)),
@@ -159,6 +241,716 @@ MainframeClosedSystemContracts DEFINITIONS AUTOMATIC TAGS ::= BEGIN
         deadlineEpochDays           INTEGER (1..100000),
         alertActive                 BOOLEAN
     }
+
+    -- =========================================================================
+    -- 3. Plugin 1 — Personal Notes (Version 1 <-> Hierarchical Tree Version 2)
+    -- =========================================================================
+
+    PersonalNoteClosedVersion1 ::= SEQUENCE {
+        recordIdentifier            UTF8String (SIZE (8..36)),
+        noteTitle                   UTF8String (SIZE (1..200)),
+        markdownBodyText            UTF8String (SIZE (1..16384)),
+        pinnedToDashboard           BOOLEAN
+    }
+
+    HierarchicalPersonalNoteClosedVersion2 ::= SEQUENCE {
+        recordIdentifier            UTF8String (SIZE (8..36)),
+        hasParentNote               BOOLEAN,
+        parentNoteIdentifier        UTF8String (SIZE (0..36)),
+        noteTitle                   UTF8String (SIZE (1..200)),
+        markdownBodyText            UTF8String (SIZE (1..16384)),
+        pinnedToDashboard           BOOLEAN
+    }
+
+    -- =========================================================================
+    -- 4. Plugin 2 — Reference-Only Document Catalog (Zero SQL Binary Blobs)
+    -- =========================================================================
+
+    DocumentCatalogCategoryEnum ::= ENUMERATED {
+        graduateSchool(0),
+        immigration(1),
+        career(2),
+        identification(3),
+        languageTest(4),
+        researchAndStudy(5),
+        financialStatement(6),
+        loanAndContract(7),
+        taxRecord(8),
+        insuranceAndWarranty(9),
+        corporateAndLegal(10),
+        receipt(11),
+        generalReference(12)
+    }
+
+    DocumentReferenceClosedVersion1 ::= SEQUENCE {
+        recordIdentifier                UTF8String (SIZE (8..36)),
+        fullEnglishTitle                UTF8String (SIZE (1..300)),
+        documentCategory                DocumentCatalogCategoryEnum,
+        hasDocumentDate                 BOOLEAN,
+        documentEpochDays               INTEGER (0..100000),
+        hasExpirationDate               BOOLEAN,
+        expirationEpochDays             INTEGER (0..100000),
+        plainEnglishSummary             UTF8String (SIZE (0..4096)),
+        cloudDriveReferenceUrl          UTF8String (SIZE (0..600)),
+        synchronizedCloudRelativePath   UTF8String (SIZE (0..500)),
+        localWorkstationFilePath        UTF8String (SIZE (0..600)),
+        originalFilename                UTF8String (SIZE (0..300)),
+        mimeContentType                 UTF8String (SIZE (0..128)),
+        fileSizeBytes                   INTEGER (0..1099511627776),
+        sha256ChecksumHex               UTF8String (SIZE (0..64))
+    }
+
+    -- =========================================================================
+    -- 5. Plugin 3 — Entity, Institution & Update Checklist Tracking Hub (CMDB)
+    -- =========================================================================
+
+    InstitutionCategoryEnum ::= ENUMERATED {
+        governmentIssuingBureau(0),
+        embassyConsulateOrVisaPost(1),
+        bankOrFinancialInstitution(2),
+        schoolOrEducationalInstitution(3),
+        landlordOrPropertyManagement(4),
+        utilityOrTelecommunicationsProvider(5),
+        vehicleRegistryOrTransportationAuthority(6),
+        insuranceProvider(7),
+        employerOrCorporateEntity(8),
+        otherInstitution(9)
+    }
+
+    TrackedRecordCategoryEnum ::= ENUMERATED {
+        identityDocument(0),
+        passport(1),
+        visaOrImmigrationPermit(2),
+        nonCriminalOrOfficialCertificate(3),
+        schoolDiplomaOrTranscript(4),
+        bankCardOrFinancialAccount(5),
+        bankStatement(6),
+        leaseOrTenancyAgreement(7),
+        utilityOrServiceAccount(8),
+        driverLicense(9),
+        vehicleOrCarRegistration(10),
+        insurancePolicy(11),
+        addressOrContactProfile(12),
+        otherTrackedRecord(13)
+    }
+
+    TrackedRecordLifecycleStatusEnum ::= ENUMERATED {
+        active(0),
+        pendingRenewalOrUpdate(1),
+        expired(2),
+        supersededOrClosed(3)
+    }
+
+    TrackedRelationshipRoleEnum ::= ENUMERATED {
+        credentialOnFileAtInstitution(0),
+        visaOrEndorsementOnDocument(1),
+        tiedLeaseOrSublease(2),
+        tiedUtilityOrPropertyService(3),
+        vehicleDriverLicenseOrRegistrationLink(4),
+        supportingDocumentOrRequirement(5),
+        generalRelatedEntityOrDependency(6)
+    }
+
+    TrackedInstitutionClosedVersion1 ::= SEQUENCE {
+        recordIdentifier            UTF8String (SIZE (8..36)),
+        institutionName             UTF8String (SIZE (1..255)),
+        institutionCategory         InstitutionCategoryEnum,
+        countryOrJurisdiction       UTF8String (SIZE (0..128)),
+        officeOrBranchLocation      UTF8String (SIZE (0..300)),
+        websiteOrPortalUrl          UTF8String (SIZE (0..500)),
+        contactDetails              UTF8String (SIZE (0..300)),
+        updateProcedureNotes        UTF8String (SIZE (0..2000))
+    }
+
+    TrackedRecordClosedVersion1 ::= SEQUENCE {
+        recordIdentifier                    UTF8String (SIZE (8..36)),
+        recordTitle                         UTF8String (SIZE (1..300)),
+        recordCategory                      TrackedRecordCategoryEnum,
+        lifecycleStatus                     TrackedRecordLifecycleStatusEnum,
+        documentOrAccountNumber             UTF8String (SIZE (0..255)),
+        hasIssuingInstitution               BOOLEAN,
+        issuingInstitutionIdentifier        UTF8String (SIZE (0..36)),
+        issuingCountryOrJurisdiction        UTF8String (SIZE (0..128)),
+        hasIssueEffectiveDate               BOOLEAN,
+        issueEffectiveEpochDays             INTEGER (0..100000),
+        hasExpirationEndDate                BOOLEAN,
+        expirationEndEpochDays              INTEGER (0..100000),
+        addressOnFile                       UTF8String (SIZE (0..500)),
+        phoneOrContactOnFile                UTF8String (SIZE (0..255)),
+        showOnCalendar                      BOOLEAN,
+        hasCustomCalendarDate               BOOLEAN,
+        customCalendarEpochDays             INTEGER (0..100000),
+        hasSupersededByRecord               BOOLEAN,
+        supersededByRecordIdentifier        UTF8String (SIZE (0..36)),
+        linkedCatalogDocumentIdentifiersCsv UTF8String (SIZE (0..1024)),
+        linkedPersonalNoteIdentifiersCsv    UTF8String (SIZE (0..1024)),
+        recordNotes                         UTF8String (SIZE (0..2000))
+    }
+
+    TrackedRelationshipClosedVersion1 ::= SEQUENCE {
+        recordIdentifier                UTF8String (SIZE (8..36)),
+        sourceRecordIdentifier          UTF8String (SIZE (8..36)),
+        hasRelatedInstitution           BOOLEAN,
+        relatedInstitutionIdentifier    UTF8String (SIZE (0..36)),
+        hasTargetRecord                 BOOLEAN,
+        targetRecordIdentifier          UTF8String (SIZE (0..36)),
+        relationshipRole                TrackedRelationshipRoleEnum,
+        isUpdatedAndCurrent             BOOLEAN,
+        updateRequiredReason            UTF8String (SIZE (0..300)),
+        hasLastUpdatedDate              BOOLEAN,
+        lastUpdatedOrVisitedEpochDays   INTEGER (0..100000),
+        showOnCalendar                  BOOLEAN,
+        hasTargetVisitDate              BOOLEAN,
+        targetVisitOrActionEpochDays    INTEGER (0..100000),
+        visitOrRelationshipNotes        UTF8String (SIZE (0..2000))
+    }
+
+    -- =========================================================================
+    -- 6. Plugin 4 — Immigration Pathways, Dossiers & Physical Presence Calculator
+    -- =========================================================================
+
+    ImmigrationJurisdictionEnum ::= ENUMERATED {
+        federalProgram(0),
+        ontario(1),
+        britishColumbia(2),
+        alberta(3),
+        quebec(4),
+        manitoba(5),
+        saskatchewan(6),
+        novaScotia(7),
+        newBrunswick(8),
+        newfoundlandAndLabrador(9),
+        princeEdwardIsland(10),
+        atlanticProgram(11),
+        ruralAndFrancophone(12),
+        yukon(13),
+        northwestTerritories(14)
+    }
+
+    ImmigrationStageEnum ::= ENUMERATED {
+        temporaryStudyPermit(0),
+        temporaryWorkPermit(1),
+        permanentResidence(2),
+        citizenship(3)
+    }
+
+    ImmigrationDossierWorkflowStageEnum ::= ENUMERATED {
+        monitoringPolicy(0),
+        preparingEvidence(1),
+        eligibleInPool(2),
+        invitationReceived(3),
+        applicationSubmitted(4),
+        applicationApproved(5),
+        closedOrSuperseded(6)
+    }
+
+    LegalResidencyStatusCategoryEnum ::= ENUMERATED {
+        visitor(0),
+        studyPermitHolder(1),
+        workPermitHolder(2),
+        permanentResident(3),
+        citizen(4)
+    }
+
+    ImmigrationPathwayNodeClosedVersion1 ::= SEQUENCE {
+        recordIdentifier                        UTF8String (SIZE (8..36)),
+        hasParentPathway                        BOOLEAN,
+        parentPathwayIdentifier                 UTF8String (SIZE (0..36)),
+        pathwayTitle                            UTF8String (SIZE (1..255)),
+        jurisdiction                            ImmigrationJurisdictionEnum,
+        immigrationStage                        ImmigrationStageEnum,
+        streamOrStatuteReference                UTF8String (SIZE (0..255)),
+        officialPolicyUrl                       UTF8String (SIZE (0..500)),
+        requiresJobOffer                        BOOLEAN,
+        eligibleForMastersWithoutJobOffer       BOOLEAN,
+        eligibleForDoctoralWithoutJobOffer      BOOLEAN,
+        minimumLanguageRequirement              UTF8String (SIZE (0..128)),
+        recentCutoffOrDrawNotes                 UTF8String (SIZE (0..255)),
+        eligibilityAndStrategyNotes             UTF8String (SIZE (0..4096)),
+        activePathway                           BOOLEAN,
+        hasLastVerifiedDate                     BOOLEAN,
+        lastVerifiedEpochDays                   INTEGER (0..100000)
+    }
+
+    ImmigrationPolicyUpdateClosedVersion1 ::= SEQUENCE {
+        recordIdentifier                UTF8String (SIZE (8..36)),
+        pathwayIdentifier               UTF8String (SIZE (8..36)),
+        effectiveOrAnnouncedEpochDays   INTEGER (0..100000),
+        headline                        UTF8String (SIZE (1..255)),
+        policyChangeSummary             UTF8String (SIZE (1..4096)),
+        officialAnnouncementUrl         UTF8String (SIZE (0..500))
+    }
+
+    ImmigrationStatusValidityPeriodClosedVersion1 ::= SEQUENCE {
+        recordIdentifier                UTF8String (SIZE (8..36)),
+        statusCategory                  LegalResidencyStatusCategoryEnum,
+        documentOrPermitDescription     UTF8String (SIZE (1..255)),
+        validityStartEpochDays          INTEGER (0..100000),
+        validityEndExclusiveEpochDays   INTEGER (1..100001),
+        hasRenewalReminderDate          BOOLEAN,
+        renewalReminderEpochDays        INTEGER (0..100000),
+        conditionsOrNotes               UTF8String (SIZE (0..2000))
+    }
+
+    PhysicalPresenceIntervalClosedVersion1 ::= SEQUENCE {
+        recordIdentifier                UTF8String (SIZE (8..36)),
+        arrivalStartEpochDays           INTEGER (0..100000),
+        departureEndExclusiveEpochDays  INTEGER (1..100001),
+        locatedInsideTargetCountry      BOOLEAN,
+        provinceOrLocation              UTF8String (SIZE (0..128)),
+        statusDuringInterval            LegalResidencyStatusCategoryEnum,
+        tripOrResidenceNotes            UTF8String (SIZE (0..255))
+    }
+
+    ImmigrationApplicationDossierClosedVersion1 ::= SEQUENCE {
+        recordIdentifier                UTF8String (SIZE (8..36)),
+        dossierTitle                    UTF8String (SIZE (1..255)),
+        hasPathway                      BOOLEAN,
+        pathwayIdentifier               UTF8String (SIZE (0..36)),
+        workflowStage                   ImmigrationDossierWorkflowStageEnum,
+        hasTargetSubmissionDate         BOOLEAN,
+        targetSubmissionEpochDays       INTEGER (0..100000),
+        hasHardDeadlineDate             BOOLEAN,
+        hardExpiryOrDeadlineEpochDays   INTEGER (0..100000),
+        hasSubmittedDate                BOOLEAN,
+        submittedEpochDays              INTEGER (0..100000),
+        applicationReferenceNumber      UTF8String (SIZE (0..128)),
+        strategyAndSubmissionNotes      UTF8String (SIZE (0..4096))
+    }
+
+    DossierChecklistRequirementClosedVersion1 ::= SEQUENCE {
+        recordIdentifier                UTF8String (SIZE (8..36)),
+        dossierIdentifier               UTF8String (SIZE (8..36)),
+        requirementTitle                UTF8String (SIZE (1..255)),
+        isCompleted                     BOOLEAN,
+        hasDueDate                      BOOLEAN,
+        dueEpochDays                    INTEGER (0..100000),
+        verificationNotes               UTF8String (SIZE (0..255))
+    }
+
+    CitizenshipResidencySummaryClosed ::= SEQUENCE {
+        evaluationAsOfEpochDays                 INTEGER (0..100000),
+        fiveYearWindowStartEpochDays            INTEGER (0..100000),
+        temporaryResidentRawDays                INTEGER (0..1825),
+        temporaryResidentCreditHalfDays         INTEGER (0..730),
+        permanentResidentDays                   INTEGER (0..1825),
+        permanentResidentObligationTargetDays   INTEGER (730..730),
+        citizenshipEffectiveHalfDays            INTEGER (0..4380),
+        citizenshipTargetHalfDays               INTEGER (2190..2190),
+        citizenshipRemainingHalfDays            INTEGER (0..2190)
+    }
+
+    -- =========================================================================
+    -- 7. Plugin 5 — Graduate Academics, Program Applications & Professor Outreach
+    -- =========================================================================
+
+    GraduateDegreeLevelEnum ::= ENUMERATED {
+        mastersThesis(0),
+        mastersCourseworkOrCoop(1),
+        doctoralPhd(2),
+        visitingResearchOrBridge(3)
+    }
+
+    ProgramApplicationStageEnum ::= ENUMERATED {
+        researching(0),
+        contactingProfessors(1),
+        preparingDocuments(2),
+        readyToSubmit(3),
+        submitted(4),
+        interviewing(5),
+        admitted(6),
+        waitlisted(7),
+        declinedOrClosed(8)
+    }
+
+    ProfessorOutreachStageEnum ::= ENUMERATED {
+        identified(0),
+        readingPapers(1),
+        readyToEmail(2),
+        initialOutreachSent(3),
+        followUpDue(4),
+        repliedPositive(5),
+        meetingScheduled(6),
+        potentialSupervisor(7),
+        notAcceptingOrClosed(8)
+    }
+
+    ResearchTopicNodeClosedVersion1 ::= SEQUENCE {
+        recordIdentifier                UTF8String (SIZE (8..36)),
+        hasParentTopic                  BOOLEAN,
+        parentTopicIdentifier           UTF8String (SIZE (0..36)),
+        topicTitle                      UTF8String (SIZE (1..255)),
+        keyQuestionsAndNotes            UTF8String (SIZE (0..4096)),
+        representativePapersOrLinks     UTF8String (SIZE (0..4096))
+    }
+
+    AcademicUniversityClosedVersion1 ::= SEQUENCE {
+        recordIdentifier                        UTF8String (SIZE (8..36)),
+        universityName                          UTF8String (SIZE (1..255)),
+        cityName                                UTF8String (SIZE (1..128)),
+        provinceOrJurisdiction                  ImmigrationJurisdictionEnum,
+        designatedLearningInstitutionNumber     UTF8String (SIZE (0..64)),
+        websiteUrl                              UTF8String (SIZE (0..500)),
+        institutionNotes                        UTF8String (SIZE (0..2000))
+    }
+
+    GraduateProgramApplicationClosedVersion1 ::= SEQUENCE {
+        recordIdentifier                        UTF8String (SIZE (8..36)),
+        universityIdentifier                    UTF8String (SIZE (8..36)),
+        programName                             UTF8String (SIZE (1..255)),
+        departmentName                          UTF8String (SIZE (0..255)),
+        degreeLevel                             GraduateDegreeLevelEnum,
+        intakeTerm                              UTF8String (SIZE (1..64)),
+        includesCooperativeEducation            BOOLEAN,
+        postGraduationWorkPermitEligible        BOOLEAN,
+        applicationStage                        ProgramApplicationStageEnum,
+        hasApplicationDeadline                  BOOLEAN,
+        applicationDeadlineEpochDays            INTEGER (0..100000),
+        hasEarlyFundingDeadline                 BOOLEAN,
+        earlyFundingDeadlineEpochDays           INTEGER (0..100000),
+        programUrl                              UTF8String (SIZE (0..500)),
+        estimatedAnnualTuitionMinorUnits        INTEGER (0..100000000),
+        fundingAndStipendNotes                  UTF8String (SIZE (0..2000)),
+        admissionRequirementsNotes              UTF8String (SIZE (0..2000)),
+        qualifyingPathwayIdentifiersCsv         UTF8String (SIZE (0..1024))
+    }
+
+    ProfessorContactClosedVersion1 ::= SEQUENCE {
+        recordIdentifier                        UTF8String (SIZE (8..36)),
+        fullName                                UTF8String (SIZE (1..255)),
+        titleOrRole                             UTF8String (SIZE (1..128)),
+        universityIdentifier                    UTF8String (SIZE (8..36)),
+        hasProgram                              BOOLEAN,
+        programIdentifier                       UTF8String (SIZE (0..36)),
+        contactEmailAddress                     UTF8String (SIZE (0..254)),
+        labOrHomepageUrl                        UTF8String (SIZE (0..500)),
+        scholarProfileUrl                       UTF8String (SIZE (0..500)),
+        outreachStage                           ProfessorOutreachStageEnum,
+        priorityRank                            INTEGER (1..10),
+        hasLastContactedDate                    BOOLEAN,
+        lastContactedEpochDays                  INTEGER (0..100000),
+        hasNextFollowUpDate                     BOOLEAN,
+        nextFollowUpEpochDays                   INTEGER (0..100000),
+        researchAlignmentNotes                  UTF8String (SIZE (0..4096)),
+        researchTopicIdentifiersCsv             UTF8String (SIZE (0..1024)),
+        proofOfWorkActivityIdentifiersCsv       UTF8String (SIZE (0..1024))
+    }
+
+    ProfessorOutreachInteractionClosedVersion1 ::= SEQUENCE {
+        recordIdentifier            UTF8String (SIZE (8..36)),
+        professorIdentifier         UTF8String (SIZE (8..36)),
+        interactionEpochDays        INTEGER (0..100000),
+        communicationChannel        UTF8String (SIZE (1..64)),
+        subjectOrTopic              UTF8String (SIZE (1..255)),
+        messageOrMeetingSummary     UTF8String (SIZE (0..4096)),
+        outcomeOrNextStep           UTF8String (SIZE (0..255))
+    }
+
+    -- =========================================================================
+    -- 8. Plugin 6 — Career Pipeline, Employers & Skilled Work Experience
+    -- =========================================================================
+
+    CareerOpportunityCategoryEnum ::= ENUMERATED {
+        internshipOrCoop(0),
+        researchAssistantship(1),
+        fullTimeJob(2)
+    }
+
+    CareerPipelineStageEnum ::= ENUMERATED {
+        targetIdentified(0),
+        referralOrOutreach(1),
+        applied(2),
+        onlineAssessmentOrScreen(3),
+        interviewing(4),
+        offerReceived(5),
+        accepted(6),
+        closedOrArchived(7)
+    }
+
+    OccupationSkillTeerCategoryEnum ::= ENUMERATED {
+        teer0Management(0),
+        teer1UniversityDegree(1),
+        teer2TechnicalSupervisory(2),
+        teer3IntermediateSkilled(3),
+        teer4Or5Entry(4)
+    }
+
+    EmployerOrganizationClosedVersion1 ::= SEQUENCE {
+        recordIdentifier                        UTF8String (SIZE (8..36)),
+        employerName                            UTF8String (SIZE (1..255)),
+        cityName                                UTF8String (SIZE (0..128)),
+        provinceOrJurisdiction                  ImmigrationJurisdictionEnum,
+        industrySector                          UTF8String (SIZE (0..128)),
+        careersPortalUrl                        UTF8String (SIZE (0..500)),
+        supportsWorkPermitOrNominationOffer     BOOLEAN,
+        contactsAndReferralNotes                UTF8String (SIZE (0..2000))
+    }
+
+    CareerOpportunityApplicationClosedVersion1 ::= SEQUENCE {
+        recordIdentifier                        UTF8String (SIZE (8..36)),
+        employerIdentifier                      UTF8String (SIZE (8..36)),
+        roleTitle                               UTF8String (SIZE (1..255)),
+        opportunityCategory                     CareerOpportunityCategoryEnum,
+        pipelineStage                           CareerPipelineStageEnum,
+        occupationClassificationCode            UTF8String (SIZE (0..16)),
+        skillTeerCategory                       OccupationSkillTeerCategoryEnum,
+        postingUrl                              UTF8String (SIZE (0..500)),
+        compensationNotes                       UTF8String (SIZE (0..128)),
+        hasAppliedDate                          BOOLEAN,
+        appliedEpochDays                        INTEGER (0..100000),
+        hasNextActionOrInterviewDate            BOOLEAN,
+        nextActionOrInterviewEpochDays          INTEGER (0..100000),
+        interviewAndStrategyNotes               UTF8String (SIZE (0..4096)),
+        proofOfWorkActivityIdentifiersCsv       UTF8String (SIZE (0..1024)),
+        qualifyingPathwayIdentifiersCsv         UTF8String (SIZE (0..1024))
+    }
+
+    WorkExperiencePeriodClosedVersion1 ::= SEQUENCE {
+        recordIdentifier                        UTF8String (SIZE (8..36)),
+        employerIdentifier                      UTF8String (SIZE (8..36)),
+        roleTitle                               UTF8String (SIZE (1..255)),
+        employmentStartEpochDays                INTEGER (0..100000),
+        employmentEndExclusiveEpochDays         INTEGER (1..100001),
+        hoursPerWeekTenths                      INTEGER (1..1680),
+        occupationClassificationCode            UTF8String (SIZE (0..16)),
+        skillTeerCategory                       OccupationSkillTeerCategoryEnum,
+        authorizedUnderFullTimeStudyPermit      BOOLEAN,
+        countsTowardExperienceClass             BOOLEAN,
+        hourlyOrAnnualWageNotes                 UTF8String (SIZE (0..128)),
+        referenceLetterAndPaystubNotes          UTF8String (SIZE (0..2000))
+    }
+
+    -- =========================================================================
+    -- 9. Plugin 7 — Public Presence Profiles & Proof-of-Work Cadence
+    -- =========================================================================
+
+    PublicPresencePlatformEnum ::= ENUMERATED {
+        linkedIn(0),
+        gitHub(1),
+        xSocial(2),
+        personalWebsiteOrBlog(3)
+    }
+
+    PublicActivityWorkflowStageEnum ::= ENUMERATED {
+        idea(0),
+        drafting(1),
+        readyToPublish(2),
+        published(3),
+        featuredProofOfWork(4)
+    }
+
+    PublicPresenceProfileClosedVersion1 ::= SEQUENCE {
+        recordIdentifier            UTF8String (SIZE (8..36)),
+        platformName                PublicPresencePlatformEnum,
+        handleOrUsername            UTF8String (SIZE (1..128)),
+        profileUrl                  UTF8String (SIZE (1..500)),
+        positioningHeadline         UTF8String (SIZE (0..280)),
+        currentFocusGoal            UTF8String (SIZE (0..2000)),
+        targetCadenceDays           INTEGER (1..365),
+        hasLastPublishedDate        BOOLEAN,
+        lastPublishedEpochDays      INTEGER (0..100000),
+        isActive                    BOOLEAN
+    }
+
+    PublicPresenceActivityClosedVersion1 ::= SEQUENCE {
+        recordIdentifier            UTF8String (SIZE (8..36)),
+        profileIdentifier           UTF8String (SIZE (8..36)),
+        activityTitle               UTF8String (SIZE (1..255)),
+        activityCategory            UTF8String (SIZE (1..64)),
+        workflowStage               PublicActivityWorkflowStageEnum,
+        hasPlannedPublishDate       BOOLEAN,
+        plannedPublishEpochDays     INTEGER (0..100000),
+        hasPublishedDate            BOOLEAN,
+        publishedEpochDays          INTEGER (0..100000),
+        publicUrl                   UTF8String (SIZE (0..500)),
+        draftOrSummaryNotes         UTF8String (SIZE (0..4096)),
+        engagementOrOutcomeNotes    UTF8String (SIZE (0..2000))
+    }
+
+    -- =========================================================================
+    -- 10. Plugin 8 — Structured Language Curriculum (5 Levels x 30 Lessons = 150)
+    -- =========================================================================
+
+    LanguageCurriculumLessonClosedVersion1 ::= SEQUENCE {
+        recordIdentifier            UTF8String (SIZE (8..36)),
+        curriculumLevelNumber       INTEGER (1..5),
+        lessonNumber                INTEGER (1..30),
+        speakingCompleted           BOOLEAN,
+        readingCompleted            BOOLEAN,
+        voiceCoachCompleted         BOOLEAN,
+        hasCompletedTimestamp       BOOLEAN,
+        completedEpochSeconds       INTEGER (0..4294967295),
+        customLessonNotes           UTF8String (SIZE (0..4096))
+    }
+
+    -- =========================================================================
+    -- 11. Plugin 9 — Double-Entry Zero-Sum Financial Ledger & Cash-Flow Plumbing
+    -- =========================================================================
+
+    AccountClassificationEnum ::= ENUMERATED {
+        asset(0),
+        liability(1),
+        equity(2),
+        income(3),
+        expense(4)
+    }
+
+    SettlementLifecycleStateEnum ::= ENUMERATED {
+        projected(0),
+        settled(1),
+        cancelled(2)
+    }
+
+    PartyAndJurisdictionEntryClosedVersion1 ::= SEQUENCE {
+        recordIdentifier            UTF8String (SIZE (8..36)),
+        partyCode                   UTF8String (SIZE (1..128)),
+        legalDisplayName            UTF8String (SIZE (1..255)),
+        partyCategory               UTF8String (SIZE (1..64)),
+        isoCountryCode              UTF8String (SIZE (2)),
+        subdivisionOrProvince       UTF8String (SIZE (0..64)),
+        partyNotes                  UTF8String (SIZE (0..2000))
+    }
+
+    FinancialInstrumentClosedVersion1 ::= SEQUENCE {
+        recordIdentifier            UTF8String (SIZE (8..36)),
+        instrumentCode              UTF8String (SIZE (1..64)),
+        instrumentName              UTF8String (SIZE (1..255)),
+        instrumentCategory          UTF8String (SIZE (1..64)),
+        isoCurrencyCode             UTF8String (SIZE (0..8)),
+        decimalSettlementScale      INTEGER (0..10)
+    }
+
+    RationalExchangeRateObservationClosedVersion1 ::= SEQUENCE {
+        recordIdentifier            UTF8String (SIZE (8..36)),
+        valuationEpochDays          INTEGER (0..100000),
+        baseInstrumentIdentifier    UTF8String (SIZE (8..36)),
+        quoteInstrumentIdentifier   UTF8String (SIZE (8..36)),
+        rateNumerator               INTEGER (1..1000000000000),
+        rateDenominator             INTEGER (1..1000000000000),
+        observationKind             UTF8String (SIZE (1..64))
+    }
+
+    ChartOfAccountsNodeClosedVersion1 ::= SEQUENCE {
+        recordIdentifier            UTF8String (SIZE (8..36)),
+        hasParentAccount            BOOLEAN,
+        parentAccountIdentifier     UTF8String (SIZE (0..36)),
+        accountCode                 UTF8String (SIZE (1..64)),
+        accountName                 UTF8String (SIZE (1..255)),
+        classification              AccountClassificationEnum,
+        isoCurrencyCode             UTF8String (SIZE (1..8)),
+        bookScope                   UTF8String (SIZE (1..32)),
+        isActive                    BOOLEAN
+    }
+
+    LedgerJournalEntryClosedVersion1 ::= SEQUENCE {
+        recordIdentifier                UTF8String (SIZE (8..36)),
+        idempotencyReference            UTF8String (SIZE (1..128)),
+        accountingEpochDays             INTEGER (0..100000),
+        effectiveEpochDays              INTEGER (0..100000),
+        narration                       UTF8String (SIZE (1..500)),
+        hasReversalTarget               BOOLEAN,
+        reversesJournalEntryIdentifier  UTF8String (SIZE (0..36)),
+        totalBalancedAmountMinorUnits   INTEGER (1..1000000000000)
+    }
+
+    LedgerJournalLineClosedVersion1 ::= SEQUENCE {
+        recordIdentifier            UTF8String (SIZE (8..36)),
+        journalEntryIdentifier      UTF8String (SIZE (8..36)),
+        lineNumber                  INTEGER (1..10000),
+        accountIdentifier           UTF8String (SIZE (8..36)),
+        isoCurrencyCode             UTF8String (SIZE (1..8)),
+        debitAmountMinorUnits       INTEGER (0..1000000000000),
+        creditAmountMinorUnits      INTEGER (0..1000000000000),
+        memoText                    UTF8String (SIZE (0..500))
+    }
+
+    FinancialContractClosedVersion1 ::= SEQUENCE {
+        recordIdentifier                UTF8String (SIZE (8..36)),
+        contractCode                    UTF8String (SIZE (1..128)),
+        contractTitle                   UTF8String (SIZE (1..255)),
+        contractCategory                UTF8String (SIZE (1..64)),
+        hasCounterparty                 BOOLEAN,
+        counterpartyIdentifier          UTF8String (SIZE (0..36)),
+        isoCurrencyCode                 UTF8String (SIZE (1..8)),
+        principalNotionalMinorUnits     INTEGER (0..1000000000000),
+        annualInterestBasisPoints       INTEGER (0..100000),
+        hasStartDate                    BOOLEAN,
+        startEpochDays                  INTEGER (0..100000),
+        hasMaturityDate                 BOOLEAN,
+        maturityEpochDays               INTEGER (0..100000),
+        contractTermsSummary            UTF8String (SIZE (0..4096))
+    }
+
+    ScheduledCashFlowLegClosedVersion1 ::= SEQUENCE {
+        recordIdentifier                    UTF8String (SIZE (8..36)),
+        contractIdentifier                  UTF8String (SIZE (8..36)),
+        legSequenceNumber                   INTEGER (1..10000),
+        eventCategory                       UTF8String (SIZE (1..64)),
+        nominalScheduleEpochDays            INTEGER (0..100000),
+        adjustedSettlementEpochDays         INTEGER (0..100000),
+        isoCurrencyCode                     UTF8String (SIZE (1..8)),
+        totalCashFlowMinorUnits             INTEGER (0..1000000000000),
+        principalComponentMinorUnits        INTEGER (0..1000000000000),
+        interestOrFeeComponentMinorUnits    INTEGER (0..1000000000000),
+        settlementState                     SettlementLifecycleStateEnum,
+        hasSettledJournalEntry              BOOLEAN,
+        settledJournalEntryIdentifier       UTF8String (SIZE (0..36))
+    }
+
+    -- =========================================================================
+    -- 12. Plugin 10 — Unified Calendar, +3/+7 Day Shifts & RFC 5545 .ics Feed
+    -- =========================================================================
+
+    CalendarEventCategoryEnum ::= ENUMERATED {
+        applicationOrDocumentCheck(0),
+        communityOrSocial(1),
+        academicOrResearch(2),
+        careerOrNetworking(3),
+        immigrationOrLegal(4),
+        personalOrTravel(5),
+        otherEventOrDeadline(6)
+    }
+
+    CalendarProjectionSourceGroupEnum ::= ENUMERATED {
+        standalone(0),
+        graduateSchool(1),
+        career(2),
+        immigration(3),
+        publicPresence(4),
+        documents(5),
+        entityTracking(6)
+    }
+
+    CalendarEventClosedVersion1 ::= SEQUENCE {
+        recordIdentifier            UTF8String (SIZE (8..36)),
+        eventTitle                  UTF8String (SIZE (1..255)),
+        eventCategory               CalendarEventCategoryEnum,
+        startEpochSeconds           INTEGER (0..4294967295),
+        endEpochSeconds             INTEGER (0..4294967295),
+        locationOrLink              UTF8String (SIZE (0..500)),
+        isCompleted                 BOOLEAN,
+        eventNotes                  UTF8String (SIZE (0..4096))
+    }
+
+    UnifiedCalendarProjectionEntryClosed ::= SEQUENCE {
+        uniqueProjectionIdentifier      UTF8String (SIZE (4..128)),
+        sourceRecordIdentifier          UTF8String (SIZE (8..36)),
+        sourceGroup                     CalendarProjectionSourceGroupEnum,
+        sourceBadgeLabel                UTF8String (SIZE (1..80)),
+        calendarTitle                   UTF8String (SIZE (1..300)),
+        startEpochSeconds               INTEGER (0..4294967295),
+        endEpochSeconds                 INTEGER (0..4294967295),
+        hasSpecificClockTime            BOOLEAN,
+        isCompleted                     BOOLEAN,
+        isStandaloneEditableEvent       BOOLEAN,
+        externalReferenceUrl            UTF8String (SIZE (0..600)),
+        summaryNotes                    UTF8String (SIZE (0..4096)),
+        rfc5545AlarmOffsetMinutes       INTEGER (-10080..0)
+    }
+
+    -- =========================================================================
+    -- 13. Zero-DDL Plugin Manifest, Dual-Tower HLC Sync, Pod Hydration & Backup
+    -- =========================================================================
 
     PluginExecutionTierEnum ::= ENUMERATED {
         tier1DeclarativeZeroRam(0),

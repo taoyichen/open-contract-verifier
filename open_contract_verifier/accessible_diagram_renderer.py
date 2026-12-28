@@ -238,12 +238,13 @@ def _build_accessible_html_and_markdown_tables(
             "</tr>"
         )
 
+    node_count = len(manifest.leaves_by_identifier)
     accessible_html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Verified 35-Node Closed-Contract Black-Box Port Adjacency Matrix</title>
+  <title>Verified {node_count}-Node Closed-Contract Black-Box Port Adjacency Matrix</title>
   <style>
     :root {{
       color-scheme: light dark;
@@ -303,7 +304,7 @@ def _build_accessible_html_and_markdown_tables(
   </header>
   <main id="main-content" tabindex="-1">
     <section aria-labelledby="matrix-heading">
-      <h2 id="matrix-heading">Complete 35-Node Black-Box Port &amp; Secret-Isolation Table</h2>
+      <h2 id="matrix-heading">Complete {node_count}-Node Black-Box Port &amp; Secret-Isolation Table</h2>
       <table>
         <caption>Every L2 black-box node, its L1 composite shell, swappable equivalence class, closed ASN.1 input/output wires with AST-computed Shannon bit capacities, and Microsoft Z3-verified forbidden secret boundaries.</caption>
         <thead>
@@ -341,39 +342,53 @@ def render_accessible_architecture_diagrams(
     """
     manifest = load_and_validate_topology_manifest(topology_xml_path)
     shannon_bits = compiled_asn1.shannon_bit_capacity_by_type
+    node_count = len(manifest.leaves_by_identifier)
 
     l1_mermaid, l1_boxes, l1_edges = _build_level1_quotient_mermaid(manifest, shannon_bits)
     tower_mermaid, tower_boxes, tower_edges = _build_subgraph_zoom_mermaid(
         manifest,
         shannon_bits,
         {"L1_CellTowerAppliance", "L1_PluginEcosystem", "L1_SqlStorageSubsystem"},
-        "Level 2 Zoom-In: Cell-Tower Appliance, Zero-DDL Plugins & Swappable Nine-Table SQL Storage",
+        "Level 2 Zoom-In: Cell-Tower Appliance (Elixir/Phoenix BEAM and Python), 13 Zero-DDL Plugins & Swappable SQL Storage",
+    )
+    plugin_mermaid, plugin_boxes, plugin_edges = _build_subgraph_zoom_mermaid(
+        manifest,
+        shannon_bits,
+        {"L1_PluginEcosystem"},
+        "Level 2 Zoom-In: Complete 13-Node Zero-DDL Plugin Ecosystem & T5 Broker-Mediated Cross-Contract Projections",
     )
     pod_mermaid, pod_boxes, pod_edges = _build_subgraph_zoom_mermaid(
         manifest,
         shannon_bits,
         {"L1_GlassBoxAgentPod"},
-        "Level 2 Zoom-In: Repo 5 gemma4-harness (Fixed 9-Slot Non-Root UID 1000 Glass-Box GPU Agent Pod)",
+        "Level 2 Zoom-In: unchained-agent-harness (Fixed 9-Slot Non-Root UID 1000 Glass-Box GPU Agent Pod)",
     )
     accessible_html, markdown_table_lines = _build_accessible_html_and_markdown_tables(manifest, shannon_bits)
 
     l1_svg = _render_accessible_box_list_svg(
         "level1-constellation",
         "Level 0 / Level 1 Global Black-Box Constellation & Quotient Shells",
-        f"Zoomed-out view of {len(manifest.composites_by_identifier)} composite black-box subsystems connected strictly by closed ITU-T ASN.1 contracts.",
+        f"Zoomed-out view of {len(manifest.composites_by_identifier)} composite black-box subsystems ({node_count} L2 nodes) connected strictly by closed ITU-T ASN.1 contracts.",
         l1_boxes,
         l1_edges,
     )
     tower_svg = _render_accessible_box_list_svg(
         "level2-cell-tower",
-        "Level 2 Zoom-In: Cell-Tower Appliance, Zero-DDL Plugins & Swappable SQL Storage",
-        "Internal L2 sub-graph showing T0..T6 Cell-Tower nodes, K1..K3 zero-DDL plugins, and S1A/S1B/S1C/S3 SQL storage engines.",
+        "Level 2 Zoom-In: Cell-Tower Appliance, 13 Zero-DDL Plugins & Swappable SQL Storage",
+        "Internal L2 sub-graph showing T0..T6 Cell-Tower nodes (Elixir/Phoenix BEAM and Python), K1..K13 zero-DDL plugins, and S1A/S1B/S1C/S3 SQL storage engines.",
         tower_boxes,
         tower_edges,
     )
+    plugin_svg = _render_accessible_box_list_svg(
+        "level2-plugin-ecosystem",
+        "Level 2 Zoom-In: Complete 13-Node Zero-DDL Plugin Ecosystem & Cross-Contract Projections",
+        "Zoomed-in view of all 10 domain plugins plus Tier-1/Tier-2 Grocery templates and Dormant Data Vault mediated strictly through T5 ClosedContractDataBrokerAndLenses with 0 SQL or Plugin-to-Plugin bypasses.",
+        plugin_boxes,
+        plugin_edges,
+    )
     pod_svg = _render_accessible_box_list_svg(
         "level2-glass-box-pod",
-        "Level 2 Zoom-In: gemma4-harness Fixed 9-Slot Glass-Box GPU Agent Pod",
+        "Level 2 Zoom-In: unchained-agent-harness Fixed 9-Slot Glass-Box GPU Agent Pod",
         "Internal L2 sub-graph showing P1..P9B Pod black boxes with zero cloud billing keys, local WebCrypto CSR leaf signing, and disjoint P8/P9 MCP/search planes.",
         pod_boxes,
         pod_edges,
@@ -393,7 +408,7 @@ def render_accessible_architecture_diagrams(
             "",
             "Accessible Vector Diagram: [level1_constellation.svg](level1_constellation.svg)",
             "",
-            "## 2. `Level 2` Zoom-In #1 — Inside `gemma4-harness` (Fixed 9-Slot Non-Root Glass-Box GPU Agent Pod)",
+            "## 2. `Level 2` Zoom-In #1 — Inside `unchained-agent-harness` (Fixed 9-Slot Non-Root UID 1000 Glass-Box GPU Agent Pod)",
             "",
             "```mermaid",
             pod_mermaid.strip(),
@@ -409,7 +424,15 @@ def render_accessible_architecture_diagrams(
             "",
             "Accessible Vector Diagram: [level2_cell_tower_plugins_storage.svg](level2_cell_tower_plugins_storage.svg)",
             "",
-            "## 4. Screen-Reader-Accessible Complete 35-Node Port & Secret-Isolation Matrix",
+            "## 4. `Level 2` Zoom-In #3 — Complete 13-Node Zero-DDL Plugin Ecosystem & Cross-Contract Projections",
+            "",
+            "```mermaid",
+            plugin_mermaid.strip(),
+            "```",
+            "",
+            "Accessible Vector Diagram: [level2_plugin_ecosystem_contracts.svg](level2_plugin_ecosystem_contracts.svg)",
+            "",
+            f"## 5. Screen-Reader-Accessible Complete {node_count}-Node Port & Secret-Isolation Matrix",
             "",
             "Standalone HTML WCAG 2.2 Matrix: [accessible_port_adjacency_matrix.html](accessible_port_adjacency_matrix.html)",
             "",
@@ -423,6 +446,8 @@ def render_accessible_architecture_diagrams(
         "level1_constellation.svg": l1_svg,
         "level2_cell_tower_plugins_storage.mmd": tower_mermaid,
         "level2_cell_tower_plugins_storage.svg": tower_svg,
+        "level2_plugin_ecosystem_contracts.mmd": plugin_mermaid,
+        "level2_plugin_ecosystem_contracts.svg": plugin_svg,
         "level2_glass_box_agent_pod.mmd": pod_mermaid,
         "level2_glass_box_agent_pod.svg": pod_svg,
         "accessible_port_adjacency_matrix.html": accessible_html,

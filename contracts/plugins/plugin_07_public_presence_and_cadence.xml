@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PluginManifest xmlns="urn:cell-tower:contract:plugin-manifest:1.0"
+                pluginIdentifier="public-presence-and-proof-of-work-cadence-version1"
+                executionTier="tier1_declarative_zero_ram"
+                requestsRawDatabaseUrl="false"
+                permitsOpenWildcardFields="false"
+                wcag22AccessibleLabelsComplete="true">
+  <RegistersClosedContract contractUri="urn:cell-tower:contract:public-presence-profile"
+                           contractVersion="1.0.0"
+                           asn1TypeName="PublicPresenceProfileClosedVersion1"
+                           zeroOpenWildcardsVerified="true"/>
+  <RegistersClosedContract contractUri="urn:cell-tower:contract:public-presence-activity"
+                           contractVersion="1.0.0"
+                           asn1TypeName="PublicPresenceActivityClosedVersion1"
+                           zeroOpenWildcardsVerified="true"/>
+  <CapabilityGrant targetContractUri="urn:cell-tower:contract:public-presence-profile"
+                   targetContractVersion="1.0.0"
+                   accessMode="read_and_write"/>
+  <CapabilityGrant targetContractUri="urn:cell-tower:contract:public-presence-activity"
+                   targetContractVersion="1.0.0"
+                   accessMode="read_and_write"/>
+</PluginManifest>

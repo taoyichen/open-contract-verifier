@@ -223,13 +223,21 @@ def execute_subcommand(parsed_arguments: argparse.Namespace) -> dict[str, Any]:
         lens_files = sorted((contracts_dir / "lenses").glob("*.smt2"))
         theory_files = sorted((contracts_dir / "theories").glob("*.smt2"))
         topology_path = contracts_dir / "system_topology_35_nodes.xml"
-        plugin_path = contracts_dir / "plugins" / "sample_grocery_version1_plugin.xml"
+        plugin_paths = sorted((contracts_dir / "plugins").glob("*.xml"))
         core_legal_path = contracts_dir / "legal" / "core-contract.smt2"
         overlay_legal_path = contracts_dir / "legal" / "banned-entities-overlay.xml"
 
         lenses_report = verify_bidirectional_lenses_and_projections(lens_files)
         topology_report = verify_hierarchical_black_box_topology(compiled_spec, topology_path, theory_files)
-        plugin_report = verify_plugin_manifest_and_contracts(plugin_path, asn1_path, lens_files)
+        plugin_reports = [
+            verify_plugin_manifest_and_contracts(
+                plugin_manifest_path,
+                asn1_path if index == 0 else None,
+                lens_files if index == 0 else None,
+                precompiled_asn1=compiled_spec,
+            )
+            for index, plugin_manifest_path in enumerate(plugin_paths)
+        ]
         legal_report = verify_and_compile_deontic_legal_perimeter(core_legal_path, overlay_legal_path)
         diagram_report = None
         if parsed_arguments.diagrams_dir is not None:
@@ -262,7 +270,8 @@ def execute_subcommand(parsed_arguments: argparse.Namespace) -> dict[str, Any]:
             },
             "G_CONTRACT_5_deontic_legal_and_clause_necessity": legal_report,
             "G_CONTRACT_6_plugin_and_diagrams": {
-                "plugin_verification": plugin_report,
+                "total_plugins_verified": len(plugin_reports),
+                "plugin_verifications": plugin_reports,
                 "diagram_rendering": diagram_report,
             },
         }

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PluginManifest xmlns="urn:cell-tower:contract:plugin-manifest:1.0"
+                pluginIdentifier="entity-and-institution-tracking-hub-version1"
+                executionTier="tier1_declarative_zero_ram"
+                requestsRawDatabaseUrl="false"
+                permitsOpenWildcardFields="false"
+                wcag22AccessibleLabelsComplete="true">
+  <RegistersClosedContract contractUri="urn:cell-tower:contract:tracked-institution"
+                           contractVersion="1.0.0"
+                           asn1TypeName="TrackedInstitutionClosedVersion1"
+                           zeroOpenWildcardsVerified="true"/>
+  <RegistersClosedContract contractUri="urn:cell-tower:contract:tracked-record"
+                           contractVersion="1.0.0"
+                           asn1TypeName="TrackedRecordClosedVersion1"
+                           zeroOpenWildcardsVerified="true"/>
+  <RegistersClosedContract contractUri="urn:cell-tower:contract:tracked-relationship"
+                           contractVersion="1.0.0"
+                           asn1TypeName="TrackedRelationshipClosedVersion1"
+                           zeroOpenWildcardsVerified="true"/>
+  <CapabilityGrant targetContractUri="urn:cell-tower:contract:tracked-institution"
+                   targetContractVersion="1.0.0"
+                   accessMode="read_and_write"/>
+  <CapabilityGrant targetContractUri="urn:cell-tower:contract:tracked-record"
+                   targetContractVersion="1.0.0"
+                   accessMode="read_and_write"/>
+  <CapabilityGrant targetContractUri="urn:cell-tower:contract:tracked-relationship"
+                   targetContractVersion="1.0.0"
+                   accessMode="read_and_write"/>
+  <CapabilityGrant targetContractUri="urn:cell-tower:contract:document-reference"
+                   targetContractVersion="1.0.0"
+                   accessMode="read_only"/>
+  <CapabilityGrant targetContractUri="urn:cell-tower:contract:personal-note"
+                   targetContractVersion="2.0.0"
+                   accessMode="read_only"/>
+</PluginManifest>

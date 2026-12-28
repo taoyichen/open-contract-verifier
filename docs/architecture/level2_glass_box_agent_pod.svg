@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 2052" width="980" height="2052" role="img" aria-labelledby="svg-title-level2-glass-box-pod" aria-describedby="svg-description-level2-glass-box-pod">
-  <title id="svg-title-level2-glass-box-pod">Level 2 Zoom-In: gemma4-harness Fixed 9-Slot Glass-Box GPU Agent Pod</title>
+  <title id="svg-title-level2-glass-box-pod">Level 2 Zoom-In: unchained-agent-harness Fixed 9-Slot Glass-Box GPU Agent Pod</title>
   <desc id="svg-description-level2-glass-box-pod">Internal L2 sub-graph showing P1..P9B Pod black boxes with zero cloud billing keys, local WebCrypto CSR leaf signing, and disjoint P8/P9 MCP/search planes.</desc>
   <rect x="0" y="0" width="980" height="2052" fill="#0B132B"/>
-  <text x="28" y="42" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700">Level 2 Zoom-In: gemma4-harness Fixed 9-Slot Glass-Box GPU Agent Pod</text>
+  <text x="28" y="42" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700">Level 2 Zoom-In: unchained-agent-harness Fixed 9-Slot Glass-Box GPU Agent Pod</text>
   <text x="28" y="70" fill="#E0FBFC" font-family="system-ui, -apple-system, sans-serif" font-size="14">Internal L2 sub-graph showing P1..P9B Pod black boxes with zero cloud billing keys, local WebCrypto CSR leaf signing, and disjoint P8/P9 MCP/search planes.</text>
   <rect x="28" y="92" width="924" height="68" rx="8" ry="8" fill="#1C2541" stroke="#6FFFE9" stroke-width="2"/>
   <text x="46" y="120" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="700">P1_PodCsrAndRamTlsKeygen — P1: Ephemeral RAM ECDSA P-256 TLS Keygen &amp; Public PKCS#10 CSR Emitter</text>
