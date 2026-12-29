@@ -23,7 +23,7 @@ flowchart TB
     T3_ComputeLeaseBroker_RamOnly["T3: Isolated RAM-Only Compute Lease & Emergency Wind-Down Broker (0 SQL Edges, 0 Plugin Edges)"]
     T4A_OperationalKernel_BEAM["T4A: Operational Kernel Slot A (Elixir + Phoenix LiveView + Bandit + Ecto + wax_ + Req on Erlang/OTP BEAM :asn1/:crypto)"]
     T4B_OperationalKernel_Python["T4B: Operational Kernel Slot B (Python FastAPI/Uvicorn + SQLAlchemy/psycopg + asn1tools + webauthn + runpod)"]
-    T5_ClosedContractDataBrokerAndLenses["T5: Closed-Contract Data Broker & SMT-Proven Bidirectional Lens / Cross-Plugin Projection Engine"]
+    T5_ClosedContractDataBrokerAndLenses["T5: Closed-Contract Data Broker, Bidirectional Lens & Neutral Boundary Port Bus (0 Domain/Calendar Logic)"]
     T6_DualTowerHlcSyncEngine["T6: Dual-Tower HLC Join-Semilattice & Conflict-Preserving Replication Engine (ASN.1 UPER)"]
   end
   EXT_ClientBrowser_PasskeyOrigin["External Boundary: Client Browser WebCrypto (Passkey PRF + Local @peculiar/x509 CSR Signer)"]
@@ -60,8 +60,12 @@ flowchart TB
   T4B_OperationalKernel_Python <-->|"WorkspaceSystemConfigurationClosed (1314.0 bits)"| T5_ClosedContractDataBrokerAndLenses
   T4A_OperationalKernel_BEAM <-->|"ExtendedPodLoadingParametersClosed (80514.2 bits)"| T5_ClosedContractDataBrokerAndLenses
   T4B_OperationalKernel_Python <-->|"ExtendedPodLoadingParametersClosed (80514.2 bits)"| T5_ClosedContractDataBrokerAndLenses
-  T4A_OperationalKernel_BEAM <-->|"UnifiedCalendarProjectionEntryClosed (42003.1 bits)"| T5_ClosedContractDataBrokerAndLenses
-  T4B_OperationalKernel_Python <-->|"UnifiedCalendarProjectionEntryClosed (42003.1 bits)"| T5_ClosedContractDataBrokerAndLenses
+  T4A_OperationalKernel_BEAM <-->|"TimeBoundScheduleSignalClosedVersion1 (44553.6 bits)"| T5_ClosedContractDataBrokerAndLenses
+  T4B_OperationalKernel_Python <-->|"TimeBoundScheduleSignalClosedVersion1 (44553.6 bits)"| T5_ClosedContractDataBrokerAndLenses
+  T4A_OperationalKernel_BEAM <-->|"ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)"| T5_ClosedContractDataBrokerAndLenses
+  T4B_OperationalKernel_Python <-->|"ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)"| T5_ClosedContractDataBrokerAndLenses
+  T4A_OperationalKernel_BEAM <-->|"TypedCrossArtifactLinkClosedVersion1 (5250.3 bits)"| T5_ClosedContractDataBrokerAndLenses
+  T4B_OperationalKernel_Python <-->|"TypedCrossArtifactLinkClosedVersion1 (5250.3 bits)"| T5_ClosedContractDataBrokerAndLenses
   T4A_OperationalKernel_BEAM -->|"DualTowerHlcReplicationFrameClosed (68179.2 bits) [Sealed:PasskeyPrfWrappingKey]"| T6_DualTowerHlcSyncEngine
   T4B_OperationalKernel_Python -->|"DualTowerHlcReplicationFrameClosed (68179.2 bits) [Sealed:PasskeyPrfWrappingKey]"| T6_DualTowerHlcSyncEngine
   T6_DualTowerHlcSyncEngine -->|"SynchronizationConflictReviewEntryClosed (150593.0 bits)"| T5_ClosedContractDataBrokerAndLenses
@@ -79,12 +83,17 @@ flowchart TB
   T5_ClosedContractDataBrokerAndLenses <-->|"ClosedDomainRecordV2 (1328.6 bits)"| K3_DormantCollectionVaultViewer
   T5_ClosedContractDataBrokerAndLenses <-->|"HierarchicalPersonalNoteClosedVersion2 (133250.0 bits)"| K4_Plugin_PersonalNotes
   T5_ClosedContractDataBrokerAndLenses <-->|"PersonalNoteClosedVersion1 (132961.0 bits)"| K4_Plugin_PersonalNotes
+  K4_Plugin_PersonalNotes -->|"ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)"| T5_ClosedContractDataBrokerAndLenses
   T5_ClosedContractDataBrokerAndLenses <-->|"DocumentReferenceClosedVersion1 (53070.9 bits)"| K5_Plugin_DocumentCatalog
+  K5_Plugin_DocumentCatalog -->|"ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)"| T5_ClosedContractDataBrokerAndLenses
+  K5_Plugin_DocumentCatalog -->|"TimeBoundScheduleSignalClosedVersion1 (44553.6 bits)"| T5_ClosedContractDataBrokerAndLenses
   T5_ClosedContractDataBrokerAndLenses <-->|"TrackedInstitutionClosedVersion1 (28155.3 bits)"| K6_Plugin_EntityAndInstitutionTracking
-  T5_ClosedContractDataBrokerAndLenses <-->|"TrackedRecordClosedVersion1 (44813.6 bits)"| K6_Plugin_EntityAndInstitutionTracking
+  T5_ClosedContractDataBrokerAndLenses <-->|"TrackedRecordClosedVersion1 (28429.6 bits)"| K6_Plugin_EntityAndInstitutionTracking
   T5_ClosedContractDataBrokerAndLenses <-->|"TrackedRelationshipClosedVersion1 (19594.0 bits)"| K6_Plugin_EntityAndInstitutionTracking
-  T5_ClosedContractDataBrokerAndLenses <-->|"DocumentReferenceClosedVersion1 (53070.9 bits)"| K6_Plugin_EntityAndInstitutionTracking
-  T5_ClosedContractDataBrokerAndLenses <-->|"HierarchicalPersonalNoteClosedVersion2 (133250.0 bits)"| K6_Plugin_EntityAndInstitutionTracking
+  K6_Plugin_EntityAndInstitutionTracking -->|"ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)"| T5_ClosedContractDataBrokerAndLenses
+  K6_Plugin_EntityAndInstitutionTracking -->|"TimeBoundScheduleSignalClosedVersion1 (44553.6 bits)"| T5_ClosedContractDataBrokerAndLenses
+  T5_ClosedContractDataBrokerAndLenses <-->|"ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)"| K6_Plugin_EntityAndInstitutionTracking
+  T5_ClosedContractDataBrokerAndLenses <-->|"TypedCrossArtifactLinkClosedVersion1 (5250.3 bits)"| K6_Plugin_EntityAndInstitutionTracking
   T5_ClosedContractDataBrokerAndLenses <-->|"ImmigrationPathwayNodeClosedVersion1 (44516.5 bits)"| K7_Plugin_ImmigrationAndPhysicalPresence
   T5_ClosedContractDataBrokerAndLenses <-->|"ImmigrationPolicyUpdateClosedVersion1 (39400.6 bits)"| K7_Plugin_ImmigrationAndPhysicalPresence
   T5_ClosedContractDataBrokerAndLenses <-->|"ImmigrationStatusValidityPeriodClosedVersion1 (18381.2 bits)"| K7_Plugin_ImmigrationAndPhysicalPresence
@@ -92,21 +101,30 @@ flowchart TB
   T5_ClosedContractDataBrokerAndLenses <-->|"ImmigrationApplicationDossierClosedVersion1 (36464.6 bits)"| K7_Plugin_ImmigrationAndPhysicalPresence
   T5_ClosedContractDataBrokerAndLenses <-->|"DossierChecklistRequirementClosedVersion1 (4674.6 bits)"| K7_Plugin_ImmigrationAndPhysicalPresence
   T5_ClosedContractDataBrokerAndLenses <-->|"CitizenshipResidencySummaryClosed (87.6 bits)"| K7_Plugin_ImmigrationAndPhysicalPresence
+  K7_Plugin_ImmigrationAndPhysicalPresence -->|"ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)"| T5_ClosedContractDataBrokerAndLenses
+  K7_Plugin_ImmigrationAndPhysicalPresence -->|"TimeBoundScheduleSignalClosedVersion1 (44553.6 bits)"| T5_ClosedContractDataBrokerAndLenses
   T5_ClosedContractDataBrokerAndLenses <-->|"ResearchTopicNodeClosedVersion1 (68153.0 bits)"| K8_Plugin_GraduateAcademicsAndOutreach
-  T5_ClosedContractDataBrokerAndLenses <-->|"AcademicUniversityClosedVersion1 (23867.9 bits)"| K8_Plugin_GraduateAcademicsAndOutreach
-  T5_ClosedContractDataBrokerAndLenses <-->|"GraduateProgramApplicationClosedVersion1 (49429.0 bits)"| K8_Plugin_GraduateAcademicsAndOutreach
-  T5_ClosedContractDataBrokerAndLenses <-->|"ProfessorContactClosedVersion1 (63154.7 bits)"| K8_Plugin_GraduateAcademicsAndOutreach
+  T5_ClosedContractDataBrokerAndLenses <-->|"AcademicUniversityClosedVersion1 (24888.0 bits)"| K8_Plugin_GraduateAcademicsAndOutreach
+  T5_ClosedContractDataBrokerAndLenses <-->|"GraduateProgramApplicationClosedVersion1 (41237.0 bits)"| K8_Plugin_GraduateAcademicsAndOutreach
+  T5_ClosedContractDataBrokerAndLenses <-->|"ProfessorContactClosedVersion1 (54962.7 bits)"| K8_Plugin_GraduateAcademicsAndOutreach
   T5_ClosedContractDataBrokerAndLenses <-->|"ProfessorOutreachInteractionClosedVersion1 (37952.6 bits)"| K8_Plugin_GraduateAcademicsAndOutreach
-  T5_ClosedContractDataBrokerAndLenses <-->|"ImmigrationPathwayNodeClosedVersion1 (44516.5 bits)"| K8_Plugin_GraduateAcademicsAndOutreach
-  T5_ClosedContractDataBrokerAndLenses <-->|"PublicPresenceActivityClosedVersion1 (55933.5 bits)"| K8_Plugin_GraduateAcademicsAndOutreach
-  T5_ClosedContractDataBrokerAndLenses <-->|"EmployerOrganizationClosedVersion1 (24380.9 bits)"| K9_Plugin_CareerAndWorkExperience
-  T5_ClosedContractDataBrokerAndLenses <-->|"CareerOpportunityApplicationClosedVersion1 (56962.1 bits)"| K9_Plugin_CareerAndWorkExperience
+  K8_Plugin_GraduateAcademicsAndOutreach -->|"ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)"| T5_ClosedContractDataBrokerAndLenses
+  K8_Plugin_GraduateAcademicsAndOutreach -->|"TimeBoundScheduleSignalClosedVersion1 (44553.6 bits)"| T5_ClosedContractDataBrokerAndLenses
+  T5_ClosedContractDataBrokerAndLenses <-->|"ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)"| K8_Plugin_GraduateAcademicsAndOutreach
+  T5_ClosedContractDataBrokerAndLenses <-->|"TypedCrossArtifactLinkClosedVersion1 (5250.3 bits)"| K8_Plugin_GraduateAcademicsAndOutreach
+  T5_ClosedContractDataBrokerAndLenses <-->|"EmployerOrganizationClosedVersion1 (25401.0 bits)"| K9_Plugin_CareerAndWorkExperience
+  T5_ClosedContractDataBrokerAndLenses <-->|"CareerOpportunityApplicationClosedVersion1 (40578.1 bits)"| K9_Plugin_CareerAndWorkExperience
   T5_ClosedContractDataBrokerAndLenses <-->|"WorkExperiencePeriodClosedVersion1 (19816.2 bits)"| K9_Plugin_CareerAndWorkExperience
-  T5_ClosedContractDataBrokerAndLenses <-->|"ImmigrationPathwayNodeClosedVersion1 (44516.5 bits)"| K9_Plugin_CareerAndWorkExperience
-  T5_ClosedContractDataBrokerAndLenses <-->|"PublicPresenceActivityClosedVersion1 (55933.5 bits)"| K9_Plugin_CareerAndWorkExperience
+  K9_Plugin_CareerAndWorkExperience -->|"ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)"| T5_ClosedContractDataBrokerAndLenses
+  K9_Plugin_CareerAndWorkExperience -->|"TimeBoundScheduleSignalClosedVersion1 (44553.6 bits)"| T5_ClosedContractDataBrokerAndLenses
+  T5_ClosedContractDataBrokerAndLenses <-->|"ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)"| K9_Plugin_CareerAndWorkExperience
+  T5_ClosedContractDataBrokerAndLenses <-->|"TypedCrossArtifactLinkClosedVersion1 (5250.3 bits)"| K9_Plugin_CareerAndWorkExperience
   T5_ClosedContractDataBrokerAndLenses <-->|"PublicPresenceProfileClosedVersion1 (23581.1 bits)"| K10_Plugin_PublicPresenceAndCadence
   T5_ClosedContractDataBrokerAndLenses <-->|"PublicPresenceActivityClosedVersion1 (55933.5 bits)"| K10_Plugin_PublicPresenceAndCadence
+  K10_Plugin_PublicPresenceAndCadence -->|"ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)"| T5_ClosedContractDataBrokerAndLenses
+  K10_Plugin_PublicPresenceAndCadence -->|"TimeBoundScheduleSignalClosedVersion1 (44553.6 bits)"| T5_ClosedContractDataBrokerAndLenses
   T5_ClosedContractDataBrokerAndLenses <-->|"LanguageCurriculumLessonClosedVersion1 (33099.2 bits)"| K11_Plugin_LanguageCurriculum
+  K11_Plugin_LanguageCurriculum -->|"ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)"| T5_ClosedContractDataBrokerAndLenses
   T5_ClosedContractDataBrokerAndLenses <-->|"PartyAndJurisdictionEntryClosedVersion1 (20392.0 bits)"| K12_Plugin_DoubleEntryFinancialLedger
   T5_ClosedContractDataBrokerAndLenses <-->|"FinancialInstrumentClosedVersion1 (3419.5 bits)"| K12_Plugin_DoubleEntryFinancialLedger
   T5_ClosedContractDataBrokerAndLenses <-->|"RationalExchangeRateObservationClosedVersion1 (1472.3 bits)"| K12_Plugin_DoubleEntryFinancialLedger
@@ -115,5 +133,8 @@ flowchart TB
   T5_ClosedContractDataBrokerAndLenses <-->|"LedgerJournalLineClosedVersion1 (5021.0 bits)"| K12_Plugin_DoubleEntryFinancialLedger
   T5_ClosedContractDataBrokerAndLenses <-->|"FinancialContractClosedVersion1 (37076.7 bits)"| K12_Plugin_DoubleEntryFinancialLedger
   T5_ClosedContractDataBrokerAndLenses <-->|"ScheduledCashFlowLegClosedVersion1 (1608.7 bits)"| K12_Plugin_DoubleEntryFinancialLedger
+  K12_Plugin_DoubleEntryFinancialLedger -->|"ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)"| T5_ClosedContractDataBrokerAndLenses
+  K12_Plugin_DoubleEntryFinancialLedger -->|"TimeBoundScheduleSignalClosedVersion1 (44553.6 bits)"| T5_ClosedContractDataBrokerAndLenses
   T5_ClosedContractDataBrokerAndLenses <-->|"CalendarEventClosedVersion1 (39163.8 bits)"| K13_Plugin_UnifiedCalendarAndIcsAlerts
-  T5_ClosedContractDataBrokerAndLenses <-->|"UnifiedCalendarProjectionEntryClosed (42003.1 bits)"| K13_Plugin_UnifiedCalendarAndIcsAlerts
+  K13_Plugin_UnifiedCalendarAndIcsAlerts -->|"TimeBoundScheduleSignalClosedVersion1 (44553.6 bits)"| T5_ClosedContractDataBrokerAndLenses
+  T5_ClosedContractDataBrokerAndLenses <-->|"TimeBoundScheduleSignalClosedVersion1 (44553.6 bits)"| K13_Plugin_UnifiedCalendarAndIcsAlerts

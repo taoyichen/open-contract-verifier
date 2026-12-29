@@ -22,6 +22,13 @@ from open_contract_verifier.closed_contract_compiler import (
 
 SCHEMAS_DIRECTORY = Path(__file__).resolve().parent / "schemas"
 SECRET_CAPABLE_SHANNON_BIT_THRESHOLD = 128.0
+NEUTRAL_BOUNDARY_PORT_ASN1_TYPES: frozenset[str] = frozenset(
+    {
+        "TimeBoundScheduleSignalClosedVersion1",
+        "ExportedArtifactDescriptorClosedVersion1",
+        "TypedCrossArtifactLinkClosedVersion1",
+    }
+)
 
 
 @dataclass(frozen=True)
@@ -291,6 +298,28 @@ def verify_hierarchical_black_box_topology(
                 f"Illegal private-MCP-to-public-search exfiltration bridge (`P8 -> P9`): {dataflow_edge.edge_identifier}"
             )
 
+    # Law 5: Strict Black-Box Private-Contract Disjointness across all active plugins (`optional_plugin`).
+    # No two active plugins may touch the same private ASN.1 contract type; collaboration MUST use neutral boundary port contracts!
+    private_contract_owners: dict[str, set[str]] = {}
+    for call_edge in manifest.call_edges:
+        for endpoint_node in (call_edge.source_node, call_edge.target_node):
+            endpoint_leaf = manifest.leaves_by_identifier[endpoint_node]
+            if (
+                endpoint_leaf.parent_composite_identifier == "L1_PluginEcosystem"
+                and endpoint_leaf.swappable_group == "optional_plugin"
+                and call_edge.asn1_contract_type not in NEUTRAL_BOUNDARY_PORT_ASN1_TYPES
+            ):
+                owners = private_contract_owners.setdefault(call_edge.asn1_contract_type, set())
+                owners.add(endpoint_node)
+                if len(owners) > 1:
+                    sorted_owners = sorted(owners)
+                    raise ClosedContractViolationError(
+                        f"Black-Box Encapsulation Breach: private ASN.1 contract `{call_edge.asn1_contract_type}` "
+                        f"is shared across multiple active plugins {sorted_owners}; plugins must keep private state "
+                        f"100% disjoint and collaborate solely via neutral boundary port contracts "
+                        f"{sorted(NEUTRAL_BOUNDARY_PORT_ASN1_TYPES)}."
+                    )
+
     # Cut-set survivability when any single optional plugin OR all optional plugins (`optional_plugin`) are unplugged
     optional_plugin_node_identifiers = [
         leaf_node.node_identifier
@@ -525,6 +554,7 @@ def verify_hierarchical_black_box_topology(
         "synchronous_rpc_call_graph_deadlock_free_dag": True,
         "assume_guarantee_port_subtyping_passed": True,
         "zero_plugin_to_sql_or_pod_to_sql_or_p8_to_p9_bypasses": True,
+        "strict_plugin_private_contract_disjointness_verified": True,
         "liskov_verified_swappable_groups": swappable_groups,
         "compositional_zoom_refinement_verified": True,
         "ast_shannon_secret_reachability": secret_reachability,
@@ -541,7 +571,8 @@ def verify_plugin_manifest_and_contracts(
     """
     Self-service verifier (`open-contract-verifier check-plugin`) for plugin authors:
     Enforces closed XSD 1.1 plugin manifest invariants (`0` DATABASE_URL, `0` open wildcards,
-    `0` `:vault:` URIs, `WCAG 2.2` labels ready) and verifies attached `.asn` / `.smt2` lenses.
+    `0` `:vault:` URIs, `0` cross-plugin private contract grants, `WCAG 2.2` labels ready)
+    and verifies neutral `urn:cell-tower:port:*` ports plus attached `.asn` / `.smt2` lenses.
     """
     schema_path = SCHEMAS_DIRECTORY / "plugin_manifest_closed.xsd"
     schema_text = schema_path.read_text(encoding="utf-8")
@@ -561,6 +592,28 @@ def verify_plugin_manifest_and_contracts(
     plugin_identifier = str(root_element.attrib["pluginIdentifier"])
     execution_tier = str(root_element.attrib["executionTier"])
 
+    emitted_neutral_ports: list[str] = []
+    consumed_neutral_ports: list[str] = []
+    for emitted_node in root_element.xpath("pm:EmitsNeutralBoundaryPort", namespaces=namespace_map):
+        port_uri = str(emitted_node.attrib["boundaryPortUri"])
+        port_asn1_type = str(emitted_node.attrib["asn1PortTypeName"])
+        if port_asn1_type not in NEUTRAL_BOUNDARY_PORT_ASN1_TYPES:
+            raise ClosedContractViolationError(
+                f"Plugin `{plugin_identifier}` attempted to emit non-neutral private ASN.1 type "
+                f"`{port_asn1_type}` across boundary port `{port_uri}`."
+            )
+        emitted_neutral_ports.append(port_uri)
+
+    for consumed_node in root_element.xpath("pm:ConsumesNeutralBoundaryPort", namespaces=namespace_map):
+        port_uri = str(consumed_node.attrib["boundaryPortUri"])
+        port_asn1_type = str(consumed_node.attrib["asn1PortTypeName"])
+        if port_asn1_type not in NEUTRAL_BOUNDARY_PORT_ASN1_TYPES:
+            raise ClosedContractViolationError(
+                f"Plugin `{plugin_identifier}` attempted to consume non-neutral private ASN.1 type "
+                f"`{port_asn1_type}` across boundary port `{port_uri}`."
+            )
+        consumed_neutral_ports.append(port_uri)
+
     compiled_asn1_summary: dict[str, Any] | None = None
     compiled_spec = precompiled_asn1
     if compiled_spec is None and asn1_contract_path is not None:
@@ -571,6 +624,21 @@ def verify_plugin_manifest_and_contracts(
             if declared_type_name not in compiled_spec.shannon_bit_capacity_by_type:
                 raise ClosedContractViolationError(
                     f"Plugin `{plugin_identifier}` registers ASN.1 type `{declared_type_name}` "
+                    f"not present in compiled ASN.1 module `{compiled_spec.module_name}`."
+                )
+            if declared_type_name in NEUTRAL_BOUNDARY_PORT_ASN1_TYPES:
+                raise ClosedContractViolationError(
+                    f"Plugin `{plugin_identifier}` cannot claim private ownership of neutral boundary port "
+                    f"type `{declared_type_name}`."
+                )
+        for port_element in root_element.xpath(
+            "pm:EmitsNeutralBoundaryPort | pm:ConsumesNeutralBoundaryPort",
+            namespaces=namespace_map,
+        ):
+            port_type_name = str(port_element.attrib["asn1PortTypeName"])
+            if port_type_name not in compiled_spec.shannon_bit_capacity_by_type:
+                raise ClosedContractViolationError(
+                    f"Plugin `{plugin_identifier}` references neutral port ASN.1 type `{port_type_name}` "
                     f"not present in compiled ASN.1 module `{compiled_spec.module_name}`."
                 )
         compiled_asn1_summary = {
@@ -593,6 +661,61 @@ def verify_plugin_manifest_and_contracts(
         "permits_open_wildcard_fields": False,
         "wcag22_accessible_labels_complete": True,
         "zero_vault_uri_grants": True,
+        "strict_self_contained_private_grants": True,
+        "emitted_neutral_boundary_ports": emitted_neutral_ports,
+        "consumed_neutral_boundary_ports": consumed_neutral_ports,
         "compiled_asn1_contract": compiled_asn1_summary,
         "verified_lenses": verified_lenses,
+    }
+
+
+def verify_plugin_ecosystem_private_state_disjointness(
+    plugin_manifest_paths: list[Path],
+) -> dict[str, Any]:
+    """
+    Verifies across an entire ecosystem of plugin manifests that:
+    1. Every `pluginIdentifier` is unique.
+    2. No two distinct plugins ever claim the same `(contractUri, contractVersion)` or private `asn1TypeName`
+       (Version-1 and Version-2 hot-swap cartridges on the same domain URI must declare distinct versions & types).
+    """
+    namespace_map = {"pm": "urn:cell-tower:contract:plugin-manifest:1.0"}
+    seen_plugin_identifiers: set[str] = set()
+    owner_by_uri_and_version: dict[tuple[str, str], str] = {}
+    owner_by_private_asn1_type: dict[str, str] = {}
+
+    for manifest_path in sorted(plugin_manifest_paths):
+        root_element = xml_element_tree.fromstring(manifest_path.read_bytes())
+        plugin_identifier = str(root_element.attrib["pluginIdentifier"])
+        if plugin_identifier in seen_plugin_identifiers:
+            raise ClosedContractViolationError(
+                f"Duplicate pluginIdentifier `{plugin_identifier}` in plugin ecosystem."
+            )
+        seen_plugin_identifiers.add(plugin_identifier)
+
+        for registered_node in root_element.xpath("pm:RegistersClosedContract", namespaces=namespace_map):
+            contract_uri = str(registered_node.attrib["contractUri"])
+            contract_version = str(registered_node.attrib["contractVersion"])
+            asn1_type_name = str(registered_node.attrib["asn1TypeName"])
+
+            uri_version_key = (contract_uri, contract_version)
+            if uri_version_key in owner_by_uri_and_version:
+                previous_owner = owner_by_uri_and_version[uri_version_key]
+                raise ClosedContractViolationError(
+                    f"Black-Box Encapsulation Breach: private contract `{contract_uri}@{contract_version}` "
+                    f"is claimed by both `{previous_owner}` and `{plugin_identifier}`."
+                )
+            owner_by_uri_and_version[uri_version_key] = plugin_identifier
+
+            if asn1_type_name in owner_by_private_asn1_type:
+                previous_owner = owner_by_private_asn1_type[asn1_type_name]
+                raise ClosedContractViolationError(
+                    f"Black-Box Encapsulation Breach: private ASN.1 contract `{asn1_type_name}` "
+                    f"is claimed by both `{previous_owner}` and `{plugin_identifier}`."
+                )
+            owner_by_private_asn1_type[asn1_type_name] = plugin_identifier
+
+    return {
+        "total_plugins_checked": len(seen_plugin_identifiers),
+        "total_disjoint_private_contracts": len(owner_by_private_asn1_type),
+        "zero_shared_private_contracts": True,
     }

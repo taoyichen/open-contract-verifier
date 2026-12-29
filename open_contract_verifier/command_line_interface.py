@@ -24,6 +24,7 @@ from open_contract_verifier.deontic_legal_prover_and_compiler import (
 )
 from open_contract_verifier.hierarchical_topology_prover import (
     verify_hierarchical_black_box_topology,
+    verify_plugin_ecosystem_private_state_disjointness,
     verify_plugin_manifest_and_contracts,
 )
 from open_contract_verifier.publish_readiness_auditor import (
@@ -238,6 +239,7 @@ def execute_subcommand(parsed_arguments: argparse.Namespace) -> dict[str, Any]:
             )
             for index, plugin_manifest_path in enumerate(plugin_paths)
         ]
+        ecosystem_disjointness = verify_plugin_ecosystem_private_state_disjointness(plugin_paths)
         legal_report = verify_and_compile_deontic_legal_perimeter(core_legal_path, overlay_legal_path)
         diagram_report = None
         if parsed_arguments.diagrams_dir is not None:
@@ -263,6 +265,7 @@ def execute_subcommand(parsed_arguments: argparse.Namespace) -> dict[str, Any]:
                 "total_call_edges": topology_report["total_call_edges"],
                 "total_bidirectional_dataflow_edges": topology_report["total_bidirectional_dataflow_edges"],
                 "synchronous_rpc_call_graph_deadlock_free_dag": topology_report["synchronous_rpc_call_graph_deadlock_free_dag"],
+                "strict_plugin_private_contract_disjointness_verified": topology_report["strict_plugin_private_contract_disjointness_verified"],
                 "compositional_zoom_refinement_verified": topology_report["compositional_zoom_refinement_verified"],
                 "liskov_verified_swappable_groups": topology_report["liskov_verified_swappable_groups"],
                 "ast_shannon_secret_reachability": topology_report["ast_shannon_secret_reachability"],
@@ -271,6 +274,7 @@ def execute_subcommand(parsed_arguments: argparse.Namespace) -> dict[str, Any]:
             "G_CONTRACT_5_deontic_legal_and_clause_necessity": legal_report,
             "G_CONTRACT_6_plugin_and_diagrams": {
                 "total_plugins_verified": len(plugin_reports),
+                "ecosystem_private_state_disjointness": ecosystem_disjointness,
                 "plugin_verifications": plugin_reports,
                 "diagram_rendering": diagram_report,
             },

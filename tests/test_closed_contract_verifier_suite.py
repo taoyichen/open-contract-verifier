@@ -14,6 +14,7 @@ from open_contract_verifier import (
     verify_bidirectional_lenses_and_projections,
     verify_closed_xml_schema_without_wildcards,
     verify_hierarchical_black_box_topology,
+    verify_plugin_ecosystem_private_state_disjointness,
     verify_plugin_manifest_and_contracts,
     verify_smtlib2_proof_module,
 )
@@ -47,7 +48,7 @@ def test_complete_reference_system_passes_all_subgates(tmp_path: Path) -> None:
     compiled_spec = compile_closed_asn1_specification(
         (CONTRACTS_DIRECTORY / "MainframeClosedSystemContracts.asn").read_text(encoding="utf-8")
     )
-    assert compiled_spec.total_types_compiled == 92
+    assert compiled_spec.total_types_compiled == 95
     render_accessible_architecture_diagrams(
         compiled_spec,
         CONTRACTS_DIRECTORY / "system_topology_35_nodes.xml",
@@ -125,7 +126,7 @@ def test_canonical_bijection_blocks_trailing_bytes_and_unknown_keys() -> None:
 def test_bidirectional_lens_prover_catches_vacuous_premises_and_broken_getput() -> None:
     lens_files = sorted((CONTRACTS_DIRECTORY / "lenses").glob("*.smt2"))
     report = verify_bidirectional_lenses_and_projections(lens_files)
-    assert report["total_lenses_and_projections_proven"] == 4
+    assert report["total_lenses_and_projections_proven"] == 5
 
     theory_files = sorted((CONTRACTS_DIRECTORY / "theories").glob("*.smt2"))
     theory_report = verify_bidirectional_lenses_and_projections(theory_files)
@@ -145,6 +146,10 @@ def test_bidirectional_lens_prover_catches_vacuous_premises_and_broken_getput() 
         assert manifest_report["permits_open_wildcard_fields"] is False
         assert manifest_report["wcag22_accessible_labels_complete"] is True
         assert manifest_report["zero_vault_uri_grants"] is True
+        assert manifest_report["strict_self_contained_private_grants"] is True
+
+    disjointness_report = verify_plugin_ecosystem_private_state_disjointness(plugin_manifests)
+    assert disjointness_report["zero_shared_private_contracts"] is True
 
     vacuous_smt2 = """
     (set-logic ALL)
@@ -214,7 +219,7 @@ def test_topology_prover_catches_deadlock_cycle_key_leak_and_p8_p9_bridge(tmp_pa
         '  <ContractEdge edgeIdentifier="IllegalPluginToPluginBypass" '
         'sourceNode="K7_Plugin_ImmigrationAndPhysicalPresence" '
         'targetNode="K13_Plugin_UnifiedCalendarAndIcsAlerts" '
-        'asn1ContractType="UnifiedCalendarProjectionEntryClosed" '
+        'asn1ContractType="TimeBoundScheduleSignalClosedVersion1" '
         'interactionMode="SYNC_BLOCKING_RPC"/>\n  </ContractEdges>',
     )
     plugin_bypass_path = tmp_path / "plugin_bypass.xml"
@@ -236,8 +241,24 @@ def test_topology_prover_catches_deadlock_cycle_key_leak_and_p8_p9_bridge(tmp_pa
     with pytest.raises(ClosedContractViolationError, match="Plugin -> SQL"):
         verify_hierarchical_black_box_topology(compiled_spec, sql_bypass_path)
 
+    # 6. Law 5: Inject cross-plugin private-contract tentacle EVEN via T5 (`T5 -> K13` reading `DocumentReferenceClosedVersion1`) -> caught immediately!
+    cross_plugin_private_tentacle_xml = base_topology_xml.replace(
+        "</ContractEdges>",
+        '  <ContractEdge edgeIdentifier="IllegalCalendarPrivateTentacleIntoDocuments" '
+        'sourceNode="T5_ClosedContractDataBrokerAndLenses" '
+        'targetNode="K13_Plugin_UnifiedCalendarAndIcsAlerts" '
+        'asn1ContractType="DocumentReferenceClosedVersion1" '
+        'interactionMode="SYNC_BLOCKING_RPC"/>\n  </ContractEdges>',
+    )
+    tentacle_path = tmp_path / "private_tentacle_topology.xml"
+    tentacle_path.write_text(cross_plugin_private_tentacle_xml, encoding="utf-8")
+    with pytest.raises(ClosedContractViolationError, match="Black-Box Encapsulation Breach"):
+        verify_hierarchical_black_box_topology(compiled_spec, tentacle_path)
 
-def test_plugin_verifier_rejects_database_url_wildcards_and_vault_uris(tmp_path: Path) -> None:
+
+def test_plugin_verifier_rejects_database_url_wildcards_vault_uris_and_cross_plugin_private_grants(
+    tmp_path: Path,
+) -> None:
     valid_plugin_path = CONTRACTS_DIRECTORY / "plugins" / "sample_grocery_version1_plugin.xml"
     valid_xml = valid_plugin_path.read_text(encoding="utf-8")
 
@@ -246,11 +267,35 @@ def test_plugin_verifier_rejects_database_url_wildcards_and_vault_uris(tmp_path:
         ('permitsOpenWildcardFields="false"', 'permitsOpenWildcardFields="true"'),
         ('wcag22AccessibleLabelsComplete="true"', 'wcag22AccessibleLabelsComplete="false"'),
         ('targetContractUri="urn:cell-tower:contract:grocery-item"', 'targetContractUri="urn:cell-tower:vault:passkey-secrets"'),
+        # Law 5: Plugin tries to grant itself read access to another plugin's private contract (`document-reference`)!
+        ('targetContractUri="urn:cell-tower:contract:grocery-item"', 'targetContractUri="urn:cell-tower:contract:document-reference"'),
     ):
         bad_manifest = tmp_path / "bad_plugin.xml"
         bad_manifest.write_text(valid_xml.replace(*bad_replacement), encoding="utf-8")
         with pytest.raises(ClosedContractViolationError):
             verify_plugin_manifest_and_contracts(bad_manifest)
+
+    # Law 5: Plugin tries to smuggle a private ASN.1 record across `<EmitsNeutralBoundaryPort>` -> rejected!
+    smuggled_private_port_xml = valid_xml.replace(
+        "</PluginManifest>",
+        '  <EmitsNeutralBoundaryPort boundaryPortUri="urn:cell-tower:port:artifact-descriptor" '
+        'portVersion="1.0.0" asn1PortTypeName="DocumentReferenceClosedVersion1" '
+        'verifiedProjectionMorphism="BlackBoxNeutralPortDecouplingAndLinkIntegrity.smt2"/>\n</PluginManifest>',
+    )
+    smuggled_manifest = tmp_path / "smuggled_private_port.xml"
+    smuggled_manifest.write_text(smuggled_private_port_xml, encoding="utf-8")
+    with pytest.raises(ClosedContractViolationError, match="non-neutral private ASN.1 type"):
+        verify_plugin_manifest_and_contracts(smuggled_manifest)
+
+    # Law 5: Two distinct plugins try to register the same private contract -> rejected!
+    duplicate_owner_xml = valid_xml.replace(
+        'pluginIdentifier="grocery-checklist-version1"',
+        'pluginIdentifier="rogue-second-grocery-owner"',
+    )
+    rogue_manifest = tmp_path / "rogue_duplicate_owner.xml"
+    rogue_manifest.write_text(duplicate_owner_xml, encoding="utf-8")
+    with pytest.raises(ClosedContractViolationError, match="Black-Box Encapsulation Breach"):
+        verify_plugin_ecosystem_private_state_disjointness([valid_plugin_path, rogue_manifest])
 
 
 def test_deontic_legal_prover_allows_new_subsidiary_and_catches_conflicting_exemption(tmp_path: Path) -> None:

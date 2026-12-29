@@ -28,6 +28,29 @@
             </xs:attribute>
           </xs:complexType>
         </xs:element>
+        <xs:element name="EmitsNeutralBoundaryPort" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:attribute name="boundaryPortUri" type="xs:anyURI" use="required"/>
+            <xs:attribute name="portVersion" type="xs:token" use="required"/>
+            <xs:attribute name="asn1PortTypeName" type="xs:NCName" use="required"/>
+            <xs:attribute name="verifiedProjectionMorphism" type="xs:token" use="required"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="ConsumesNeutralBoundaryPort" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:attribute name="boundaryPortUri" type="xs:anyURI" use="required"/>
+            <xs:attribute name="portVersion" type="xs:token" use="required"/>
+            <xs:attribute name="asn1PortTypeName" type="xs:NCName" use="required"/>
+            <xs:attribute name="accessMode" use="required">
+              <xs:simpleType>
+                <xs:restriction base="xs:token">
+                  <xs:enumeration value="read_only"/>
+                  <xs:enumeration value="read_and_write"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+          </xs:complexType>
+        </xs:element>
       </xs:sequence>
       <xs:attribute name="pluginIdentifier" type="xs:token" use="required"/>
       <xs:attribute name="executionTier" use="required">
@@ -46,9 +69,20 @@
                        and xs:boolean(string(@permitsOpenWildcardFields)) eq false()
                        and xs:boolean(string(@wcag22AccessibleLabelsComplete)) eq true()"/>
       <xs:assert test="every $registered in pm:RegistersClosedContract
-                       satisfies xs:boolean(string($registered/@zeroOpenWildcardsVerified)) eq true()"/>
+                       satisfies (xs:boolean(string($registered/@zeroOpenWildcardsVerified)) eq true()
+                                  and starts-with(string($registered/@contractUri), 'urn:cell-tower:contract:'))"/>
       <xs:assert test="every $grant in pm:CapabilityGrant
                        satisfies not(contains(lower-case(string($grant/@targetContractUri)), ':vault:'))"/>
+      <!-- Strict Black-Box Self-Containment: a plugin's CapabilityGrants may ONLY access contracts it owns/registers itself (or a single lens-compatible contract URI when RegistersClosedContract is empty) -->
+      <xs:assert test="(count(pm:RegistersClosedContract) eq 0 and count(distinct-values(pm:CapabilityGrant/string(@targetContractUri))) eq 1)
+                       or (every $grant in pm:CapabilityGrant
+                           satisfies (some $registered in pm:RegistersClosedContract
+                                      satisfies string($grant/@targetContractUri) eq string($registered/@contractUri)))"/>
+      <!-- Cross-plugin collaboration MUST pass strictly through neutral `urn:cell-tower:port:*` boundary contracts -->
+      <xs:assert test="every $emitted in pm:EmitsNeutralBoundaryPort
+                       satisfies starts-with(string($emitted/@boundaryPortUri), 'urn:cell-tower:port:')"/>
+      <xs:assert test="every $consumed in pm:ConsumesNeutralBoundaryPort
+                       satisfies starts-with(string($consumed/@boundaryPortUri), 'urn:cell-tower:port:')"/>
     </xs:complexType>
   </xs:element>
 </xs:schema>

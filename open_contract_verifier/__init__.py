@@ -19,6 +19,7 @@ from open_contract_verifier.deontic_legal_prover_and_compiler import (
 )
 from open_contract_verifier.hierarchical_topology_prover import (
     verify_hierarchical_black_box_topology,
+    verify_plugin_ecosystem_private_state_disjointness,
     verify_plugin_manifest_and_contracts,
 )
 from open_contract_verifier.publish_readiness_auditor import (
@@ -35,6 +36,7 @@ __all__ = [
     "verify_canonical_bijection_adversarial_suite",
     "verify_closed_xml_schema_without_wildcards",
     "verify_hierarchical_black_box_topology",
+    "verify_plugin_ecosystem_private_state_disjointness",
     "verify_plugin_manifest_and_contracts",
     "verify_publish_readiness_and_charter_compliance",
     "verify_smtlib2_proof_module",

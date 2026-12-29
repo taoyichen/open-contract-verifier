@@ -6,17 +6,14 @@
                 permitsOpenWildcardFields="false"
                 wcag22AccessibleLabelsComplete="true">
   <RegistersClosedContract contractUri="urn:cell-tower:contract:personal-note"
-                           contractVersion="1.0.0"
-                           asn1TypeName="PersonalNoteClosedVersion1"
-                           zeroOpenWildcardsVerified="true"/>
-  <RegistersClosedContract contractUri="urn:cell-tower:contract:personal-note"
                            contractVersion="2.0.0"
                            asn1TypeName="HierarchicalPersonalNoteClosedVersion2"
                            zeroOpenWildcardsVerified="true"/>
   <CapabilityGrant targetContractUri="urn:cell-tower:contract:personal-note"
                    targetContractVersion="2.0.0"
                    accessMode="read_and_write"/>
-  <CapabilityGrant targetContractUri="urn:cell-tower:contract:personal-note"
-                   targetContractVersion="1.0.0"
-                   accessMode="read_and_write"/>
+  <EmitsNeutralBoundaryPort boundaryPortUri="urn:cell-tower:port:artifact-descriptor"
+                            portVersion="1.0.0"
+                            asn1PortTypeName="ExportedArtifactDescriptorClosedVersion1"
+                            verifiedProjectionMorphism="BlackBoxNeutralPortDecouplingAndLinkIntegrity.smt2"/>
 </PluginManifest>

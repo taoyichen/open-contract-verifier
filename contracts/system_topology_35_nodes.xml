@@ -199,7 +199,7 @@
     </LeafBlackBox>
 
     <LeafBlackBox nodeIdentifier="T5_ClosedContractDataBrokerAndLenses"
-                  displayTitle="T5: Closed-Contract Data Broker &amp; SMT-Proven Bidirectional Lens / Cross-Plugin Projection Engine"
+                  displayTitle="T5: Closed-Contract Data Broker, Bidirectional Lens &amp; Neutral Boundary Port Bus (0 Domain/Calendar Logic)"
                   parentCompositeIdentifier="L1_CellTowerAppliance"
                   privilegeRing="Unprivileged Operational User">
       <ForbiddenSecret>PasskeyPrfWrappingKey</ForbiddenSecret>
@@ -637,8 +637,12 @@
     <ContractEdge edgeIdentifier="T4B_To_T5_SystemConfiguration" sourceNode="T4B_OperationalKernel_Python" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="WorkspaceSystemConfigurationClosed" interactionMode="SYNC_BLOCKING_RPC"/>
     <ContractEdge edgeIdentifier="T4A_To_T5_LoadingParameters" sourceNode="T4A_OperationalKernel_BEAM" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="ExtendedPodLoadingParametersClosed" interactionMode="SYNC_BLOCKING_RPC"/>
     <ContractEdge edgeIdentifier="T4B_To_T5_LoadingParameters" sourceNode="T4B_OperationalKernel_Python" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="ExtendedPodLoadingParametersClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="T4A_To_T5_UnifiedCalendarProjection" sourceNode="T4A_OperationalKernel_BEAM" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="UnifiedCalendarProjectionEntryClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="T4B_To_T5_UnifiedCalendarProjection" sourceNode="T4B_OperationalKernel_Python" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="UnifiedCalendarProjectionEntryClosed" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="T4A_To_T5_NeutralSchedulePort" sourceNode="T4A_OperationalKernel_BEAM" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="TimeBoundScheduleSignalClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="T4B_To_T5_NeutralSchedulePort" sourceNode="T4B_OperationalKernel_Python" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="TimeBoundScheduleSignalClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="T4A_To_T5_NeutralArtifactDescriptorPort" sourceNode="T4A_OperationalKernel_BEAM" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="ExportedArtifactDescriptorClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="T4B_To_T5_NeutralArtifactDescriptorPort" sourceNode="T4B_OperationalKernel_Python" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="ExportedArtifactDescriptorClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="T4A_To_T5_NeutralArtifactLinkPort" sourceNode="T4A_OperationalKernel_BEAM" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="TypedCrossArtifactLinkClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="T4B_To_T5_NeutralArtifactLinkPort" sourceNode="T4B_OperationalKernel_Python" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="TypedCrossArtifactLinkClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
     <ContractEdge edgeIdentifier="T4A_To_T6_HlcSync" sourceNode="T4A_OperationalKernel_BEAM" targetNode="T6_DualTowerHlcSyncEngine" asn1ContractType="DualTowerHlcReplicationFrameClosed" interactionMode="ASYNC_MESSAGE_OR_POLL" ciphertextWrappedUnderKey="PasskeyPrfWrappingKey"/>
     <ContractEdge edgeIdentifier="T4B_To_T6_HlcSync" sourceNode="T4B_OperationalKernel_Python" targetNode="T6_DualTowerHlcSyncEngine" asn1ContractType="DualTowerHlcReplicationFrameClosed" interactionMode="ASYNC_MESSAGE_OR_POLL" ciphertextWrappedUnderKey="PasskeyPrfWrappingKey"/>
     <ContractEdge edgeIdentifier="T6_To_T5_ConflictReview" sourceNode="T6_DualTowerHlcSyncEngine" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="SynchronizationConflictReviewEntryClosed" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
@@ -654,26 +658,31 @@
     <ContractEdge edgeIdentifier="S1B_To_S3_BackupDiode" sourceNode="S1B_SqlEngine_SQLite3Wal" targetNode="S3_PostQuantumAgeBackupDiode" asn1ContractType="PostQuantumAgeBackupEnvelope" interactionMode="ASYNC_MESSAGE_OR_POLL" ciphertextWrappedUnderKey="OfflineAgePqPrivateKey"/>
     <ContractEdge edgeIdentifier="S1C_To_S3_BackupDiode" sourceNode="S1C_SqlEngine_IbmDb2Odbc" targetNode="S3_PostQuantumAgeBackupDiode" asn1ContractType="PostQuantumAgeBackupEnvelope" interactionMode="ASYNC_MESSAGE_OR_POLL" ciphertextWrappedUnderKey="OfflineAgePqPrivateKey"/>
 
-    <!-- Complete 13-Node Zero-DDL Plugin Mediation & Cross-Contract Projection Edges (0 Plugin->SQL or Plugin->Plugin edges!) -->
+    <!-- Complete 13-Node Pure Black-Box Plugin Ecosystem: Strictly Disjoint Private State + Three Neutral Boundary Port Contracts (0 Cross-Plugin Private Tentacles!) -->
     <ContractEdge edgeIdentifier="E4_DataBrokerToTier1PluginV1" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K1_Tier1DeclarativePlugin_V1" asn1ContractType="GroceryItemClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
     <ContractEdge edgeIdentifier="E4_DataBrokerToTier2PluginV2" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K2_Tier2PolyglotSocketPlugin_V2" asn1ContractType="ClosedDomainRecordV2" interactionMode="SYNC_BLOCKING_RPC"/>
     <ContractEdge edgeIdentifier="E4_DataBrokerToDormantVault" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K3_DormantCollectionVaultViewer" asn1ContractType="ClosedDomainRecordV2" interactionMode="SYNC_BLOCKING_RPC"/>
 
-    <!-- Plugin 1: Personal Notes (Version 1 <-> Hierarchical Version 2 via Lens) -->
+    <!-- Plugin 1 (K4): Self-Contained Personal Notes (V1 <-> V2 Lens) + Emits Neutral Artifact Descriptor -->
     <ContractEdge edgeIdentifier="E4_BrokerToPersonalNotes_V2" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K4_Plugin_PersonalNotes" asn1ContractType="HierarchicalPersonalNoteClosedVersion2" interactionMode="SYNC_BLOCKING_RPC"/>
     <ContractEdge edgeIdentifier="E4_BrokerToPersonalNotes_V1Lens" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K4_Plugin_PersonalNotes" asn1ContractType="PersonalNoteClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E4_PersonalNotes_EmitsArtifactDescriptor" sourceNode="K4_Plugin_PersonalNotes" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="ExportedArtifactDescriptorClosedVersion1" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
 
-    <!-- Plugin 2: Reference-Only Document Catalog -->
+    <!-- Plugin 2 (K5): Self-Contained Reference-Only Document Catalog + Emits Neutral Artifact Descriptor & Schedule Signal -->
     <ContractEdge edgeIdentifier="E4_BrokerToDocumentCatalog" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K5_Plugin_DocumentCatalog" asn1ContractType="DocumentReferenceClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E4_DocumentCatalog_EmitsArtifactDescriptor" sourceNode="K5_Plugin_DocumentCatalog" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="ExportedArtifactDescriptorClosedVersion1" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <ContractEdge edgeIdentifier="E4_DocumentCatalog_EmitsScheduleSignal" sourceNode="K5_Plugin_DocumentCatalog" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="TimeBoundScheduleSignalClosedVersion1" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
 
-    <!-- Plugin 3: Entity, Institution & Update Checklist Hub (plus Broker-mediated read links to DocumentCatalog & PersonalNotes) -->
+    <!-- Plugin 3 (K6): Self-Contained Entity, Institution & Update Checklist Hub + Neutral Artifact Descriptor/Link/Schedule Ports -->
     <ContractEdge edgeIdentifier="E4_BrokerToEntityTracking_Institutions" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K6_Plugin_EntityAndInstitutionTracking" asn1ContractType="TrackedInstitutionClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
     <ContractEdge edgeIdentifier="E4_BrokerToEntityTracking_Records" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K6_Plugin_EntityAndInstitutionTracking" asn1ContractType="TrackedRecordClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
     <ContractEdge edgeIdentifier="E4_BrokerToEntityTracking_Relationships" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K6_Plugin_EntityAndInstitutionTracking" asn1ContractType="TrackedRelationshipClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="E4_BrokerToEntityTracking_LinkedDocumentsRead" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K6_Plugin_EntityAndInstitutionTracking" asn1ContractType="DocumentReferenceClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="E4_BrokerToEntityTracking_LinkedNotesRead" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K6_Plugin_EntityAndInstitutionTracking" asn1ContractType="HierarchicalPersonalNoteClosedVersion2" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E4_EntityTracking_EmitsArtifactDescriptor" sourceNode="K6_Plugin_EntityAndInstitutionTracking" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="ExportedArtifactDescriptorClosedVersion1" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <ContractEdge edgeIdentifier="E4_EntityTracking_EmitsScheduleSignal" sourceNode="K6_Plugin_EntityAndInstitutionTracking" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="TimeBoundScheduleSignalClosedVersion1" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <ContractEdge edgeIdentifier="E4_BrokerToEntityTracking_ConsumesArtifactDescriptor" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K6_Plugin_EntityAndInstitutionTracking" asn1ContractType="ExportedArtifactDescriptorClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E4_BrokerToEntityTracking_ConsumesArtifactLink" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K6_Plugin_EntityAndInstitutionTracking" asn1ContractType="TypedCrossArtifactLinkClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
 
-    <!-- Plugin 4: Immigration Pathways, Policy Updates, Validity, Physical Presence, Dossiers, Checklists & 1,095-Day Summary -->
+    <!-- Plugin 4 (K7): Self-Contained Immigration Pathways, Validity, Physical Presence & Dossiers + Emits Neutral Descriptor & Schedule Ports -->
     <ContractEdge edgeIdentifier="E4_BrokerToImmigration_Pathways" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K7_Plugin_ImmigrationAndPhysicalPresence" asn1ContractType="ImmigrationPathwayNodeClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
     <ContractEdge edgeIdentifier="E4_BrokerToImmigration_PolicyUpdates" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K7_Plugin_ImmigrationAndPhysicalPresence" asn1ContractType="ImmigrationPolicyUpdateClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
     <ContractEdge edgeIdentifier="E4_BrokerToImmigration_StatusValidity" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K7_Plugin_ImmigrationAndPhysicalPresence" asn1ContractType="ImmigrationStatusValidityPeriodClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
@@ -681,31 +690,40 @@
     <ContractEdge edgeIdentifier="E4_BrokerToImmigration_Dossiers" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K7_Plugin_ImmigrationAndPhysicalPresence" asn1ContractType="ImmigrationApplicationDossierClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
     <ContractEdge edgeIdentifier="E4_BrokerToImmigration_Checklists" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K7_Plugin_ImmigrationAndPhysicalPresence" asn1ContractType="DossierChecklistRequirementClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
     <ContractEdge edgeIdentifier="E4_BrokerToImmigration_ResidencySummary" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K7_Plugin_ImmigrationAndPhysicalPresence" asn1ContractType="CitizenshipResidencySummaryClosed" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E4_Immigration_EmitsArtifactDescriptor" sourceNode="K7_Plugin_ImmigrationAndPhysicalPresence" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="ExportedArtifactDescriptorClosedVersion1" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <ContractEdge edgeIdentifier="E4_Immigration_EmitsScheduleSignal" sourceNode="K7_Plugin_ImmigrationAndPhysicalPresence" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="TimeBoundScheduleSignalClosedVersion1" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
 
-    <!-- Plugin 5: Graduate Academics & Professor Outreach (plus Broker-mediated read links to ImmigrationPathway & PublicPresenceActivity) -->
+    <!-- Plugin 5 (K8): Self-Contained Graduate Academics & Professor Outreach + Neutral Artifact Descriptor/Link/Schedule Ports -->
     <ContractEdge edgeIdentifier="E4_BrokerToAcademics_Topics" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K8_Plugin_GraduateAcademicsAndOutreach" asn1ContractType="ResearchTopicNodeClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
     <ContractEdge edgeIdentifier="E4_BrokerToAcademics_Universities" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K8_Plugin_GraduateAcademicsAndOutreach" asn1ContractType="AcademicUniversityClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
     <ContractEdge edgeIdentifier="E4_BrokerToAcademics_Programs" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K8_Plugin_GraduateAcademicsAndOutreach" asn1ContractType="GraduateProgramApplicationClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
     <ContractEdge edgeIdentifier="E4_BrokerToAcademics_Professors" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K8_Plugin_GraduateAcademicsAndOutreach" asn1ContractType="ProfessorContactClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
     <ContractEdge edgeIdentifier="E4_BrokerToAcademics_Interactions" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K8_Plugin_GraduateAcademicsAndOutreach" asn1ContractType="ProfessorOutreachInteractionClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="E4_BrokerToAcademics_PathwaysRead" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K8_Plugin_GraduateAcademicsAndOutreach" asn1ContractType="ImmigrationPathwayNodeClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="E4_BrokerToAcademics_ProofOfWorkRead" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K8_Plugin_GraduateAcademicsAndOutreach" asn1ContractType="PublicPresenceActivityClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E4_Academics_EmitsArtifactDescriptor" sourceNode="K8_Plugin_GraduateAcademicsAndOutreach" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="ExportedArtifactDescriptorClosedVersion1" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <ContractEdge edgeIdentifier="E4_Academics_EmitsScheduleSignal" sourceNode="K8_Plugin_GraduateAcademicsAndOutreach" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="TimeBoundScheduleSignalClosedVersion1" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <ContractEdge edgeIdentifier="E4_BrokerToAcademics_ConsumesArtifactDescriptor" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K8_Plugin_GraduateAcademicsAndOutreach" asn1ContractType="ExportedArtifactDescriptorClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E4_BrokerToAcademics_ConsumesArtifactLink" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K8_Plugin_GraduateAcademicsAndOutreach" asn1ContractType="TypedCrossArtifactLinkClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
 
-    <!-- Plugin 6: Career Pipeline & Skilled Work Experience (plus Broker-mediated read links to ImmigrationPathway & PublicPresenceActivity) -->
+    <!-- Plugin 6 (K9): Self-Contained Career Pipeline & Skilled Work Experience + Neutral Artifact Descriptor/Link/Schedule Ports -->
     <ContractEdge edgeIdentifier="E4_BrokerToCareer_Employers" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K9_Plugin_CareerAndWorkExperience" asn1ContractType="EmployerOrganizationClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
     <ContractEdge edgeIdentifier="E4_BrokerToCareer_Opportunities" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K9_Plugin_CareerAndWorkExperience" asn1ContractType="CareerOpportunityApplicationClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
     <ContractEdge edgeIdentifier="E4_BrokerToCareer_WorkExperience" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K9_Plugin_CareerAndWorkExperience" asn1ContractType="WorkExperiencePeriodClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="E4_BrokerToCareer_PathwaysRead" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K9_Plugin_CareerAndWorkExperience" asn1ContractType="ImmigrationPathwayNodeClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="E4_BrokerToCareer_ProofOfWorkRead" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K9_Plugin_CareerAndWorkExperience" asn1ContractType="PublicPresenceActivityClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E4_Career_EmitsArtifactDescriptor" sourceNode="K9_Plugin_CareerAndWorkExperience" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="ExportedArtifactDescriptorClosedVersion1" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <ContractEdge edgeIdentifier="E4_Career_EmitsScheduleSignal" sourceNode="K9_Plugin_CareerAndWorkExperience" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="TimeBoundScheduleSignalClosedVersion1" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <ContractEdge edgeIdentifier="E4_BrokerToCareer_ConsumesArtifactDescriptor" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K9_Plugin_CareerAndWorkExperience" asn1ContractType="ExportedArtifactDescriptorClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E4_BrokerToCareer_ConsumesArtifactLink" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K9_Plugin_CareerAndWorkExperience" asn1ContractType="TypedCrossArtifactLinkClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
 
-    <!-- Plugin 7: Public Presence Profiles & Proof-of-Work Cadence -->
+    <!-- Plugin 7 (K10): Self-Contained Public Presence Profiles & Proof-of-Work Cadence + Emits Neutral Descriptor & Schedule Ports -->
     <ContractEdge edgeIdentifier="E4_BrokerToPresence_Profiles" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K10_Plugin_PublicPresenceAndCadence" asn1ContractType="PublicPresenceProfileClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
     <ContractEdge edgeIdentifier="E4_BrokerToPresence_Activities" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K10_Plugin_PublicPresenceAndCadence" asn1ContractType="PublicPresenceActivityClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E4_Presence_EmitsArtifactDescriptor" sourceNode="K10_Plugin_PublicPresenceAndCadence" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="ExportedArtifactDescriptorClosedVersion1" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <ContractEdge edgeIdentifier="E4_Presence_EmitsScheduleSignal" sourceNode="K10_Plugin_PublicPresenceAndCadence" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="TimeBoundScheduleSignalClosedVersion1" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
 
-    <!-- Plugin 8: Structured 150-Lesson Language Curriculum -->
+    <!-- Plugin 8 (K11): Self-Contained 150-Lesson Language Curriculum + Emits Neutral Artifact Descriptor -->
     <ContractEdge edgeIdentifier="E4_BrokerToLanguage_Lessons" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K11_Plugin_LanguageCurriculum" asn1ContractType="LanguageCurriculumLessonClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E4_Language_EmitsArtifactDescriptor" sourceNode="K11_Plugin_LanguageCurriculum" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="ExportedArtifactDescriptorClosedVersion1" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
 
-    <!-- Plugin 9: Double-Entry Zero-Sum Financial Ledger & Cash-Flow Plumbing -->
+    <!-- Plugin 9 (K12): Self-Contained Double-Entry Zero-Sum Financial Ledger + Emits Neutral Descriptor & Cash-Flow Schedule Signal -->
     <ContractEdge edgeIdentifier="E4_BrokerToFinance_Parties" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K12_Plugin_DoubleEntryFinancialLedger" asn1ContractType="PartyAndJurisdictionEntryClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
     <ContractEdge edgeIdentifier="E4_BrokerToFinance_Instruments" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K12_Plugin_DoubleEntryFinancialLedger" asn1ContractType="FinancialInstrumentClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
     <ContractEdge edgeIdentifier="E4_BrokerToFinance_ExchangeRates" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K12_Plugin_DoubleEntryFinancialLedger" asn1ContractType="RationalExchangeRateObservationClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
@@ -714,10 +732,13 @@
     <ContractEdge edgeIdentifier="E4_BrokerToFinance_JournalLines" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K12_Plugin_DoubleEntryFinancialLedger" asn1ContractType="LedgerJournalLineClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
     <ContractEdge edgeIdentifier="E4_BrokerToFinance_Contracts" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K12_Plugin_DoubleEntryFinancialLedger" asn1ContractType="FinancialContractClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
     <ContractEdge edgeIdentifier="E4_BrokerToFinance_CashFlowLegs" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K12_Plugin_DoubleEntryFinancialLedger" asn1ContractType="ScheduledCashFlowLegClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E4_Finance_EmitsArtifactDescriptor" sourceNode="K12_Plugin_DoubleEntryFinancialLedger" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="ExportedArtifactDescriptorClosedVersion1" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <ContractEdge edgeIdentifier="E4_Finance_EmitsScheduleSignal" sourceNode="K12_Plugin_DoubleEntryFinancialLedger" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="TimeBoundScheduleSignalClosedVersion1" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
 
-    <!-- Plugin 10: Unified Calendar, +3/+7 Day Shifts & RFC 5545 .ics Feed (consumes T5 SMT-proven UnifiedCalendarProjectionEntryClosed from K5..K10!) -->
+    <!-- Plugin 10 (K13): Optional Swappable Calendar & RFC 5545 .ics Consumer (owns ONLY CalendarEventClosedVersion1 + consumes Neutral TimeBoundScheduleSignalClosedVersion1; 0 Sibling Private Contracts!) -->
     <ContractEdge edgeIdentifier="E4_BrokerToCalendar_StandaloneEvents" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K13_Plugin_UnifiedCalendarAndIcsAlerts" asn1ContractType="CalendarEventClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="E4_BrokerToCalendar_UnifiedProjections" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K13_Plugin_UnifiedCalendarAndIcsAlerts" asn1ContractType="UnifiedCalendarProjectionEntryClosed" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E4_Calendar_EmitsStandaloneScheduleSignal" sourceNode="K13_Plugin_UnifiedCalendarAndIcsAlerts" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="TimeBoundScheduleSignalClosedVersion1" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <ContractEdge edgeIdentifier="E4_BrokerToCalendar_ConsumesNeutralScheduleStream" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K13_Plugin_UnifiedCalendarAndIcsAlerts" asn1ContractType="TimeBoundScheduleSignalClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
 
     <!-- Symmetric Glass-Box Pod Internal Wiring (P5A/P5B, P6A/P6B, P7, P8, P9A/P9B — 0 Edges from P8 to P9!) -->
     <ContractEdge edgeIdentifier="E5b_CloudLaunchToLlamaServer" sourceNode="EXT_RunpodCloudApi" targetNode="P6A_InferenceAlu_LlamaServer" asn1ContractType="PodContainerLaunchPacketClosed" interactionMode="ASYNC_MESSAGE_OR_POLL"/>

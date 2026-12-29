@@ -54,4 +54,12 @@
   <CapabilityGrant targetContractUri="urn:cell-tower:contract:citizenship-residency-summary"
                    targetContractVersion="1.0.0"
                    accessMode="read_only"/>
+  <EmitsNeutralBoundaryPort boundaryPortUri="urn:cell-tower:port:artifact-descriptor"
+                            portVersion="1.0.0"
+                            asn1PortTypeName="ExportedArtifactDescriptorClosedVersion1"
+                            verifiedProjectionMorphism="BlackBoxNeutralPortDecouplingAndLinkIntegrity.smt2"/>
+  <EmitsNeutralBoundaryPort boundaryPortUri="urn:cell-tower:port:schedule-signal"
+                            portVersion="1.0.0"
+                            asn1PortTypeName="TimeBoundScheduleSignalClosedVersion1"
+                            verifiedProjectionMorphism="UnifiedMultiPluginCalendarProjection.smt2"/>
 </PluginManifest>

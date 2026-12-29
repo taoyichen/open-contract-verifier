@@ -40,10 +40,20 @@
   <CapabilityGrant targetContractUri="urn:cell-tower:contract:professor-outreach-interaction"
                    targetContractVersion="1.0.0"
                    accessMode="read_and_write"/>
-  <CapabilityGrant targetContractUri="urn:cell-tower:contract:immigration-pathway-node"
-                   targetContractVersion="1.0.0"
-                   accessMode="read_only"/>
-  <CapabilityGrant targetContractUri="urn:cell-tower:contract:public-presence-activity"
-                   targetContractVersion="1.0.0"
-                   accessMode="read_only"/>
+  <EmitsNeutralBoundaryPort boundaryPortUri="urn:cell-tower:port:artifact-descriptor"
+                            portVersion="1.0.0"
+                            asn1PortTypeName="ExportedArtifactDescriptorClosedVersion1"
+                            verifiedProjectionMorphism="BlackBoxNeutralPortDecouplingAndLinkIntegrity.smt2"/>
+  <EmitsNeutralBoundaryPort boundaryPortUri="urn:cell-tower:port:schedule-signal"
+                            portVersion="1.0.0"
+                            asn1PortTypeName="TimeBoundScheduleSignalClosedVersion1"
+                            verifiedProjectionMorphism="UnifiedMultiPluginCalendarProjection.smt2"/>
+  <ConsumesNeutralBoundaryPort boundaryPortUri="urn:cell-tower:port:artifact-descriptor"
+                               portVersion="1.0.0"
+                               asn1PortTypeName="ExportedArtifactDescriptorClosedVersion1"
+                               accessMode="read_only"/>
+  <ConsumesNeutralBoundaryPort boundaryPortUri="urn:cell-tower:port:artifact-link"
+                               portVersion="1.0.0"
+                               asn1PortTypeName="TypedCrossArtifactLinkClosedVersion1"
+                               accessMode="read_and_write"/>
 </PluginManifest>
