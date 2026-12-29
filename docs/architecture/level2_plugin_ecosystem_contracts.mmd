@@ -1,56 +1,60 @@
 flowchart TB
-  subgraph ZoomedView["Level 2 Zoom-In: Complete 8-Node Pure-Contract Cartridge Ecosystem & Membrane/Timeline Port Projections"]
-    G1_HierarchicalEntitiesAndTemporalStates["G1: Milner Bigraph Entities, Recursive Sub-Entities, Membrane Ports & Bitemporal UTC State Slices (/entities/)"]
-    G2_MembraneRelationshipsAndSubcontracts["G2: Cell-Membrane Relationship Contracts, Recursive Sub-Contracts, Renewal Cascade & UTC Interval Accruals (/relationships/)"]
-    G3_HierarchicalFinancialContracts["G3: Uncollapsed ACTUS + Peyton Jones/Eber Recursive Financial Contracts, Sub-Loans, Sub-Sub-Loans, Separate Leaf Terms & Joint Covenants/Waterfalls (/financial-contracts/)"]
-    G4_ZeroSumMultiCurrencyLedger["G4: Zero-Sum Multi-Currency Double-Entry Chart of Accounts & Settlement Journal (/ledger/)"]
-    G5_PureUtcCalendarAndSeriesView["G5: Pure-UTC Unified Month Calendar, Series Occurrences & RFC 5545 .ics View (/calendar/ — Displayed in Active Timezone via T7)"]
-    K1_Tier1DeclarativePlugin_V1["K1: Tier-1 Declarative Grocery Cartridge (0 MB RAM, Version 1 via Bidirectional Lens)"]
-    K2_Tier2PolyglotSocketPlugin_V2["K2: Tier-2 Sandboxed Polyglot Unix-Socket Grocery Cartridge (ASN.1 DER + 5s Circuit Breaker)"]
-    K3_DormantCollectionVaultViewer["K3: Dormant Closed-Record Collection Vault (/data/ Always-On Zero-Plugin Fallback & CSV/JSON Exporter)"]
+  subgraph ZoomedView["Level 2 Zoom-In: Complete 8-Node Pure-Contract Cartridge Ecosystem & V2 Universal Waist Projections"]
+    G1_HierarchicalEntitiesAndTemporalStates["G1: V4 Emergent Entity Workspace (/entities/ — People, Orgs, Labs, IDs, Notes, Drive Pointers & Courses Over V2 Universal Entities)"]
+    G2_MembraneRelationshipsAndSubcontracts["G2: V3 Quota, Freshness-Cascade & Bitmask Completion Algebra (/relationships/ — Over V2 Port Bindings & UTC Attachments)"]
+    G3_HierarchicalFinancialContracts["G3: V3 Compositional ACTUS + Peyton Jones/Eber Financial & Waterfall Algebra (/financial-contracts/ — Sub-Loans & Covenants Over V2 Entities)"]
+    G4_ZeroSumMultiCurrencyLedger["G4: V3 Zero-Sum Multi-Currency Conservation & Exact Rational FX Algebra (/ledger/ — Over V2 Account & Entry Entities)"]
+    G5_PureUtcCalendarAndSeriesView["G5: V4 Emergent Alarms (1 Timestamp), Appointments ([start,end]), Multi-Window Events & Unified Month View (/calendar/)"]
+    K1_Tier1DeclarativePlugin_V1["K1: V4 Tier-1 Declarative Grocery Cartridge (0 MB RAM, Version 1 via V2 Bidirectional Lens)"]
+    K2_Tier2PolyglotSocketPlugin_V2["K2: V4 Tier-2 Sandboxed Polyglot Unix-Socket Grocery Cartridge (ASN.1 DER + 5s Circuit Breaker)"]
+    K3_DormantCollectionVaultViewer["K3: V4 Dormant Closed-Record Collection Vault (/data/ Always-On Zero-Plugin Fallback & CSV/JSON Exporter)"]
   end
-  T5_ClosedContractDataBrokerAndLenses["External Boundary: T5: Closed-Contract Data Broker, Bidirectional Lenses & Membrane Descriptor Bus (ASN.1 DER Socket to Storage)"]
-  T7_TimeZoneTranslationAuthority["External Boundary: T7: IANA Timezone Offset Table & Operator Active Timezone Translation Boundary (e.g. Beijing UTC+8 (-) Pure UTC)"]
-  T8_PureUtcTimelineIndex["External Boundary: T8: Pure-UTC [start, end] Timeline Index (0-Duration Points, Spans & seriesGroupIdentifier Rhythms)"]
+  T5_ClosedContractDataBrokerAndLenses["External Boundary: T5: V2 Universal Entity, Membrane-Port, Hyper-Binding, Bitemporal Facet & Version-Lens Kernel (Hourglass Waist)"]
+  T7_TimeZoneTranslationAuthority["External Boundary: T7: V5 Presentation-Only IANA Timezone Table & Active Operator Timezone (Beijing UTC+8 (-) V2 Pure UTC; 0 Bleed Into V0..V3)"]
+  T8_PureUtcTimelineIndex["External Boundary: T8: V2 Universal 0..N Pure-UTC Temporal Attachment Index (1-Timestamp Alarms, [start,end] Appointments & Multi-Window Events)"]
   T5_ClosedContractDataBrokerAndLenses <-->|"GroceryItemClosedVersion1 (1326.3 bits)"| K1_Tier1DeclarativePlugin_V1
   T5_ClosedContractDataBrokerAndLenses <-->|"ClosedDomainRecordV2 (1328.6 bits)"| K2_Tier2PolyglotSocketPlugin_V2
   T5_ClosedContractDataBrokerAndLenses <-->|"ClosedDomainRecordV2 (1328.6 bits)"| K3_DormantCollectionVaultViewer
-  T5_ClosedContractDataBrokerAndLenses <-->|"EntityNodeClosed (4065.4 bits)"| G1_HierarchicalEntitiesAndTemporalStates
-  T5_ClosedContractDataBrokerAndLenses <-->|"EntityMembranePortClosed (2370.6 bits)"| G1_HierarchicalEntitiesAndTemporalStates
-  T5_ClosedContractDataBrokerAndLenses <-->|"EntityTemporalStateSliceClosed (145019.6 bits)"| G1_HierarchicalEntitiesAndTemporalStates
+  T5_ClosedContractDataBrokerAndLenses <-->|"UniversalEntityNodeClosed (5823.1 bits)"| G1_HierarchicalEntitiesAndTemporalStates
+  T5_ClosedContractDataBrokerAndLenses <-->|"UniversalMembranePortClosed (3362.6 bits)"| G1_HierarchicalEntitiesAndTemporalStates
+  T5_ClosedContractDataBrokerAndLenses <-->|"UniversalBitemporalFacetEnvelopeClosed (265776.6 bits)"| G1_HierarchicalEntitiesAndTemporalStates
+  T5_ClosedContractDataBrokerAndLenses <-->|"EntityWorkspaceProfileFacetClosed (8771.3 bits)"| G1_HierarchicalEntitiesAndTemporalStates
   T5_ClosedContractDataBrokerAndLenses <-->|"PersonalNoteClosedVersion1 (132961.0 bits)"| G1_HierarchicalEntitiesAndTemporalStates
   T7_TimeZoneTranslationAuthority -->|"OperatorTimeZonePreferenceClosed (848.5 bits)"| G1_HierarchicalEntitiesAndTemporalStates
   G1_HierarchicalEntitiesAndTemporalStates -->|"ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)"| T5_ClosedContractDataBrokerAndLenses
-  G1_HierarchicalEntitiesAndTemporalStates -->|"TimelineEventClosed (46060.2 bits)"| T8_PureUtcTimelineIndex
-  T5_ClosedContractDataBrokerAndLenses <-->|"RelationshipContractNodeClosed (38359.6 bits)"| G2_MembraneRelationshipsAndSubcontracts
-  T5_ClosedContractDataBrokerAndLenses <-->|"TemporalIntervalAccrualSummaryClosed (871.1 bits)"| G2_MembraneRelationshipsAndSubcontracts
+  G1_HierarchicalEntitiesAndTemporalStates -->|"UniversalUtcTemporalAttachmentClosed (1668.1 bits)"| T8_PureUtcTimelineIndex
+  T5_ClosedContractDataBrokerAndLenses <-->|"UniversalEntityNodeClosed (5823.1 bits)"| G2_MembraneRelationshipsAndSubcontracts
+  T5_ClosedContractDataBrokerAndLenses <-->|"UniversalPortBindingEdgeClosed (6460.6 bits)"| G2_MembraneRelationshipsAndSubcontracts
+  T5_ClosedContractDataBrokerAndLenses <-->|"AccrualRuleFacetClosed (1581.3 bits)"| G2_MembraneRelationshipsAndSubcontracts
+  T5_ClosedContractDataBrokerAndLenses <-->|"SlidingWindowQuotaSummaryClosed (807.1 bits)"| G2_MembraneRelationshipsAndSubcontracts
+  T5_ClosedContractDataBrokerAndLenses <-->|"ContentAndBitmaskStateFacetClosed (143499.0 bits)"| G2_MembraneRelationshipsAndSubcontracts
   T5_ClosedContractDataBrokerAndLenses <-->|"ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)"| G2_MembraneRelationshipsAndSubcontracts
-  T7_TimeZoneTranslationAuthority -->|"OperatorTimeZonePreferenceClosed (848.5 bits)"| G2_MembraneRelationshipsAndSubcontracts
   G2_MembraneRelationshipsAndSubcontracts -->|"ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)"| T5_ClosedContractDataBrokerAndLenses
-  G2_MembraneRelationshipsAndSubcontracts -->|"TimelineEventClosed (46060.2 bits)"| T8_PureUtcTimelineIndex
-  T5_ClosedContractDataBrokerAndLenses <-->|"FinancialInstrumentClosed (4190.3 bits)"| G3_HierarchicalFinancialContracts
-  T5_ClosedContractDataBrokerAndLenses <-->|"ExactRationalExchangeRateClosed (3471.7 bits)"| G3_HierarchicalFinancialContracts
-  T5_ClosedContractDataBrokerAndLenses <-->|"BenchmarkRateIndexObservationClosed (861.0 bits)"| G3_HierarchicalFinancialContracts
-  T5_ClosedContractDataBrokerAndLenses <-->|"RecursiveFinancialContractNodeClosed (5069.8 bits)"| G3_HierarchicalFinancialContracts
-  T5_ClosedContractDataBrokerAndLenses <-->|"SeparateLeafFinancialTermsClosed (1498.7 bits)"| G3_HierarchicalFinancialContracts
-  T5_ClosedContractDataBrokerAndLenses <-->|"JointMultiContractCovenantClosed (36588.0 bits)"| G3_HierarchicalFinancialContracts
-  T5_ClosedContractDataBrokerAndLenses <-->|"JointCovenantMemberBindingClosed (885.3 bits)"| G3_HierarchicalFinancialContracts
-  T5_ClosedContractDataBrokerAndLenses <-->|"FinancialContractPartyRoleClosed (1936.1 bits)"| G3_HierarchicalFinancialContracts
-  T5_ClosedContractDataBrokerAndLenses <-->|"FinancialContractStateSnapshotClosed (779.4 bits)"| G3_HierarchicalFinancialContracts
-  T5_ClosedContractDataBrokerAndLenses <-->|"FinancialCashFlowEventClosed (2703.6 bits)"| G3_HierarchicalFinancialContracts
+  G2_MembraneRelationshipsAndSubcontracts -->|"UniversalUtcTemporalAttachmentClosed (1668.1 bits)"| T8_PureUtcTimelineIndex
+  T5_ClosedContractDataBrokerAndLenses <-->|"UniversalEntityNodeClosed (5823.1 bits)"| G3_HierarchicalFinancialContracts
+  T5_ClosedContractDataBrokerAndLenses <-->|"UniversalPortBindingEdgeClosed (6460.6 bits)"| G3_HierarchicalFinancialContracts
+  T5_ClosedContractDataBrokerAndLenses <-->|"BenchmarkRateObservationFacetClosed (2109.0 bits)"| G3_HierarchicalFinancialContracts
+  T5_ClosedContractDataBrokerAndLenses <-->|"CompositionalContractFacetClosed (2640.7 bits)"| G3_HierarchicalFinancialContracts
+  T5_ClosedContractDataBrokerAndLenses <-->|"SeparateTrancheTermsFacetClosed (2394.7 bits)"| G3_HierarchicalFinancialContracts
+  T5_ClosedContractDataBrokerAndLenses <-->|"JointCovenantRuleFacetClosed (34485.0 bits)"| G3_HierarchicalFinancialContracts
+  T5_ClosedContractDataBrokerAndLenses <-->|"ContractBalanceSnapshotFacetClosed (1739.4 bits)"| G3_HierarchicalFinancialContracts
+  T5_ClosedContractDataBrokerAndLenses <-->|"CashFlowDecompositionFacetClosed (1823.0 bits)"| G3_HierarchicalFinancialContracts
   T5_ClosedContractDataBrokerAndLenses <-->|"ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)"| G3_HierarchicalFinancialContracts
-  T7_TimeZoneTranslationAuthority -->|"OperatorTimeZonePreferenceClosed (848.5 bits)"| G3_HierarchicalFinancialContracts
   G3_HierarchicalFinancialContracts -->|"ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)"| T5_ClosedContractDataBrokerAndLenses
-  G3_HierarchicalFinancialContracts -->|"TimelineEventClosed (46060.2 bits)"| T8_PureUtcTimelineIndex
-  T5_ClosedContractDataBrokerAndLenses <-->|"ChartOfAccountsNodeClosed (3456.4 bits)"| G4_ZeroSumMultiCurrencyLedger
-  T5_ClosedContractDataBrokerAndLenses <-->|"LedgerJournalEntryClosed (6991.5 bits)"| G4_ZeroSumMultiCurrencyLedger
-  T5_ClosedContractDataBrokerAndLenses <-->|"LedgerJournalLineClosed (5084.1 bits)"| G4_ZeroSumMultiCurrencyLedger
+  G3_HierarchicalFinancialContracts -->|"UniversalUtcTemporalAttachmentClosed (1668.1 bits)"| T8_PureUtcTimelineIndex
+  T5_ClosedContractDataBrokerAndLenses <-->|"UniversalEntityNodeClosed (5823.1 bits)"| G4_ZeroSumMultiCurrencyLedger
+  T5_ClosedContractDataBrokerAndLenses <-->|"InstrumentUnitFacetClosed (2150.3 bits)"| G4_ZeroSumMultiCurrencyLedger
+  T5_ClosedContractDataBrokerAndLenses <-->|"ExactRationalRateFacetClosed (4719.7 bits)"| G4_ZeroSumMultiCurrencyLedger
+  T5_ClosedContractDataBrokerAndLenses <-->|"ConservationAccountFacetClosed (2402.3 bits)"| G4_ZeroSumMultiCurrencyLedger
+  T5_ClosedContractDataBrokerAndLenses <-->|"ZeroSumConservationEntryFacetClosed (9199.5 bits)"| G4_ZeroSumMultiCurrencyLedger
+  T5_ClosedContractDataBrokerAndLenses <-->|"ZeroSumConservationPostingLineFacetClosed (7068.1 bits)"| G4_ZeroSumMultiCurrencyLedger
   T5_ClosedContractDataBrokerAndLenses <-->|"ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)"| G4_ZeroSumMultiCurrencyLedger
-  T7_TimeZoneTranslationAuthority -->|"OperatorTimeZonePreferenceClosed (848.5 bits)"| G4_ZeroSumMultiCurrencyLedger
   G4_ZeroSumMultiCurrencyLedger -->|"ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)"| T5_ClosedContractDataBrokerAndLenses
-  T5_ClosedContractDataBrokerAndLenses <-->|"StandaloneUtcCalendarAppointmentClosed (40204.2 bits)"| G5_PureUtcCalendarAndSeriesView
+  G4_ZeroSumMultiCurrencyLedger -->|"UniversalUtcTemporalAttachmentClosed (1668.1 bits)"| T8_PureUtcTimelineIndex
+  T5_ClosedContractDataBrokerAndLenses <-->|"UniversalEntityNodeClosed (5823.1 bits)"| G5_PureUtcCalendarAndSeriesView
+  T5_ClosedContractDataBrokerAndLenses <-->|"CalendarOccurrenceFacetClosed (38849.6 bits)"| G5_PureUtcCalendarAndSeriesView
   T7_TimeZoneTranslationAuthority -->|"OperatorTimeZonePreferenceClosed (848.5 bits)"| G5_PureUtcCalendarAndSeriesView
   T7_TimeZoneTranslationAuthority -->|"TimeZoneTransitionRuleClosed (1233.5 bits)"| G5_PureUtcCalendarAndSeriesView
-  G5_PureUtcCalendarAndSeriesView -->|"TimelineEventClosed (46060.2 bits)"| T8_PureUtcTimelineIndex
-  T8_PureUtcTimelineIndex <-->|"UtcTimeWindowQueryClosed (65.0 bits)"| G5_PureUtcCalendarAndSeriesView
-  T8_PureUtcTimelineIndex <-->|"TimelineEventClosed (46060.2 bits)"| G5_PureUtcCalendarAndSeriesView
+  G5_PureUtcCalendarAndSeriesView -->|"UniversalUtcTemporalAttachmentClosed (1668.1 bits)"| T8_PureUtcTimelineIndex
+  T8_PureUtcTimelineIndex <-->|"UniversalUtcWindowQueryClosed (65.0 bits)"| G5_PureUtcCalendarAndSeriesView
+  T8_PureUtcTimelineIndex <-->|"UniversalTimelineMatchProjectionClosed (8053.1 bits)"| G5_PureUtcCalendarAndSeriesView

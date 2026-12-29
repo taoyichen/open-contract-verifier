@@ -1,9 +1,37 @@
 MainframeClosedSystemContracts DEFINITIONS AUTOMATIC TAGS ::= BEGIN
 
     -- =========================================================================
-    -- 1. Legal Perimeter, Slot Control, Server-Side Encrypted Vault (`V1`),
-    --    Constrained Pod Leaf PKI (`V2`), and GPU Compute Lease Contracts
-    --    (`0` Direct Composite-to-Composite Contract Coupling!)
+    -- TWO-DIMENSIONAL (HORIZONTAL + VERTICAL) CLOSED CONTRACT STACK (V0 TO V5)
+    -- - Zero Open Wildcards (zero ellipsis markers or OPTIONAL holes), Zero Direct SEQUENCE Nesting
+    -- - Horizontal Membranes: Isolate peer black boxes within the same layer
+    -- - Vertical Membranes (SAPs): Divide the system into 6 OS/Networking
+    --   abstraction layers (V0 < V1 < V2 < V3 < V4 < V5) with V2 serving as
+    --   the Narrow Universal Entity, Membrane-Port, Hyper-Binding & 0-to-N
+    --   Pure-UTC Temporal Attachment Hourglass Waist!
+    -- =========================================================================
+
+    -- =========================================================================
+    -- LAYER V0: Immutable Boot Watchdog & Slot Supervision Substrate
+    -- (Knows 0 about sockets, byte storage, entities, timestamps, or apps)
+    -- =========================================================================
+
+    SlotLifecycleActionEnum ::= ENUMERATED {
+        stageCandidateRelease(0),
+        promoteVerifiedSlot(1),
+        drainRetiredSlot(2),
+        quarantineFailedCandidate(3)
+    }
+
+    SlotControlSignalPacket ::= SEQUENCE {
+        targetSlotPort              INTEGER (8000..8001),
+        action                      SlotLifecycleActionEnum,
+        readinessPassed             BOOLEAN
+    }
+
+    -- =========================================================================
+    -- LAYER V1: Cryptographic Perimeter, Sealed Vault/PKI & Schema-Blind
+    --           Byte-Cell Storage/Replication Link
+    -- (Knows 0 about V2 entities, V2 timestamps, V3 finance, or V4/V5 apps!)
     -- =========================================================================
 
     PerimeterDecisionKind ::= ENUMERATED {
@@ -17,27 +45,6 @@ MainframeClosedSystemContracts DEFINITIONS AUTOMATIC TAGS ::= BEGIN
         requestsLegalNoticePath     BOOLEAN,
         matchesBannedCrawlerAgent   BOOLEAN,
         decision                    PerimeterDecisionKind
-    }
-
-    ControlBannerStateEnum ::= ENUMERATED {
-        vaultLocked(0),
-        notConnectedToRemote(1),
-        connectedGpuOffZeroSpend(2),
-        podBootingWaitingProps(3),
-        podRunningMtlsVerified(4)
-    }
-
-    SlotLifecycleActionEnum ::= ENUMERATED {
-        stageCandidateRelease(0),
-        promoteVerifiedSlot(1),
-        drainRetiredSlot(2),
-        quarantineFailedCandidate(3)
-    }
-
-    SlotControlSignalPacket ::= SEQUENCE {
-        targetSlotPort              INTEGER (8000..8001),
-        action                      SlotLifecycleActionEnum,
-        readinessPassed             BOOLEAN
     }
 
     VaultSecretScopeEnum ::= ENUMERATED {
@@ -68,84 +75,13 @@ MainframeClosedSystemContracts DEFINITIONS AUTOMATIC TAGS ::= BEGIN
         sealedCiphertextPayload     OCTET STRING (SIZE (1..8192))
     }
 
-    PodCsrLeaseIpCheckPacket ::= SEQUENCE {
-        requestedIpv4Address        INTEGER (0..4294967295),
-        matchesActivePodLease       BOOLEAN
-    }
-
-    KeyValueQuantizationEnum ::= ENUMERATED {
-        float16(0),
-        quantized8Bit(1),
-        quantized4Bit(2)
-    }
-
-    RopeScalingMethodEnum ::= ENUMERATED {
-        none(0),
-        linear(1),
-        yarn(2)
-    }
-
     ServerLeafRoleEnum ::= ENUMERATED {
         serverAuthNonCaLeafOnly(0)
     }
 
-    PodLoadingProfileClosed ::= SEQUENCE {
-        profileIdentifier           UTF8String (SIZE (1..64)),
-        contextWindowTokens         INTEGER (4096..1048576),
-        offloadedGpuLayers          INTEGER (0..999),
-        flashAttentionEnabled       BOOLEAN,
-        cacheTypeKey                KeyValueQuantizationEnum,
-        cacheTypeValue              KeyValueQuantizationEnum,
-        maximumHourlyRateCentsUsd   INTEGER (1..250),
-        maximumRuntimeMinutes       INTEGER (1..360),
-        idleShutdownMinutes         INTEGER (1..60)
-    }
-
-    ExtendedPodLoadingParametersClosed ::= SEQUENCE {
-        profileIdentifier               UTF8String (SIZE (1..64)),
-        profileTitle                    UTF8String (SIZE (1..160)),
-        contextWindowTokens             INTEGER (4096..1048576),
-        yarnOriginalContextTokens       INTEGER (4096..1048576),
-        ropeScalingMethod               RopeScalingMethodEnum,
-        ropeScalingFactorHundredths     INTEGER (100..1600),
-        offloadedGpuLayers              INTEGER (0..999),
-        flashAttentionEnabled           BOOLEAN,
-        cacheTypeKey                    KeyValueQuantizationEnum,
-        cacheTypeValue                  KeyValueQuantizationEnum,
-        minimumVirtualRamGigabytes      INTEGER (8..640),
-        graphicsProcessorCount          INTEGER (1..8),
-        containerDiskGigabytes          INTEGER (10..500),
-        containerImageReference         UTF8String (SIZE (1..300)),
-        modelRepositoryReference        UTF8String (SIZE (1..300)),
-        modelFilename                   UTF8String (SIZE (1..300)),
-        multimodalProjectorFilename     UTF8String (SIZE (0..300)),
-        modelAlias                      UTF8String (SIZE (1..128)),
-        logicalBatchSize                INTEGER (64..16384),
-        physicalMicroBatchSize          INTEGER (32..8192),
-        parallelDecodingSlots           INTEGER (1..32),
-        prefixCacheReuseTokens          INTEGER (0..32768),
-        disableMemoryMapping            BOOLEAN,
-        enableJinjaChatTemplate         BOOLEAN,
-        enableInferenceRequestLogging   BOOLEAN,
-        inferenceLogVerbosity           INTEGER (0..4),
-        encryptedArchiveFolderReference UTF8String (SIZE (0..300)),
-        mcpServersConfigurationText     UTF8String (SIZE (2..8192)),
-        maximumHourlyRateCentsUsd       INTEGER (1..250),
-        maximumRuntimeMinutes           INTEGER (1..360),
-        idleShutdownMinutes             INTEGER (1..60)
-    }
-
-    ComputeLeaseProvisionPacket ::= SEQUENCE {
-        cloudProviderApiKey         UTF8String (SIZE (16..256)),
-        loadingProfileUri           UTF8String (SIZE (8..160)),
-        contextWindowTokens         INTEGER (4096..1048576),
-        offloadedGpuLayers          INTEGER (0..999),
-        flashAttentionEnabled       BOOLEAN,
-        cacheTypeKey                KeyValueQuantizationEnum,
-        cacheTypeValue              KeyValueQuantizationEnum,
-        maximumHourlyRateCentsUsd   INTEGER (1..250),
-        maximumRuntimeMinutes       INTEGER (1..360),
-        idleShutdownMinutes         INTEGER (1..60)
+    PodCsrLeaseIpCheckPacket ::= SEQUENCE {
+        requestedIpv4Address        INTEGER (0..4294967295),
+        matchesActivePodLease       BOOLEAN
     }
 
     PodPublicPkcs10CsrPacket ::= SEQUENCE {
@@ -158,84 +94,6 @@ MainframeClosedSystemContracts DEFINITIONS AUTOMATIC TAGS ::= BEGIN
         validityMinutes             INTEGER (1..360),
         publicCertificateChainBytes INTEGER (1..4096)
     }
-
-    PodContainerLaunchPacketClosed ::= SEQUENCE {
-        leaseSlotIndex              INTEGER (0..15),
-        enforcedLeafRole            ServerLeafRoleEnum,
-        contextWindowTokens         INTEGER (4096..1048576),
-        offloadedGpuLayers          INTEGER (0..999),
-        flashAttentionEnabled       BOOLEAN,
-        cacheTypeKey                KeyValueQuantizationEnum,
-        cacheTypeValue              KeyValueQuantizationEnum,
-        maximumRuntimeMinutes       INTEGER (1..360),
-        idleShutdownMinutes         INTEGER (1..60)
-    }
-
-    LeaseExitReasonEnum ::= ENUMERATED {
-        idleTimeoutReached(0),
-        maximumRuntimeReached(1),
-        operatorRequestedShutdown(2),
-        fatalBootHealthFailure(3)
-    }
-
-    SinglePodLeaseReleaseWebhookClosed ::= SEQUENCE {
-        leaseSlotIndex              INTEGER (0..15),
-        exitReason                  LeaseExitReasonEnum
-    }
-
-    ComputeLeaseScalarTelemetryClosed ::= SEQUENCE {
-        bannerState                 ControlBannerStateEnum,
-        publicIpv4Address           INTEGER (0..4294967295),
-        publicTcpPort               INTEGER (1..65535),
-        hourlyRateCentsUsd          INTEGER (0..250),
-        remainingLeaseMinutes       INTEGER (0..360)
-    }
-
-    EmergencyPodWindDownReportClosed ::= SEQUENCE {
-        terminatedPodCount              INTEGER (0..64),
-        remainingActivePodCount         INTEGER (0..64),
-        remainingWarmServerlessCount    INTEGER (0..64),
-        verifiedHourlySpendCentsUsd     INTEGER (0..250),
-        windDownReason                  LeaseExitReasonEnum
-    }
-
-    SystemHealthAndOperationsTelemetryClosed ::= SEQUENCE {
-        activeOperationalSlotPort       INTEGER (8000..8001),
-        databaseHealthy                 BOOLEAN,
-        selfUpgradeQueued               BOOLEAN,
-        peerSynchronizationHealthy      BOOLEAN,
-        cpuUtilizationPermille          INTEGER (0..1000),
-        memoryUsedMegabytes             INTEGER (0..1048576),
-        swapUsedMegabytes               INTEGER (0..1048576),
-        diskFreeMegabytes               INTEGER (0..1073741824),
-        monthlyEgressMegabytes          INTEGER (0..800)
-    }
-
-    WorkspaceSystemConfigurationClosed ::= SEQUENCE {
-        configurationIdentifier             UTF8String (SIZE (8..36)),
-        activeOperatingIanaTimeZone         UTF8String (SIZE (3..64)),
-        selfUpgradeQueued                   BOOLEAN,
-        manualPeerSynchronizationQueued     BOOLEAN
-    }
-
-    SynchronizationConflictReviewEntryClosed ::= SEQUENCE {
-        conflictIdentifier              UTF8String (SIZE (8..36)),
-        targetContractUri               UTF8String (SIZE (8..160)),
-        conflictingRecordIdentifier     UTF8String (SIZE (8..36)),
-        winningNodeIdentifier           UTF8String (SIZE (1..64)),
-        winningHybridLogicalClock       INTEGER (0..18446744073709551615),
-        losingNodeIdentifier            UTF8String (SIZE (1..64)),
-        losingHybridLogicalClock        INTEGER (0..18446744073709551615),
-        winningCanonicalDerSha256       UTF8String (SIZE (64)),
-        losingCanonicalDerBase64        UTF8String (SIZE (1..16384)),
-        conflictResolved                BOOLEAN,
-        resolutionNotes                 UTF8String (SIZE (0..2000))
-    }
-
-    -- =========================================================================
-    -- 2. Contract-Decoupled External Storage Socket & Dual-Tower HLC Replication
-    --    (`0` In-Process C NIFs, `0` Embedded Business Schemas!)
-    -- =========================================================================
 
     StorageSocketOperationKindEnum ::= ENUMERATED {
         getRecordByIdentifier(0),
@@ -279,10 +137,456 @@ MainframeClosedSystemContracts DEFINITIONS AUTOMATIC TAGS ::= BEGIN
         canonicalDerPayloadBytes        OCTET STRING (SIZE (0..32768))
     }
 
+    SynchronizationConflictReviewEntryClosed ::= SEQUENCE {
+        conflictIdentifier              UTF8String (SIZE (8..36)),
+        targetContractUri               UTF8String (SIZE (8..160)),
+        conflictingRecordIdentifier     UTF8String (SIZE (8..36)),
+        winningNodeIdentifier           UTF8String (SIZE (1..64)),
+        winningHybridLogicalClock       INTEGER (0..18446744073709551615),
+        losingNodeIdentifier            UTF8String (SIZE (1..64)),
+        losingHybridLogicalClock        INTEGER (0..18446744073709551615),
+        winningCanonicalDerSha256       UTF8String (SIZE (64)),
+        losingCanonicalDerBase64        UTF8String (SIZE (1..16384)),
+        conflictResolved                BOOLEAN,
+        resolutionNotes                 UTF8String (SIZE (0..2000))
+    }
+
+    PostQuantumAgeBackupEnvelope ::= SEQUENCE {
+        snapshotEpochSeconds        INTEGER (0..4294967295),
+        mlKem768AgeCiphertext       OCTET STRING (SIZE (32..16384))
+    }
+
     -- =========================================================================
-    -- 3. Standalone Template Starter Examples (Grocery V1 <-> V2 Lens & Starter)
+    -- LAYER V2: The Narrow Universal Hourglass Waist (`IP` / Universal Inode)
+    -- - ONE recursive `UniversalEntityNodeClosed` for EVERY entity in the system:
+    --   people, schools, labs, IDs, notes, files, events, appointments, alarms,
+    --   master loans, sub-loans, sub-sub-loans, covenants, and ledger accounts!
+    -- - ONE `UniversalMembranePortClosed` + `UniversalPortBindingEdgeClosed`
+    --   for EVERY relationship, party role, KYC dependency, and waterfall rank!
+    -- - ONE `UniversalUtcTemporalAttachmentClosed` attaching 0, 1, or N pure-UTC
+    --   timestamps/windows to ANY entity (1 timestamp for an Alarm; [start, end]
+    --   for an Appointment; N attachments for a Multi-Window Event or Series)!
     -- =========================================================================
 
+    MembranePortDirectionEnum ::= ENUMERATED {
+        providesCapabilityOut(0),
+        requiresDependencyIn(1),
+        bidirectionalPeerCommitment(2)
+    }
+
+    TemporalAttachmentRoleEnum ::= ENUMERATED {
+        singlePointInstantOrAlarm(0),
+        occurrenceWindowSpan(1),
+        stateValidityWindow(2),
+        graceOrCutoffInstant(3),
+        verificationOrSyncInstant(4),
+        recordedTransactionInstant(5)
+    }
+
+    UniversalEntityNodeClosed ::= SEQUENCE {
+        entityIdentifier                UTF8String (SIZE (8..36)),
+        entityUri                       UTF8String (SIZE (8..160)),
+        higherLayerSemanticTagUri       UTF8String (SIZE (8..160)),
+        hasParentEntity                 BOOLEAN,
+        parentEntityIdentifier          UTF8String (SIZE (0..36)),
+        containmentDepth                INTEGER (0..16),
+        seriesOrCohortGroupIdentifier   UTF8String (SIZE (0..64)),
+        canonicalLabel                  UTF8String (SIZE (1..255)),
+        scopeOrJurisdictionCode         UTF8String (SIZE (0..16)),
+        isCompletedOrSettled            BOOLEAN,
+        isArchived                      BOOLEAN
+    }
+
+    UniversalMembranePortClosed ::= SEQUENCE {
+        portRecordIdentifier            UTF8String (SIZE (8..36)),
+        ownerEntityUri                  UTF8String (SIZE (8..160)),
+        membranePortName                UTF8String (SIZE (1..64)),
+        portDirection                   MembranePortDirectionEnum,
+        acceptedFacetOrPortContractUri  UTF8String (SIZE (8..160)),
+        isActive                        BOOLEAN
+    }
+
+    UniversalPortBindingEdgeClosed ::= SEQUENCE {
+        bindingIdentifier               UTF8String (SIZE (8..36)),
+        reifiedBindingEntityUri         UTF8String (SIZE (8..160)),
+        sourceEntityUri                 UTF8String (SIZE (8..160)),
+        sourceMembranePortName          UTF8String (SIZE (1..64)),
+        targetEntityUri                 UTF8String (SIZE (8..160)),
+        targetMembranePortName          UTF8String (SIZE (1..64)),
+        bindingRoleTagUri               UTF8String (SIZE (8..160)),
+        ordinalPriorityRank             INTEGER (0..10000),
+        shareOrWeightBasisPoints        INTEGER (0..10000),
+        requiresDownstreamFreshnessSync BOOLEAN,
+        isActive                        BOOLEAN
+    }
+
+    UniversalUtcTemporalAttachmentClosed ::= SEQUENCE {
+        attachmentIdentifier            UTF8String (SIZE (8..36)),
+        ownerEntityUri                  UTF8String (SIZE (8..160)),
+        temporalRole                    TemporalAttachmentRoleEnum,
+        windowSequenceIndex             INTEGER (0..10000),
+        primaryUtcEpochSeconds          INTEGER (0..4294967295),
+        hasEndUtcTimestamp              BOOLEAN,
+        secondaryEndUtcEpochSeconds     INTEGER (0..4294967295),
+        leadAlertOffsetSeconds          INTEGER (0..604800)
+    }
+
+    UniversalBitemporalFacetEnvelopeClosed ::= SEQUENCE {
+        envelopeIdentifier              UTF8String (SIZE (8..36)),
+        ownerEntityUri                  UTF8String (SIZE (8..160)),
+        facetContractUri                UTF8String (SIZE (8..160)),
+        facetContractVersion            UTF8String (SIZE (5..32)),
+        sliceSequenceNumber             INTEGER (1..100000),
+        canonicalDerSha256Hex           UTF8String (SIZE (64)),
+        canonicalDerPayloadBytes        OCTET STRING (SIZE (1..32768))
+    }
+
+    UniversalUtcWindowQueryClosed ::= SEQUENCE {
+        windowStartUtcEpochSeconds      INTEGER (0..4294967295),
+        windowEndUtcEpochSeconds        INTEGER (0..4294967295),
+        includeCompletedEntities        BOOLEAN
+    }
+
+    UniversalTimelineMatchProjectionClosed ::= SEQUENCE {
+        attachmentIdentifier            UTF8String (SIZE (8..36)),
+        ownerEntityUri                  UTF8String (SIZE (8..160)),
+        seriesOrCohortGroupIdentifier   UTF8String (SIZE (0..64)),
+        producerModuleIdentifier        UTF8String (SIZE (3..64)),
+        higherLayerSemanticTagUri       UTF8String (SIZE (8..160)),
+        canonicalLabel                  UTF8String (SIZE (1..255)),
+        temporalRole                    TemporalAttachmentRoleEnum,
+        windowSequenceIndex             INTEGER (0..10000),
+        primaryUtcEpochSeconds          INTEGER (0..4294967295),
+        hasEndUtcTimestamp              BOOLEAN,
+        effectiveEndUtcEpochSeconds     INTEGER (0..4294967295),
+        isCompletedOrSettled            BOOLEAN,
+        leadAlertOffsetSeconds          INTEGER (0..604800),
+        deepLinkRoutePath               UTF8String (SIZE (1..255))
+    }
+
+    ExportedArtifactDescriptorClosedVersion1 ::= SEQUENCE {
+        artifactUri                     UTF8String (SIZE (8..160)),
+        sourceRecordIdentifier          UTF8String (SIZE (8..36)),
+        producerPluginIdentifier        UTF8String (SIZE (3..64)),
+        artifactCategoryTag             UTF8String (SIZE (1..64)),
+        displayHeadline                 UTF8String (SIZE (1..300)),
+        deepLinkRoutePath               UTF8String (SIZE (1..255)),
+        externalReferenceUrl            UTF8String (SIZE (0..600))
+    }
+
+    -- =========================================================================
+    -- LAYER V3: Compositional Mathematical & Algebraic Mechanism Facets
+    -- (Attach cleanly onto V2 Universal Entities, Port Bindings & UTC Attachments
+    --  with ZERO duplicate parent pointers, ZERO duplicate member bindings, and
+    --  ZERO duplicate `(startUtc, endUtc)` fields!)
+    -- =========================================================================
+
+    -- V3.A: Interval-Quota, Freshness-Cascade & Bitmask Completion Algebra (`G2`)
+    AccrualWeightCategoryEnum ::= ENUMERATED {
+        zeroExcludedWeight(0),
+        halfWeightTemporaryCapped(1),
+        fullWeightQualifying(2)
+    }
+
+    AccrualRuleFacetClosed ::= SEQUENCE {
+        facetRecordIdentifier               UTF8String (SIZE (8..36)),
+        ownerEntityUri                      UTF8String (SIZE (8..160)),
+        accrualWeightCategory               AccrualWeightCategoryEnum,
+        authorizedUnderFullTimeStudyPermit  BOOLEAN,
+        weeklyHoursTenths                   INTEGER (0..1680)
+    }
+
+    SlidingWindowQuotaSummaryClosed ::= SEQUENCE {
+        ruleIdentifier                      UTF8String (SIZE (3..64)),
+        targetJurisdictionScopeCode         UTF8String (SIZE (2..16)),
+        halfWeightRawSeconds                INTEGER (0..315576000),
+        halfWeightCreditedSeconds           INTEGER (0..63115200),
+        fullWeightQualifyingSeconds         INTEGER (0..315576000),
+        totalCreditedSeconds                INTEGER (0..315576000),
+        targetQuotaSeconds                  INTEGER (1..315576000),
+        remainingQuotaSeconds               INTEGER (0..315576000)
+    }
+
+    ContentAndBitmaskStateFacetClosed ::= SEQUENCE {
+        facetRecordIdentifier               UTF8String (SIZE (8..36)),
+        ownerEntityUri                      UTF8String (SIZE (8..160)),
+        lifecycleStatusTag                  UTF8String (SIZE (1..64)),
+        registrationOrReferenceCode         UTF8String (SIZE (0..128)),
+        externalLocatorUrl                  UTF8String (SIZE (0..600)),
+        secondaryMirrorPath                 UTF8String (SIZE (0..500)),
+        contentSha256Hex                    UTF8String (SIZE (0..64)),
+        completionMaskBits                  INTEGER (0..1024),
+        pinnedToOverview                    BOOLEAN,
+        markdownOrStructuredBody            UTF8String (SIZE (0..16384))
+    }
+
+    -- V3.B: ACTUS + Peyton Jones/Eber Compositional Financial & Waterfall Algebra (`G3`)
+    -- (Hierarchy `Master -> Sub-Loan -> Sub-Sub-Loan` is V2 `UniversalEntityNodeClosed`;
+    --  Party roles & Covenant waterfall ranks are V2 `UniversalPortBindingEdgeClosed`;
+    --  Effective/maturity, grace cutoffs & multiple reset/due instants are V2
+    --  `UniversalUtcTemporalAttachmentClosed`!)
+
+    BenchmarkRateObservationFacetClosed ::= SEQUENCE {
+        facetRecordIdentifier               UTF8String (SIZE (8..36)),
+        ownerEntityUri                      UTF8String (SIZE (8..160)),
+        benchmarkIndexCode                  UTF8String (SIZE (2..64)),
+        annualRateMicroBasisPoints          INTEGER (-50000000..500000000)
+    }
+
+    ContractCombinatorKindEnum ::= ENUMERATED {
+        atomicLeafMechanism(0),
+        allOfConjunctionPortfolio(1),
+        oneOfOptionChoice(2),
+        scaleNotionalMultiplier(3),
+        giveReverseDirection(4),
+        conditionalWhenTrigger(5)
+    }
+
+    ActusContractMechanismEnum ::= ENUMERATED {
+        compositeFacilityContainer(0),
+        actusPamPrincipalAtMaturity(1),
+        actusAnnAmortizingAnnuity(2),
+        actusLamLinearAmortizer(3),
+        actusNamNegativeAmortizer(4),
+        actusClmCallRevolvingCreditLine(5),
+        actusFxoutForeignExchangeOutright(6),
+        actusSwppvInterestRateSwap(7),
+        actusCegCreditEnhancementGuarantee(8),
+        actusCecCollateralSecurityPledge(9),
+        scheduledFeeOrTuitionObligation(10)
+    }
+
+    FinancialContractLifecycleEnum ::= ENUMERATED {
+        draftProposed(0),
+        activePerforming(1),
+        inGraceOrDeferral(2),
+        restructuredOrAmended(3),
+        inDefaultAccelerated(4),
+        maturedSettled(5),
+        terminatedCancelled(6)
+    }
+
+    CompositionalContractFacetClosed ::= SEQUENCE {
+        facetRecordIdentifier               UTF8String (SIZE (8..36)),
+        ownerEntityUri                      UTF8String (SIZE (8..160)),
+        contractCode                        UTF8String (SIZE (1..128)),
+        combinatorKind                      ContractCombinatorKindEnum,
+        actusMechanism                      ActusContractMechanismEnum,
+        lifecycleStatus                     FinancialContractLifecycleEnum,
+        scaleNumerator                      INTEGER (1..1000000),
+        scaleDenominator                    INTEGER (1..1000000)
+    }
+
+    InterestCalculationModeEnum ::= ENUMERATED {
+        zeroInterest(0),
+        fixedAnnualRate(1),
+        floatingBenchmarkPlusSpread(2),
+        steppedScheduleRate(3)
+    }
+
+    ActusDayCountConventionEnum ::= ENUMERATED {
+        dayCount30E360(0),
+        dayCountActual365Fixed(1),
+        dayCountActual360(2),
+        dayCountActualActualIsda(3)
+    }
+
+    SeparateTrancheTermsFacetClosed ::= SEQUENCE {
+        facetRecordIdentifier               UTF8String (SIZE (8..36)),
+        ownerEntityUri                      UTF8String (SIZE (8..160)),
+        termsVersionNumber                  INTEGER (1..10000),
+        isoCurrencyCode                     UTF8String (SIZE (1..8)),
+        notionalPrincipalMinorUnits         INTEGER (0..100000000000000),
+        interestCalculationMode             InterestCalculationModeEnum,
+        fixedAnnualRateMicroBasisPoints     INTEGER (-50000000..500000000),
+        floatingBenchmarkIndexCode          UTF8String (SIZE (0..64)),
+        floatingSpreadMicroBasisPoints      INTEGER (-50000000..500000000),
+        rateFloorMicroBasisPoints           INTEGER (-50000000..500000000),
+        rateCapMicroBasisPoints             INTEGER (-50000000..500000000),
+        dayCountConvention                  ActusDayCountConventionEnum,
+        compoundingPeriodSeconds            INTEGER (0..315576000),
+        paymentCycleSeconds                 INTEGER (0..315576000),
+        prepaymentPenaltyBasisPoints        INTEGER (0..10000),
+        openPartialPrepaymentPermitted      BOOLEAN
+    }
+
+    JointFinancialTermKindEnum ::= ENUMERATED {
+        sharedCreditLimitCeiling(0),
+        crossDefaultAndAcceleration(1),
+        jointAndSeveralLiabilityObligation(2),
+        sharedCollateralPoolCrossMargin(3),
+        orderedPaymentWaterfallAllocation(4),
+        combinedAnnualPrepaymentAllowance(5)
+    }
+
+    JointCovenantRuleFacetClosed ::= SEQUENCE {
+        facetRecordIdentifier               UTF8String (SIZE (8..36)),
+        ownerEntityUri                      UTF8String (SIZE (8..160)),
+        jointTermKind                       JointFinancialTermKindEnum,
+        isoCurrencyCode                     UTF8String (SIZE (1..8)),
+        sharedCeilingOrThresholdMinorUnits  INTEGER (0..100000000000000),
+        maximumLoanToValuePermille          INTEGER (0..1000),
+        graceCureWindowSeconds              INTEGER (0..31557600),
+        triggersCrossDefaultPropagation     BOOLEAN,
+        covenantSpecificationNotes          UTF8String (SIZE (0..4096))
+    }
+
+    ContractBalanceSnapshotFacetClosed ::= SEQUENCE {
+        facetRecordIdentifier               UTF8String (SIZE (8..36)),
+        ownerEntityUri                      UTF8String (SIZE (8..160)),
+        outstandingPrincipalMinorUnits      INTEGER (0..100000000000000),
+        accruedInterestMinorUnits           INTEGER (0..100000000000000),
+        accruedFeeOrPenaltyMinorUnits       INTEGER (0..100000000000000),
+        effectiveRateMicroBasisPoints       INTEGER (-50000000..500000000),
+        lifecycleStatus                     FinancialContractLifecycleEnum
+    }
+
+    CashFlowEventKindEnum ::= ENUMERATED {
+        principalDrawdownDisbursement(0),
+        scheduledInstallmentPayment(1),
+        waterfallAllocatedPayment(2),
+        voluntaryPrepayment(3),
+        interestCapitalizationOrAccrual(4),
+        feeOrPenaltyAssessment(5),
+        foreignExchangeSettlementLeg(6),
+        defaultAccelerationDemand(7)
+    }
+
+    SettlementLifecycleStateEnum ::= ENUMERATED {
+        projected(0),
+        settledInLedger(1),
+        waivedOrSuperseded(2),
+        cancelled(3)
+    }
+
+    CashFlowDecompositionFacetClosed ::= SEQUENCE {
+        facetRecordIdentifier               UTF8String (SIZE (8..36)),
+        ownerEntityUri                      UTF8String (SIZE (8..160)),
+        eventKind                           CashFlowEventKindEnum,
+        isoCurrencyCode                     UTF8String (SIZE (1..8)),
+        totalCashFlowMinorUnits             INTEGER (0..100000000000000),
+        principalComponentMinorUnits        INTEGER (0..100000000000000),
+        interestComponentMinorUnits         INTEGER (0..100000000000000),
+        feeOrPenaltyComponentMinorUnits     INTEGER (0..100000000000000),
+        settlementState                     SettlementLifecycleStateEnum
+    }
+
+    -- V3.C: Zero-Sum Multi-Currency Conservation & Exact Rational FX Algebra (`G4`)
+    -- (Account tree is V2 `UniversalEntityNodeClosed`; posting timestamps are V2 UTC attachments!)
+
+    FinancialInstrumentCategoryEnum ::= ENUMERATED {
+        fiatCurrency(0),
+        sovereignOrCorporateDebt(1),
+        publicOrPrivateEquity(2),
+        commodityOrRealAsset(3),
+        digitalOrCryptoAsset(4),
+        syntheticIndexOrCreditUnit(5)
+    }
+
+    InstrumentUnitFacetClosed ::= SEQUENCE {
+        facetRecordIdentifier               UTF8String (SIZE (8..36)),
+        ownerEntityUri                      UTF8String (SIZE (8..160)),
+        instrumentCode                      UTF8String (SIZE (1..64)),
+        instrumentCategory                  FinancialInstrumentCategoryEnum,
+        isoCurrencyCode                     UTF8String (SIZE (1..8)),
+        settlementScaleDecimals             INTEGER (0..12)
+    }
+
+    ExactRationalRateFacetClosed ::= SEQUENCE {
+        facetRecordIdentifier               UTF8String (SIZE (8..36)),
+        ownerEntityUri                      UTF8String (SIZE (8..160)),
+        baseInstrumentEntityUri             UTF8String (SIZE (8..160)),
+        quoteInstrumentEntityUri            UTF8String (SIZE (8..160)),
+        rateNumerator                       INTEGER (1..1000000000000),
+        rateDenominator                     INTEGER (1..1000000000000),
+        observationSourceTag                UTF8String (SIZE (1..64))
+    }
+
+    AccountClassificationEnum ::= ENUMERATED {
+        asset(0),
+        liability(1),
+        equity(2),
+        income(3),
+        expense(4)
+    }
+
+    ConservationAccountFacetClosed ::= SEQUENCE {
+        facetRecordIdentifier               UTF8String (SIZE (8..36)),
+        ownerEntityUri                      UTF8String (SIZE (8..160)),
+        accountCode                         UTF8String (SIZE (1..64)),
+        classification                      AccountClassificationEnum,
+        isoCurrencyCode                     UTF8String (SIZE (1..8)),
+        bookScope                           UTF8String (SIZE (1..32))
+    }
+
+    ZeroSumConservationEntryFacetClosed ::= SEQUENCE {
+        facetRecordIdentifier               UTF8String (SIZE (8..36)),
+        ownerEntityUri                      UTF8String (SIZE (8..160)),
+        idempotencyReference                UTF8String (SIZE (1..128)),
+        narration                           UTF8String (SIZE (1..500)),
+        hasReversalTarget                   BOOLEAN,
+        reversesEntryEntityUri              UTF8String (SIZE (0..160)),
+        settledCashFlowEntityUri            UTF8String (SIZE (0..160)),
+        totalBalancedAmountMinorUnits       INTEGER (1..100000000000000)
+    }
+
+    ZeroSumConservationPostingLineFacetClosed ::= SEQUENCE {
+        postingLineIdentifier               UTF8String (SIZE (8..36)),
+        entryEntityUri                      UTF8String (SIZE (8..160)),
+        accountEntityUri                    UTF8String (SIZE (8..160)),
+        lineNumber                          INTEGER (1..10000),
+        isoCurrencyCode                     UTF8String (SIZE (1..8)),
+        debitAmountMinorUnits               INTEGER (0..100000000000000),
+        creditAmountMinorUnits              INTEGER (0..100000000000000),
+        scaledInstrumentUnits               INTEGER (0..1000000000000000),
+        memoText                            UTF8String (SIZE (0..500))
+    }
+
+    -- =========================================================================
+    -- LAYER V4: Emergent Domain Workspaces, Multi-Window Appointments/Alarms,
+    --           Template Starters & 9-Slot Glass-Box Autonomous Agent Pod
+    -- =========================================================================
+
+    EntityArchetypeKindEnum ::= ENUMERATED {
+        personOrIndividualContact(0),
+        organizationOrInstitution(1),
+        departmentLabOrSubUnit(2),
+        jurisdictionOrStatutoryProgram(3),
+        credentialPermitOrIdentityDocument(4),
+        accountLeaseVehicleOrPhysicalAsset(5),
+        knowledgeNoteResearchOrPolicyRule(6),
+        externalCloudOrGitFileReference(7),
+        ventureApplicationOrPublication(8),
+        curriculumCourseOrMasteryUnit(9)
+    }
+
+    EntityWorkspaceProfileFacetClosed ::= SEQUENCE {
+        facetRecordIdentifier               UTF8String (SIZE (8..36)),
+        ownerEntityUri                      UTF8String (SIZE (8..160)),
+        entityArchetype                     EntityArchetypeKindEnum,
+        contactOrPortalUrl                  UTF8String (SIZE (0..600)),
+        summaryHeadline                     UTF8String (SIZE (1..300))
+    }
+
+    CalendarEntryStyleEnum ::= ENUMERATED {
+        singleInstantAlarm(0),
+        singleSpanAppointment(1),
+        multiWindowCompositeEvent(2)
+    }
+
+    -- Notice: 0 duplicated timestamps here! An Alarm attaches 1 V2 timestamp
+    -- (`hasEndUtcTimestamp=FALSE`); an Appointment attaches 1 `[start, end]` V2
+    -- attachment; a Multi-Window Event attaches N V2 `[start_i, end_i]` attachments!
+    CalendarOccurrenceFacetClosed ::= SEQUENCE {
+        facetRecordIdentifier               UTF8String (SIZE (8..36)),
+        ownerEntityUri                      UTF8String (SIZE (8..160)),
+        entryStyle                          CalendarEntryStyleEnum,
+        categoryBadgeLabel                  UTF8String (SIZE (1..64)),
+        locationOrMeetingUrl                UTF8String (SIZE (0..500)),
+        occurrenceNotes                     UTF8String (SIZE (0..4096))
+    }
+
+    -- Standalone Template Starter Examples (Grocery V1 <-> V2 Lens & Starter)
     PurchaseStatusEnum ::= ENUMERATED {
         needed(0),
         purchased(1)
@@ -332,15 +636,147 @@ MainframeClosedSystemContracts DEFINITIONS AUTOMATIC TAGS ::= BEGIN
         alertActive                     BOOLEAN
     }
 
+    -- Compute Lease & 9-Slot Glass-Box Agent Pod Application Contracts
+    ControlBannerStateEnum ::= ENUMERATED {
+        vaultLocked(0),
+        notConnectedToRemote(1),
+        connectedGpuOffZeroSpend(2),
+        podBootingWaitingProps(3),
+        podRunningMtlsVerified(4)
+    }
+
+    KeyValueQuantizationEnum ::= ENUMERATED {
+        float16(0),
+        quantized8Bit(1),
+        quantized4Bit(2)
+    }
+
+    RopeScalingMethodEnum ::= ENUMERATED {
+        none(0),
+        linear(1),
+        yarn(2)
+    }
+
+    PodLoadingProfileClosed ::= SEQUENCE {
+        profileIdentifier           UTF8String (SIZE (1..64)),
+        contextWindowTokens         INTEGER (4096..1048576),
+        offloadedGpuLayers          INTEGER (0..999),
+        flashAttentionEnabled       BOOLEAN,
+        cacheTypeKey                KeyValueQuantizationEnum,
+        cacheTypeValue              KeyValueQuantizationEnum,
+        maximumHourlyRateCentsUsd   INTEGER (1..250),
+        maximumRuntimeMinutes       INTEGER (1..360),
+        idleShutdownMinutes         INTEGER (1..60)
+    }
+
+    ExtendedPodLoadingParametersClosed ::= SEQUENCE {
+        profileIdentifier               UTF8String (SIZE (1..64)),
+        profileTitle                    UTF8String (SIZE (1..160)),
+        contextWindowTokens             INTEGER (4096..1048576),
+        yarnOriginalContextTokens       INTEGER (4096..1048576),
+        ropeScalingMethod               RopeScalingMethodEnum,
+        ropeScalingFactorHundredths     INTEGER (100..1600),
+        offloadedGpuLayers              INTEGER (0..999),
+        flashAttentionEnabled       BOOLEAN,
+        cacheTypeKey                    KeyValueQuantizationEnum,
+        cacheTypeValue                  KeyValueQuantizationEnum,
+        minimumVirtualRamGigabytes      INTEGER (8..640),
+        graphicsProcessorCount          INTEGER (1..8),
+        containerDiskGigabytes          INTEGER (10..500),
+        containerImageReference         UTF8String (SIZE (1..300)),
+        modelRepositoryReference        UTF8String (SIZE (1..300)),
+        modelFilename                   UTF8String (SIZE (1..300)),
+        multimodalProjectorFilename     UTF8String (SIZE (0..300)),
+        modelAlias                      UTF8String (SIZE (1..128)),
+        logicalBatchSize                INTEGER (64..16384),
+        physicalMicroBatchSize          INTEGER (32..8192),
+        parallelDecodingSlots           INTEGER (1..32),
+        prefixCacheReuseTokens          INTEGER (0..32768),
+        disableMemoryMapping            BOOLEAN,
+        enableJinjaChatTemplate         BOOLEAN,
+        enableInferenceRequestLogging   BOOLEAN,
+        inferenceLogVerbosity           INTEGER (0..4),
+        encryptedArchiveFolderReference UTF8String (SIZE (0..300)),
+        mcpServersConfigurationText     UTF8String (SIZE (2..8192)),
+        maximumHourlyRateCentsUsd       INTEGER (1..250),
+        maximumRuntimeMinutes           INTEGER (1..360),
+        idleShutdownMinutes             INTEGER (1..60)
+    }
+
+    ComputeLeaseProvisionPacket ::= SEQUENCE {
+        cloudProviderApiKey         UTF8String (SIZE (16..256)),
+        loadingProfileUri           UTF8String (SIZE (8..160)),
+        contextWindowTokens         INTEGER (4096..1048576),
+        offloadedGpuLayers          INTEGER (0..999),
+        flashAttentionEnabled       BOOLEAN,
+        cacheTypeKey                KeyValueQuantizationEnum,
+        cacheTypeValue              KeyValueQuantizationEnum,
+        maximumHourlyRateCentsUsd   INTEGER (1..250),
+        maximumRuntimeMinutes       INTEGER (1..360),
+        idleShutdownMinutes         INTEGER (1..60)
+    }
+
+    PodContainerLaunchPacketClosed ::= SEQUENCE {
+        leaseSlotIndex              INTEGER (0..15),
+        enforcedLeafRole            ServerLeafRoleEnum,
+        contextWindowTokens         INTEGER (4096..1048576),
+        offloadedGpuLayers          INTEGER (0..999),
+        flashAttentionEnabled       BOOLEAN,
+        cacheTypeKey                KeyValueQuantizationEnum,
+        cacheTypeValue              KeyValueQuantizationEnum,
+        maximumRuntimeMinutes       INTEGER (1..360),
+        idleShutdownMinutes         INTEGER (1..60)
+    }
+
+    LeaseExitReasonEnum ::= ENUMERATED {
+        idleTimeoutReached(0),
+        maximumRuntimeReached(1),
+        operatorRequestedShutdown(2),
+        fatalBootHealthFailure(3)
+    }
+
+    SinglePodLeaseReleaseWebhookClosed ::= SEQUENCE {
+        leaseSlotIndex              INTEGER (0..15),
+        exitReason                  LeaseExitReasonEnum
+    }
+
+    ComputeLeaseScalarTelemetryClosed ::= SEQUENCE {
+        bannerState                 ControlBannerStateEnum,
+        publicIpv4Address           INTEGER (0..4294967295),
+        publicTcpPort               INTEGER (1..65535),
+        hourlyRateCentsUsd          INTEGER (0..250),
+        remainingLeaseMinutes       INTEGER (0..360)
+    }
+
+    EmergencyPodWindDownReportClosed ::= SEQUENCE {
+        terminatedPodCount              INTEGER (0..64),
+        remainingActivePodCount         INTEGER (0..64),
+        remainingWarmServerlessCount    INTEGER (0..64),
+        verifiedHourlySpendCentsUsd     INTEGER (0..250),
+        windDownReason                  LeaseExitReasonEnum
+    }
+
+    DirectMtlsWorkloadHydrationClosed ::= SEQUENCE {
+        gitAndDomainAndSshBundle    UTF8String (SIZE (16..8192)),
+        rcloneArchiveToken          UTF8String (SIZE (16..2048))
+    }
+
+    InferenceSlotsScalarTelemetryClosed ::= SEQUENCE {
+        activeSlots                 INTEGER (0..64),
+        continuousIdleSeconds       INTEGER (0..86400),
+        loadedContextTokens         INTEGER (4096..1048576)
+    }
+
+    GlassBoxAgentRpcPacketClosed ::= SEQUENCE {
+        conversationIdentifier      UTF8String (SIZE (8..64)),
+        serializedPayloadText       UTF8String (SIZE (1..16384))
+    }
+
     -- =========================================================================
-    -- 4. Pure UTC Time & IANA Timezone Boundary Translation Contracts (`T7` & `T8`)
-    --    - ONE time primitive everywhere: `[startUtcEpochSeconds, endUtcEpochSeconds]`
-    --    - Point events: `startUtcEpochSeconds == endUtcEpochSeconds` (duration = 0)
-    --    - Multi-day or timed spans: `startUtcEpochSeconds < endUtcEpochSeconds`
-    --    - Repeating series: concrete UTC events linked by `seriesGroupIdentifier`
-    --    - Timezone table (`TimeZoneTransitionRuleClosed`) + active operating timezone
-    --      (`OperatorTimeZonePreferenceClosed`, e.g. `Asia/Shanghai` Beijing Time)
-    --      translate purely at the human display & input boundary!
+    -- LAYER V5: Human Localization (Beijing/IANA Timezone Presentation Table),
+    --           WCAG 2.2 AA/AAA Operational UI Shell & Plugin Manifests
+    -- (Vertical Law V4 guarantees TimeZoneTransitionRuleClosed and
+    --  OperatorTimeZonePreferenceClosed NEVER leak into V0..V3 pure-UTC layers!)
     -- =========================================================================
 
     TimeZoneTransitionRuleClosed ::= SEQUENCE {
@@ -360,452 +796,23 @@ MainframeClosedSystemContracts DEFINITIONS AUTOMATIC TAGS ::= BEGIN
         updatedAtUtcSeconds             INTEGER (0..4294967295)
     }
 
-    TimelineEventClosed ::= SEQUENCE {
-        eventIdentifier                 UTF8String (SIZE (4..128)),
-        seriesGroupIdentifier           UTF8String (SIZE (0..64)),
-        sourceArtifactUri               UTF8String (SIZE (8..160)),
-        producerModuleIdentifier        UTF8String (SIZE (3..64)),
-        categoryBadgeLabel              UTF8String (SIZE (1..80)),
-        eventTitle                      UTF8String (SIZE (1..300)),
-        startUtcEpochSeconds            INTEGER (0..4294967295),
-        endUtcEpochSeconds              INTEGER (0..4294967295),
-        isCompleted                     BOOLEAN,
-        reminderLeadSeconds             INTEGER (0..604800),
-        deepLinkRoutePath               UTF8String (SIZE (1..255)),
-        externalReferenceUrl            UTF8String (SIZE (0..600)),
-        summaryNotes                    UTF8String (SIZE (0..4096))
+    SystemHealthAndOperationsTelemetryClosed ::= SEQUENCE {
+        activeOperationalSlotPort       INTEGER (8000..8001),
+        databaseHealthy                 BOOLEAN,
+        selfUpgradeQueued               BOOLEAN,
+        peerSynchronizationHealthy      BOOLEAN,
+        cpuUtilizationPermille          INTEGER (0..1000),
+        memoryUsedMegabytes             INTEGER (0..1048576),
+        swapUsedMegabytes               INTEGER (0..1048576),
+        diskFreeMegabytes               INTEGER (0..1073741824),
+        monthlyEgressMegabytes          INTEGER (0..800)
     }
 
-    UtcTimeWindowQueryClosed ::= SEQUENCE {
-        windowStartUtcEpochSeconds      INTEGER (0..4294967295),
-        windowEndUtcEpochSeconds        INTEGER (0..4294967295),
-        includeCompletedEvents          BOOLEAN
-    }
-
-    -- =========================================================================
-    -- 5. Unified Recursive Entity & Cell-Membrane Relationship Graph Contracts
-    --    (Milner Bigraphs + Yoneda Membrane Ports + SQL:2011 Bitemporal UTC Slices)
-    --    - `EntityNodeClosed`: recursive `Entity -> Sub-Entity` containment forest
-    --      unifying people, schools, labs, employers, banks, embassies, IDs/visas,
-    --      leases/vehicles, knowledge notes/rules, external Drive/Git links,
-    --      applications/projects, and course units!
-    --    - `EntityMembranePortClosed`: the exposed cell membrane surface of an entity.
-    --    - `EntityTemporalStateSliceClosed`: append-only UTC validity history of an entity.
-    --    - `RelationshipContractNodeClosed`: recursive `Contract -> Sub-Contract`
-    --      relationships binding exposed membrane ports over UTC `[start, end]`!
-    -- =========================================================================
-
-    ExportedArtifactDescriptorClosedVersion1 ::= SEQUENCE {
-        artifactUri                     UTF8String (SIZE (8..160)),
-        sourceRecordIdentifier          UTF8String (SIZE (8..36)),
-        producerPluginIdentifier        UTF8String (SIZE (3..64)),
-        artifactCategoryTag             UTF8String (SIZE (1..64)),
-        displayHeadline                 UTF8String (SIZE (1..300)),
-        deepLinkRoutePath               UTF8String (SIZE (1..255)),
-        externalReferenceUrl            UTF8String (SIZE (0..600))
-    }
-
-    EntityArchetypeKindEnum ::= ENUMERATED {
-        personOrIndividualContact(0),
-        organizationOrInstitution(1),
-        departmentLabOrSubUnit(2),
-        jurisdictionOrStatutoryProgram(3),
-        credentialPermitOrIdentityDocument(4),
-        accountLeaseVehicleOrPhysicalAsset(5),
-        knowledgeNoteResearchOrPolicyRule(6),
-        externalCloudOrGitFileReference(7),
-        ventureApplicationOrPublication(8),
-        curriculumCourseOrMasteryUnit(9)
-    }
-
-    MembranePortDirectionEnum ::= ENUMERATED {
-        providesCapabilityOut(0),
-        requiresDependencyIn(1),
-        bidirectionalPeerCommitment(2)
-    }
-
-    EntityNodeClosed ::= SEQUENCE {
-        recordIdentifier                UTF8String (SIZE (8..36)),
-        entityUri                       UTF8String (SIZE (8..160)),
-        entityArchetype                 EntityArchetypeKindEnum,
-        hasParentEntity                 BOOLEAN,
-        parentEntityIdentifier          UTF8String (SIZE (0..36)),
-        containmentDepth                INTEGER (0..16),
-        canonicalName                   UTF8String (SIZE (1..255)),
-        isoCountryOrScopeCode           UTF8String (SIZE (0..16)),
-        createdAtUtcSeconds             INTEGER (0..4294967295),
-        isArchived                      BOOLEAN
-    }
-
-    EntityMembranePortClosed ::= SEQUENCE {
-        recordIdentifier                UTF8String (SIZE (8..36)),
-        ownerEntityIdentifier           UTF8String (SIZE (8..36)),
-        membranePortName                UTF8String (SIZE (1..64)),
-        portDirection                   MembranePortDirectionEnum,
-        acceptedPortContractUri         UTF8String (SIZE (8..160)),
-        isActive                        BOOLEAN
-    }
-
-    EntityTemporalStateSliceClosed ::= SEQUENCE {
-        recordIdentifier                UTF8String (SIZE (8..36)),
-        ownerEntityIdentifier           UTF8String (SIZE (8..36)),
-        sliceSequenceNumber             INTEGER (1..100000),
-        validFromUtcSeconds             INTEGER (0..4294967295),
-        validUntilUtcSeconds            INTEGER (0..4294967295),
-        recordedAtUtcSeconds            INTEGER (0..4294967295),
-        lifecycleStatusTag              UTF8String (SIZE (1..64)),
-        headlineTitle                   UTF8String (SIZE (1..300)),
-        registrationOrReferenceCode     UTF8String (SIZE (0..128)),
-        externalLocatorUrl              UTF8String (SIZE (0..600)),
-        secondaryMirrorPath             UTF8String (SIZE (0..500)),
-        contentSha256Hex                UTF8String (SIZE (0..64)),
-        completionMaskBits              INTEGER (0..1024),
-        pinnedToOverview                BOOLEAN,
-        markdownOrStructuredBody        UTF8String (SIZE (0..16384))
-    }
-
-    RelationshipContractKindEnum ::= ENUMERATED {
-        issuedOrAuthorizedBy(0),
-        credentialOnFileRequiresRenewalSync(1),
-        affiliatedEmployedOrSupervisedBy(2),
-        applicationOrDossierSubmission(3),
-        deliverableSubContractRequirement(4),
-        jurisdictionStatusOrPresenceSpan(5),
-        skilledWorkAuthorizationSpan(6),
-        citesSupportingEvidenceOrRule(7),
-        generalBilateralMembraneContract(8)
-    }
-
-    AccrualWeightCategoryEnum ::= ENUMERATED {
-        zeroExcludedWeight(0),
-        halfWeightTemporaryCapped(1),
-        fullWeightQualifying(2)
-    }
-
-    RelationshipContractNodeClosed ::= SEQUENCE {
-        recordIdentifier                        UTF8String (SIZE (8..36)),
-        relationshipContractUri                 UTF8String (SIZE (8..160)),
-        relationshipKind                        RelationshipContractKindEnum,
-        hasParentRelationshipContract           BOOLEAN,
-        parentRelationshipContractIdentifier    UTF8String (SIZE (0..36)),
-        subContractDepth                        INTEGER (0..16),
-        subjectEntityUri                        UTF8String (SIZE (8..160)),
-        subjectMembranePortName                 UTF8String (SIZE (1..64)),
-        objectEntityUri                         UTF8String (SIZE (8..160)),
-        objectMembranePortName                  UTF8String (SIZE (1..64)),
-        effectiveStartUtcSeconds                INTEGER (0..4294967295),
-        effectiveEndUtcSeconds                  INTEGER (0..4294967295),
-        recordedAtUtcSeconds                    INTEGER (0..4294967295),
-        accrualWeightCategory                   AccrualWeightCategoryEnum,
-        authorizedUnderFullTimeStudyPermit      BOOLEAN,
-        weeklyHoursTenths                       INTEGER (0..1680),
-        requiresDownstreamSync                  BOOLEAN,
-        lastVerifiedOrSyncedAtUtcSeconds        INTEGER (0..4294967295),
-        emitToUtcTimeline                       BOOLEAN,
-        contractTermsAndStatusNotes             UTF8String (SIZE (0..4096))
-    }
-
-    TemporalIntervalAccrualSummaryClosed ::= SEQUENCE {
-        ruleIdentifier                          UTF8String (SIZE (3..64)),
-        targetJurisdictionScopeCode             UTF8String (SIZE (2..16)),
-        evaluatedAtUtcSeconds                   INTEGER (0..4294967295),
-        windowStartUtcSeconds                   INTEGER (0..4294967295),
-        halfWeightRawSeconds                    INTEGER (0..315576000),
-        halfWeightCreditedSeconds               INTEGER (0..63115200),
-        fullWeightQualifyingSeconds             INTEGER (0..315576000),
-        totalCreditedSeconds                    INTEGER (0..315576000),
-        targetQuotaSeconds                      INTEGER (1..315576000),
-        remainingQuotaSeconds                   INTEGER (0..315576000)
-    }
-
-    -- =========================================================================
-    -- 6. Deep Uncollapsed Pure-Contract Financial Engineering (`ACTUS` +
-    --    Peyton Jones/Eber Compositional Contract Trees + Separate Tranche Terms +
-    --    Joint Cross-Subcontract Covenants/Waterfalls + Zero-Sum Multi-Currency Ledger)
-    -- =========================================================================
-
-    FinancialInstrumentCategoryEnum ::= ENUMERATED {
-        fiatCurrency(0),
-        sovereignOrCorporateDebt(1),
-        publicOrPrivateEquity(2),
-        commodityOrRealAsset(3),
-        digitalOrCryptoAsset(4),
-        syntheticIndexOrCreditUnit(5)
-    }
-
-    FinancialInstrumentClosed ::= SEQUENCE {
-        recordIdentifier                        UTF8String (SIZE (8..36)),
-        instrumentUri                           UTF8String (SIZE (8..160)),
-        instrumentCode                          UTF8String (SIZE (1..64)),
-        instrumentName                          UTF8String (SIZE (1..255)),
-        instrumentCategory                      FinancialInstrumentCategoryEnum,
-        isoCurrencyCode                         UTF8String (SIZE (1..8)),
-        settlementScaleDecimals                 INTEGER (0..12)
-    }
-
-    ExactRationalExchangeRateClosed ::= SEQUENCE {
-        recordIdentifier                        UTF8String (SIZE (8..36)),
-        observedAtUtcSeconds                    INTEGER (0..4294967295),
-        baseInstrumentUri                       UTF8String (SIZE (8..160)),
-        quoteInstrumentUri                      UTF8String (SIZE (8..160)),
-        rateNumerator                           INTEGER (1..1000000000000),
-        rateDenominator                         INTEGER (1..1000000000000),
-        observationSourceTag                    UTF8String (SIZE (1..64))
-    }
-
-    BenchmarkRateIndexObservationClosed ::= SEQUENCE {
-        recordIdentifier                        UTF8String (SIZE (8..36)),
-        benchmarkIndexCode                      UTF8String (SIZE (2..64)),
-        observedAtUtcSeconds                    INTEGER (0..4294967295),
-        annualRateMicroBasisPoints              INTEGER (-50000000..500000000)
-    }
-
-    ContractCombinatorKindEnum ::= ENUMERATED {
-        atomicLeafMechanism(0),
-        allOfConjunctionPortfolio(1),
-        oneOfOptionChoice(2),
-        scaleNotionalMultiplier(3),
-        giveReverseDirection(4),
-        conditionalWhenTrigger(5)
-    }
-
-    ActusContractMechanismEnum ::= ENUMERATED {
-        compositeFacilityContainer(0),
-        actusPamPrincipalAtMaturity(1),
-        actusAnnAmortizingAnnuity(2),
-        actusLamLinearAmortizer(3),
-        actusNamNegativeAmortizer(4),
-        actusClmCallRevolvingCreditLine(5),
-        actusFxoutForeignExchangeOutright(6),
-        actusSwppvInterestRateSwap(7),
-        actusCegCreditEnhancementGuarantee(8),
-        actusCecCollateralSecurityPledge(9),
-        scheduledFeeOrTuitionObligation(10)
-    }
-
-    FinancialContractLifecycleEnum ::= ENUMERATED {
-        draftProposed(0),
-        activePerforming(1),
-        inGraceOrDeferral(2),
-        restructuredOrAmended(3),
-        inDefaultAccelerated(4),
-        maturedSettled(5),
-        terminatedCancelled(6)
-    }
-
-    RecursiveFinancialContractNodeClosed ::= SEQUENCE {
-        recordIdentifier                        UTF8String (SIZE (8..36)),
-        financialContractUri                    UTF8String (SIZE (8..160)),
-        contractCode                            UTF8String (SIZE (1..128)),
-        contractTitle                           UTF8String (SIZE (1..255)),
-        hasParentContract                       BOOLEAN,
-        parentContractIdentifier                UTF8String (SIZE (0..36)),
-        hierarchyDepth                          INTEGER (0..16),
-        combinatorKind                          ContractCombinatorKindEnum,
-        actusMechanism                          ActusContractMechanismEnum,
-        lifecycleStatus                         FinancialContractLifecycleEnum,
-        scaleNumerator                          INTEGER (1..1000000),
-        scaleDenominator                        INTEGER (1..1000000),
-        effectiveStartUtcSeconds                INTEGER (0..4294967295),
-        maturityOrEndUtcSeconds                 INTEGER (0..4294967295),
-        recordedAtUtcSeconds                    INTEGER (0..4294967295)
-    }
-
-    InterestCalculationModeEnum ::= ENUMERATED {
-        zeroInterest(0),
-        fixedAnnualRate(1),
-        floatingBenchmarkPlusSpread(2),
-        steppedScheduleRate(3)
-    }
-
-    ActusDayCountConventionEnum ::= ENUMERATED {
-        dayCount30E360(0),
-        dayCountActual365Fixed(1),
-        dayCountActual360(2),
-        dayCountActualActualIsda(3)
-    }
-
-    SeparateLeafFinancialTermsClosed ::= SEQUENCE {
-        recordIdentifier                        UTF8String (SIZE (8..36)),
-        ownerFinancialContractIdentifier        UTF8String (SIZE (8..36)),
-        termsVersionNumber                      INTEGER (1..10000),
-        validFromUtcSeconds                     INTEGER (0..4294967295),
-        validUntilUtcSeconds                    INTEGER (0..4294967295),
-        isoCurrencyCode                         UTF8String (SIZE (1..8)),
-        notionalPrincipalMinorUnits             INTEGER (0..100000000000000),
-        interestCalculationMode                 InterestCalculationModeEnum,
-        fixedAnnualRateMicroBasisPoints         INTEGER (-50000000..500000000),
-        floatingBenchmarkIndexCode              UTF8String (SIZE (0..64)),
-        floatingSpreadMicroBasisPoints          INTEGER (-50000000..500000000),
-        rateFloorMicroBasisPoints               INTEGER (-50000000..500000000),
-        rateCapMicroBasisPoints                 INTEGER (-50000000..500000000),
-        dayCountConvention                      ActusDayCountConventionEnum,
-        compoundingPeriodSeconds                INTEGER (0..315576000),
-        paymentCycleSeconds                     INTEGER (0..315576000),
-        gracePeriodEndUtcSeconds                INTEGER (0..4294967295),
-        prepaymentPenaltyBasisPoints            INTEGER (0..10000),
-        openPartialPrepaymentPermitted          BOOLEAN
-    }
-
-    JointFinancialTermKindEnum ::= ENUMERATED {
-        sharedCreditLimitCeiling(0),
-        crossDefaultAndAcceleration(1),
-        jointAndSeveralLiabilityObligation(2),
-        sharedCollateralPoolCrossMargin(3),
-        orderedPaymentWaterfallAllocation(4),
-        combinedAnnualPrepaymentAllowance(5)
-    }
-
-    JointMultiContractCovenantClosed ::= SEQUENCE {
-        recordIdentifier                        UTF8String (SIZE (8..36)),
-        covenantUri                             UTF8String (SIZE (8..160)),
-        covenantTitle                           UTF8String (SIZE (1..255)),
-        jointTermKind                           JointFinancialTermKindEnum,
-        isoCurrencyCode                         UTF8String (SIZE (1..8)),
-        sharedCeilingOrThresholdMinorUnits      INTEGER (0..100000000000000),
-        maximumLoanToValuePermille              INTEGER (0..1000),
-        graceCureWindowSeconds                  INTEGER (0..31557600),
-        effectiveStartUtcSeconds                INTEGER (0..4294967295),
-        effectiveEndUtcSeconds                  INTEGER (0..4294967295),
-        covenantSpecificationNotes              UTF8String (SIZE (0..4096))
-    }
-
-    JointCovenantMemberBindingClosed ::= SEQUENCE {
-        recordIdentifier                        UTF8String (SIZE (8..36)),
-        covenantIdentifier                      UTF8String (SIZE (8..36)),
-        memberFinancialContractIdentifier       UTF8String (SIZE (8..36)),
-        waterfallPriorityRank                   INTEGER (1..64),
-        proRataShareBasisPoints                 INTEGER (0..10000),
-        triggersCrossDefaultForGroup            BOOLEAN,
-        isActive                                BOOLEAN
-    }
-
-    FinancialPartyRoleKindEnum ::= ENUMERATED {
-        lenderOrCreditor(0),
-        primaryBorrowerOrDebtor(1),
-        coBorrowerJointDebtor(2),
-        guarantorOrSurety(3),
-        collateralPledgor(4),
-        servicerOrCustodian(5),
-        beneficiaryPayee(6)
-    }
-
-    FinancialContractPartyRoleClosed ::= SEQUENCE {
-        recordIdentifier                        UTF8String (SIZE (8..36)),
-        financialContractIdentifier             UTF8String (SIZE (8..36)),
-        partyEntityUri                          UTF8String (SIZE (8..160)),
-        partyRole                               FinancialPartyRoleKindEnum,
-        obligationShareBasisPoints              INTEGER (0..10000),
-        validFromUtcSeconds                     INTEGER (0..4294967295),
-        validUntilUtcSeconds                    INTEGER (0..4294967295)
-    }
-
-    FinancialContractStateSnapshotClosed ::= SEQUENCE {
-        recordIdentifier                        UTF8String (SIZE (8..36)),
-        financialContractIdentifier             UTF8String (SIZE (8..36)),
-        asOfUtcSeconds                          INTEGER (0..4294967295),
-        outstandingPrincipalMinorUnits          INTEGER (0..100000000000000),
-        accruedInterestMinorUnits               INTEGER (0..100000000000000),
-        accruedFeeOrPenaltyMinorUnits           INTEGER (0..100000000000000),
-        effectiveRateMicroBasisPoints           INTEGER (-50000000..500000000),
-        lifecycleStatus                         FinancialContractLifecycleEnum
-    }
-
-    CashFlowEventKindEnum ::= ENUMERATED {
-        principalDrawdownDisbursement(0),
-        scheduledInstallmentPayment(1),
-        waterfallAllocatedPayment(2),
-        voluntaryPrepayment(3),
-        interestCapitalizationOrAccrual(4),
-        feeOrPenaltyAssessment(5),
-        foreignExchangeSettlementLeg(6),
-        defaultAccelerationDemand(7)
-    }
-
-    SettlementLifecycleStateEnum ::= ENUMERATED {
-        projected(0),
-        settledInLedger(1),
-        waivedOrSuperseded(2),
-        cancelled(3)
-    }
-
-    FinancialCashFlowEventClosed ::= SEQUENCE {
-        recordIdentifier                        UTF8String (SIZE (8..36)),
-        cashFlowEventUri                        UTF8String (SIZE (8..160)),
-        financialContractIdentifier             UTF8String (SIZE (8..36)),
-        seriesGroupIdentifier                   UTF8String (SIZE (0..64)),
-        eventSequenceNumber                     INTEGER (1..100000),
-        eventKind                               CashFlowEventKindEnum,
-        dueStartUtcSeconds                      INTEGER (0..4294967295),
-        dueEndUtcSeconds                        INTEGER (0..4294967295),
-        isoCurrencyCode                         UTF8String (SIZE (1..8)),
-        totalCashFlowMinorUnits                 INTEGER (0..100000000000000),
-        principalComponentMinorUnits            INTEGER (0..100000000000000),
-        interestComponentMinorUnits             INTEGER (0..100000000000000),
-        feeOrPenaltyComponentMinorUnits         INTEGER (0..100000000000000),
-        settlementState                         SettlementLifecycleStateEnum
-    }
-
-    AccountClassificationEnum ::= ENUMERATED {
-        asset(0),
-        liability(1),
-        equity(2),
-        income(3),
-        expense(4)
-    }
-
-    ChartOfAccountsNodeClosed ::= SEQUENCE {
-        recordIdentifier                        UTF8String (SIZE (8..36)),
-        hasParentAccount                        BOOLEAN,
-        parentAccountIdentifier                 UTF8String (SIZE (0..36)),
-        hierarchyDepth                          INTEGER (0..16),
-        accountCode                             UTF8String (SIZE (1..64)),
-        accountName                             UTF8String (SIZE (1..255)),
-        classification                          AccountClassificationEnum,
-        isoCurrencyCode                         UTF8String (SIZE (1..8)),
-        bookScope                               UTF8String (SIZE (1..32)),
-        isActive                                BOOLEAN
-    }
-
-    LedgerJournalEntryClosed ::= SEQUENCE {
-        recordIdentifier                        UTF8String (SIZE (8..36)),
-        idempotencyReference                    UTF8String (SIZE (1..128)),
-        effectiveAtUtcSeconds                   INTEGER (0..4294967295),
-        recordedAtUtcSeconds                    INTEGER (0..4294967295),
-        narration                               UTF8String (SIZE (1..500)),
-        hasReversalTarget                       BOOLEAN,
-        reversesJournalEntryIdentifier          UTF8String (SIZE (0..36)),
-        settledCashFlowEventUri                 UTF8String (SIZE (0..160)),
-        totalBalancedAmountMinorUnits           INTEGER (1..100000000000000)
-    }
-
-    LedgerJournalLineClosed ::= SEQUENCE {
-        recordIdentifier                        UTF8String (SIZE (8..36)),
-        journalEntryIdentifier                  UTF8String (SIZE (8..36)),
-        lineNumber                              INTEGER (1..10000),
-        accountIdentifier                       UTF8String (SIZE (8..36)),
-        isoCurrencyCode                         UTF8String (SIZE (1..8)),
-        debitAmountMinorUnits                   INTEGER (0..100000000000000),
-        creditAmountMinorUnits                  INTEGER (0..100000000000000),
-        scaledInstrumentUnits                   INTEGER (0..1000000000000000),
-        memoText                                UTF8String (SIZE (0..500))
-    }
-
-    -- =========================================================================
-    -- 7. Pure UTC Standalone Calendar View, Plugin Manifest, Pod Hydration & Backup
-    -- =========================================================================
-
-    StandaloneUtcCalendarAppointmentClosed ::= SEQUENCE {
-        recordIdentifier                        UTF8String (SIZE (8..36)),
-        seriesGroupIdentifier                   UTF8String (SIZE (0..64)),
-        appointmentTitle                        UTF8String (SIZE (1..255)),
-        categoryLabel                           UTF8String (SIZE (1..64)),
-        startUtcEpochSeconds                    INTEGER (0..4294967295),
-        endUtcEpochSeconds                      INTEGER (0..4294967295),
-        reminderLeadSeconds                     INTEGER (0..604800),
-        locationOrUrl                           UTF8String (SIZE (0..500)),
-        isCompleted                             BOOLEAN,
-        appointmentNotes                        UTF8String (SIZE (0..4096))
+    WorkspaceSystemConfigurationClosed ::= SEQUENCE {
+        configurationIdentifier             UTF8String (SIZE (8..36)),
+        activeOperatingIanaTimeZone         UTF8String (SIZE (3..64)),
+        selfUpgradeQueued                   BOOLEAN,
+        manualPeerSynchronizationQueued     BOOLEAN
     }
 
     PluginExecutionTierEnum ::= ENUMERATED {
@@ -825,27 +832,6 @@ MainframeClosedSystemContracts DEFINITIONS AUTOMATIC TAGS ::= BEGIN
         targetContractVersion       UTF8String (SIZE (5..32)),
         requestedAccessMode         PluginAccessModeEnum,
         wcagAccessibleLabelsReady   BOOLEAN
-    }
-
-    DirectMtlsWorkloadHydrationClosed ::= SEQUENCE {
-        gitAndDomainAndSshBundle    UTF8String (SIZE (16..8192)),
-        rcloneArchiveToken          UTF8String (SIZE (16..2048))
-    }
-
-    InferenceSlotsScalarTelemetryClosed ::= SEQUENCE {
-        activeSlots                 INTEGER (0..64),
-        continuousIdleSeconds       INTEGER (0..86400),
-        loadedContextTokens         INTEGER (4096..1048576)
-    }
-
-    GlassBoxAgentRpcPacketClosed ::= SEQUENCE {
-        conversationIdentifier      UTF8String (SIZE (8..64)),
-        serializedPayloadText       UTF8String (SIZE (1..16384))
-    }
-
-    PostQuantumAgeBackupEnvelope ::= SEQUENCE {
-        snapshotEpochSeconds        INTEGER (0..4294967295),
-        mlKem768AgeCiphertext       OCTET STRING (SIZE (32..16384))
     }
 
 END

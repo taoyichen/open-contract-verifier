@@ -1,45 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 4332" width="980" height="4332" role="img" aria-labelledby="svg-title-level2-cell-tower" aria-describedby="svg-description-level2-cell-tower">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 4428" width="980" height="4428" role="img" aria-labelledby="svg-title-level2-cell-tower" aria-describedby="svg-description-level2-cell-tower">
   <title id="svg-title-level2-cell-tower">Level 2 Zoom-In: Cell-Tower Appliance, 8 Zero-DDL Cartridges &amp; External Socket Storage</title>
-  <desc id="svg-description-level2-cell-tower">Internal L2 sub-graph showing T0..T8 Cell-Tower nodes (Elixir/Phoenix BEAM and Python + pure-UTC Time T7/T8), zero-DDL pure-contract cartridges, and external socket-isolated S1A/S1B/S1C/S3 storage daemons (0 C NIFs).</desc>
-  <rect x="0" y="0" width="980" height="4332" fill="#0B132B"/>
+  <desc id="svg-description-level2-cell-tower">Internal L2 sub-graph showing T0..T8 Cell-Tower nodes (Elixir/Phoenix BEAM and Python + V2 Universal Entity/UTC Waist T5/T8 + V5 Timezone T7), V3/V4 cartridges, and V1 storage sockets (0 C NIFs).</desc>
+  <rect x="0" y="0" width="980" height="4428" fill="#0B132B"/>
   <text x="28" y="42" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700">Level 2 Zoom-In: Cell-Tower Appliance, 8 Zero-DDL Cartridges &amp; External Socket Storage</text>
-  <text x="28" y="70" fill="#E0FBFC" font-family="system-ui, -apple-system, sans-serif" font-size="14">Internal L2 sub-graph showing T0..T8 Cell-Tower nodes (Elixir/Phoenix BEAM and Python + pure-UTC Time T7/T8), zero-DDL pure-contract cartridges, and external socket-isolated S1A/S1B/S1C/S3 storage daemons (0 C NIFs).</text>
+  <text x="28" y="70" fill="#E0FBFC" font-family="system-ui, -apple-system, sans-serif" font-size="14">Internal L2 sub-graph showing T0..T8 Cell-Tower nodes (Elixir/Phoenix BEAM and Python + V2 Universal Entity/UTC Waist T5/T8 + V5 Timezone T7), V3/V4 cartridges, and V1 storage sockets (0 C NIFs).</text>
   <rect x="28" y="92" width="924" height="68" rx="8" ry="8" fill="#1C2541" stroke="#6FFFE9" stroke-width="2"/>
-  <text x="46" y="120" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="700">G1_HierarchicalEntitiesAndTemporalStates — G1: Milner Bigraph Entities, Recursive Sub-Entities, Membrane Ports &amp; Bitemporal UTC State Slices (/entities/)</text>
-  <text x="46" y="144" fill="#E0FBFC" font-family="system-ui, -apple-system, sans-serif" font-size="13">Privilege Ring: Zero-DDL Closed-Contract Graph · Swappable Group: optional_plugin</text>
+  <text x="46" y="120" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="700">G1_HierarchicalEntitiesAndTemporalStates — G1: V4 Emergent Entity Workspace (/entities/ — People, Orgs, Labs, IDs, Notes, Drive Pointers &amp; Courses Over V2 Universal Entities)</text>
+  <text x="46" y="144" fill="#E0FBFC" font-family="system-ui, -apple-system, sans-serif" font-size="13">Privilege Ring: Zero-DDL Emergent Workspace · Swappable Group: optional_plugin</text>
   <rect x="28" y="176" width="924" height="68" rx="8" ry="8" fill="#1C2541" stroke="#6FFFE9" stroke-width="2"/>
-  <text x="46" y="204" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="700">G2_MembraneRelationshipsAndSubcontracts — G2: Cell-Membrane Relationship Contracts, Recursive Sub-Contracts, Renewal Cascade &amp; UTC Interval Accruals (/relationships/)</text>
-  <text x="46" y="228" fill="#E0FBFC" font-family="system-ui, -apple-system, sans-serif" font-size="13">Privilege Ring: Zero-DDL Closed-Contract Graph · Swappable Group: optional_plugin</text>
+  <text x="46" y="204" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="700">G2_MembraneRelationshipsAndSubcontracts — G2: V3 Quota, Freshness-Cascade &amp; Bitmask Completion Algebra (/relationships/ — Over V2 Port Bindings &amp; UTC Attachments)</text>
+  <text x="46" y="228" fill="#E0FBFC" font-family="system-ui, -apple-system, sans-serif" font-size="13">Privilege Ring: Zero-DDL V3 Rule Algebra · Swappable Group: optional_plugin</text>
   <rect x="28" y="260" width="924" height="68" rx="8" ry="8" fill="#1C2541" stroke="#6FFFE9" stroke-width="2"/>
-  <text x="46" y="288" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="700">G3_HierarchicalFinancialContracts — G3: Uncollapsed ACTUS + Peyton Jones/Eber Recursive Financial Contracts, Sub-Loans, Sub-Sub-Loans, Separate Leaf Terms &amp; Joint Covenants/Waterfalls (/financial-contracts/)</text>
-  <text x="46" y="312" fill="#E0FBFC" font-family="system-ui, -apple-system, sans-serif" font-size="13">Privilege Ring: Zero-DDL Financial Contract Algebra · Swappable Group: optional_plugin</text>
+  <text x="46" y="288" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="700">G3_HierarchicalFinancialContracts — G3: V3 Compositional ACTUS + Peyton Jones/Eber Financial &amp; Waterfall Algebra (/financial-contracts/ — Sub-Loans &amp; Covenants Over V2 Entities)</text>
+  <text x="46" y="312" fill="#E0FBFC" font-family="system-ui, -apple-system, sans-serif" font-size="13">Privilege Ring: Zero-DDL V3 Financial Algebra · Swappable Group: optional_plugin</text>
   <rect x="28" y="344" width="924" height="68" rx="8" ry="8" fill="#1C2541" stroke="#6FFFE9" stroke-width="2"/>
-  <text x="46" y="372" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="700">G4_ZeroSumMultiCurrencyLedger — G4: Zero-Sum Multi-Currency Double-Entry Chart of Accounts &amp; Settlement Journal (/ledger/)</text>
-  <text x="46" y="396" fill="#E0FBFC" font-family="system-ui, -apple-system, sans-serif" font-size="13">Privilege Ring: Zero-DDL Double-Entry Ledger · Swappable Group: optional_plugin</text>
+  <text x="46" y="372" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="700">G4_ZeroSumMultiCurrencyLedger — G4: V3 Zero-Sum Multi-Currency Conservation &amp; Exact Rational FX Algebra (/ledger/ — Over V2 Account &amp; Entry Entities)</text>
+  <text x="46" y="396" fill="#E0FBFC" font-family="system-ui, -apple-system, sans-serif" font-size="13">Privilege Ring: Zero-DDL V3 Conservation Algebra · Swappable Group: optional_plugin</text>
   <rect x="28" y="428" width="924" height="68" rx="8" ry="8" fill="#1C2541" stroke="#6FFFE9" stroke-width="2"/>
-  <text x="46" y="456" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="700">G5_PureUtcCalendarAndSeriesView — G5: Pure-UTC Unified Month Calendar, Series Occurrences &amp; RFC 5545 .ics View (/calendar/ — Displayed in Active Timezone via T7)</text>
-  <text x="46" y="480" fill="#E0FBFC" font-family="system-ui, -apple-system, sans-serif" font-size="13">Privilege Ring: Zero-DDL Pure-UTC Calendar View · Swappable Group: optional_plugin</text>
+  <text x="46" y="456" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="700">G5_PureUtcCalendarAndSeriesView — G5: V4 Emergent Alarms (1 Timestamp), Appointments ([start,end]), Multi-Window Events &amp; Unified Month View (/calendar/)</text>
+  <text x="46" y="480" fill="#E0FBFC" font-family="system-ui, -apple-system, sans-serif" font-size="13">Privilege Ring: Zero-DDL V4 Emergent Calendar · Swappable Group: optional_plugin</text>
   <rect x="28" y="512" width="924" height="68" rx="8" ry="8" fill="#1C2541" stroke="#6FFFE9" stroke-width="2"/>
-  <text x="46" y="540" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="700">K1_Tier1DeclarativePlugin_V1 — K1: Tier-1 Declarative Grocery Cartridge (0 MB RAM, Version 1 via Bidirectional Lens)</text>
+  <text x="46" y="540" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="700">K1_Tier1DeclarativePlugin_V1 — K1: V4 Tier-1 Declarative Grocery Cartridge (0 MB RAM, Version 1 via V2 Bidirectional Lens)</text>
   <text x="46" y="564" fill="#E0FBFC" font-family="system-ui, -apple-system, sans-serif" font-size="13">Privilege Ring: Zero-Code Declarative Schema · Swappable Group: optional_plugin</text>
   <rect x="28" y="596" width="924" height="68" rx="8" ry="8" fill="#1C2541" stroke="#6FFFE9" stroke-width="2"/>
-  <text x="46" y="624" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="700">K2_Tier2PolyglotSocketPlugin_V2 — K2: Tier-2 Sandboxed Polyglot Unix-Socket Grocery Cartridge (ASN.1 DER + 5s Circuit Breaker)</text>
+  <text x="46" y="624" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="700">K2_Tier2PolyglotSocketPlugin_V2 — K2: V4 Tier-2 Sandboxed Polyglot Unix-Socket Grocery Cartridge (ASN.1 DER + 5s Circuit Breaker)</text>
   <text x="46" y="648" fill="#E0FBFC" font-family="system-ui, -apple-system, sans-serif" font-size="13">Privilege Ring: Sandboxed Plugin User (0 DB Credentials) · Swappable Group: optional_plugin</text>
   <rect x="28" y="680" width="924" height="68" rx="8" ry="8" fill="#1C2541" stroke="#6FFFE9" stroke-width="2"/>
-  <text x="46" y="708" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="700">K3_DormantCollectionVaultViewer — K3: Dormant Closed-Record Collection Vault (/data/ Always-On Zero-Plugin Fallback &amp; CSV/JSON Exporter)</text>
+  <text x="46" y="708" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="700">K3_DormantCollectionVaultViewer — K3: V4 Dormant Closed-Record Collection Vault (/data/ Always-On Zero-Plugin Fallback &amp; CSV/JSON Exporter)</text>
   <text x="46" y="732" fill="#E0FBFC" font-family="system-ui, -apple-system, sans-serif" font-size="13">Privilege Ring: Read/Export Fallback View · Swappable Group: fixed</text>
   <rect x="28" y="764" width="924" height="68" rx="8" ry="8" fill="#1C2541" stroke="#6FFFE9" stroke-width="2"/>
-  <text x="46" y="792" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="700">S1A_StorageSocketDaemon_PostgreSQL19 — S1A: External PostgreSQL 19 Socket Storage Daemon (ASN.1 DER Socket Contract; 0 In-Process Kernel Drivers)</text>
+  <text x="46" y="792" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="700">S1A_StorageSocketDaemon_PostgreSQL19 — S1A: V1 External PostgreSQL 19 Byte-Cell Socket Storage Daemon (ASN.1 DER Socket; 0 Domain Schema Coupling)</text>
   <text x="46" y="816" fill="#E0FBFC" font-family="system-ui, -apple-system, sans-serif" font-size="13">Privilege Ring: External Socket Storage Process · Swappable Group: swap_sql_storage_engine</text>
   <rect x="28" y="848" width="924" height="68" rx="8" ry="8" fill="#1C2541" stroke="#6FFFE9" stroke-width="2"/>
-  <text x="46" y="876" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="700">S1B_StorageSocketDaemon_SQLite3Wal — S1B: External Standalone C/C++ SQLite 3 WAL Socket Storage Daemon (ASN.1 DER Socket Contract; 0 BEAM C NIFs)</text>
+  <text x="46" y="876" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="700">S1B_StorageSocketDaemon_SQLite3Wal — S1B: V1 External Standalone C/C++ SQLite 3 WAL Byte-Cell Socket Storage Daemon (0 BEAM C NIFs)</text>
   <text x="46" y="900" fill="#E0FBFC" font-family="system-ui, -apple-system, sans-serif" font-size="13">Privilege Ring: External Socket Storage Process · Swappable Group: swap_sql_storage_engine</text>
   <rect x="28" y="932" width="924" height="68" rx="8" ry="8" fill="#1C2541" stroke="#6FFFE9" stroke-width="2"/>
-  <text x="46" y="960" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="700">S1C_StorageSocketDaemon_IbmDb2 — S1C: External IBM Mainframe DB2 Socket Storage Daemon (ASN.1 DER Socket Contract)</text>
+  <text x="46" y="960" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="700">S1C_StorageSocketDaemon_IbmDb2 — S1C: V1 External IBM Mainframe DB2 Byte-Cell Socket Storage Daemon (ASN.1 DER Socket)</text>
   <text x="46" y="984" fill="#E0FBFC" font-family="system-ui, -apple-system, sans-serif" font-size="13">Privilege Ring: External Socket Storage Process · Swappable Group: swap_sql_storage_engine</text>
   <rect x="28" y="1016" width="924" height="68" rx="8" ry="8" fill="#1C2541" stroke="#6FFFE9" stroke-width="2"/>
-  <text x="46" y="1044" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="700">S3_PostQuantumAgeBackupDiode — S3: Post-Quantum Encrypted Backup Diode (zstd + age ML-KEM-768 + X25519)</text>
+  <text x="46" y="1044" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="700">S3_PostQuantumAgeBackupDiode — S3: V1 Post-Quantum Encrypted Backup Diode (zstd + age ML-KEM-768 + X25519)</text>
   <text x="46" y="1068" fill="#E0FBFC" font-family="system-ui, -apple-system, sans-serif" font-size="13">Privilege Ring: Public-Recipient Encryption Diode · Swappable Group: fixed</text>
   <rect x="28" y="1100" width="924" height="68" rx="8" ry="8" fill="#1C2541" stroke="#6FFFE9" stroke-width="2"/>
   <text x="46" y="1128" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="700">T0_Layer0ImmutableWatchdog — T0: Layer-0 Immutable Boot Watchdog (0555 chattr +i / chflags uchg)</text>
@@ -54,23 +54,23 @@
   <text x="46" y="1380" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="700">T3_ComputeLeaseBroker_RamOnly — T3: Isolated RAM-Only Compute Lease &amp; Emergency Wind-Down Broker (0 SQL Edges, 0 Plugin Edges)</text>
   <text x="46" y="1404" fill="#E0FBFC" font-family="system-ui, -apple-system, sans-serif" font-size="13">Privilege Ring: Isolated Volatile RAM Actor · Swappable Group: fixed</text>
   <rect x="28" y="1436" width="924" height="68" rx="8" ry="8" fill="#1C2541" stroke="#6FFFE9" stroke-width="2"/>
-  <text x="46" y="1464" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="700">T4A_OperationalKernel_BEAM — T4A: Operational Kernel Slot A (Elixir + Phoenix LiveView + Bandit + OTP :asn1 Pure Socket Orchestrator; 0 C NIFs)</text>
+  <text x="46" y="1464" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="700">T4A_OperationalKernel_BEAM — T4A: Operational UI Kernel Slot A (V5 Elixir + Phoenix LiveView + Bandit + OTP :asn1; 0 C NIFs)</text>
   <text x="46" y="1488" fill="#E0FBFC" font-family="system-ui, -apple-system, sans-serif" font-size="13">Privilege Ring: Unprivileged Operational User · Swappable Group: swap_operational_kernel</text>
   <rect x="28" y="1520" width="924" height="68" rx="8" ry="8" fill="#1C2541" stroke="#6FFFE9" stroke-width="2"/>
-  <text x="46" y="1548" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="700">T4B_OperationalKernel_Python — T4B: Operational Kernel Slot B (Python FastAPI/Uvicorn + asn1tools Pure Socket Orchestrator; 0 Baked-In DB)</text>
+  <text x="46" y="1548" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="700">T4B_OperationalKernel_Python — T4B: Operational UI Kernel Slot B (V5 Python FastAPI/Uvicorn + asn1tools; 0 Baked-In DB)</text>
   <text x="46" y="1572" fill="#E0FBFC" font-family="system-ui, -apple-system, sans-serif" font-size="13">Privilege Ring: Unprivileged Operational User · Swappable Group: swap_operational_kernel</text>
   <rect x="28" y="1604" width="924" height="68" rx="8" ry="8" fill="#1C2541" stroke="#6FFFE9" stroke-width="2"/>
-  <text x="46" y="1632" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="700">T5_ClosedContractDataBrokerAndLenses — T5: Closed-Contract Data Broker, Bidirectional Lenses &amp; Membrane Descriptor Bus (ASN.1 DER Socket to Storage)</text>
-  <text x="46" y="1656" fill="#E0FBFC" font-family="system-ui, -apple-system, sans-serif" font-size="13">Privilege Ring: Unprivileged Operational User · Swappable Group: fixed</text>
+  <text x="46" y="1632" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="700">T5_ClosedContractDataBrokerAndLenses — T5: V2 Universal Entity, Membrane-Port, Hyper-Binding, Bitemporal Facet &amp; Version-Lens Kernel (Hourglass Waist)</text>
+  <text x="46" y="1656" fill="#E0FBFC" font-family="system-ui, -apple-system, sans-serif" font-size="13">Privilege Ring: Unprivileged Universal Waist · Swappable Group: fixed</text>
   <rect x="28" y="1688" width="924" height="68" rx="8" ry="8" fill="#1C2541" stroke="#6FFFE9" stroke-width="2"/>
-  <text x="46" y="1716" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="700">T6_DualTowerHlcSyncEngine — T6: Contract-Decoupled Dual-Tower HLC Join-Semilattice Replication Engine (ASN.1 UPER)</text>
+  <text x="46" y="1716" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="700">T6_DualTowerHlcSyncEngine — T6: V1 Schema-Blind Dual-Tower HLC Join-Semilattice Replication Engine (ASN.1 UPER)</text>
   <text x="46" y="1740" fill="#E0FBFC" font-family="system-ui, -apple-system, sans-serif" font-size="13">Privilege Ring: Unprivileged Operational User · Swappable Group: fixed</text>
   <rect x="28" y="1772" width="924" height="68" rx="8" ry="8" fill="#1C2541" stroke="#6FFFE9" stroke-width="2"/>
-  <text x="46" y="1800" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="700">T7_TimeZoneTranslationAuthority — T7: IANA Timezone Offset Table &amp; Operator Active Timezone Translation Boundary (e.g. Beijing UTC+8 &lt;-&gt; Pure UTC)</text>
-  <text x="46" y="1824" fill="#E0FBFC" font-family="system-ui, -apple-system, sans-serif" font-size="13">Privilege Ring: Unprivileged Timezone Boundary · Swappable Group: fixed</text>
+  <text x="46" y="1800" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="700">T7_TimeZoneTranslationAuthority — T7: V5 Presentation-Only IANA Timezone Table &amp; Active Operator Timezone (Beijing UTC+8 &lt;-&gt; V2 Pure UTC; 0 Bleed Into V0..V3)</text>
+  <text x="46" y="1824" fill="#E0FBFC" font-family="system-ui, -apple-system, sans-serif" font-size="13">Privilege Ring: Unprivileged Presentation Timezone · Swappable Group: fixed</text>
   <rect x="28" y="1856" width="924" height="68" rx="8" ry="8" fill="#1C2541" stroke="#6FFFE9" stroke-width="2"/>
-  <text x="46" y="1884" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="700">T8_PureUtcTimelineIndex — T8: Pure-UTC [start, end] Timeline Index (0-Duration Points, Spans &amp; seriesGroupIdentifier Rhythms)</text>
-  <text x="46" y="1908" fill="#E0FBFC" font-family="system-ui, -apple-system, sans-serif" font-size="13">Privilege Ring: Unprivileged Pure-UTC Timeline · Swappable Group: fixed</text>
+  <text x="46" y="1884" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="700">T8_PureUtcTimelineIndex — T8: V2 Universal 0..N Pure-UTC Temporal Attachment Index (1-Timestamp Alarms, [start,end] Appointments &amp; Multi-Window Events)</text>
+  <text x="46" y="1908" fill="#E0FBFC" font-family="system-ui, -apple-system, sans-serif" font-size="13">Privilege Ring: Unprivileged Universal Waist · Swappable Group: fixed</text>
   <text x="28" y="1952" fill="#6FFFE9" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700">Verified Closed-Contract Wires (AST Shannon Bit Capacities)</text>
   <text x="36" y="1978" fill="#FFFFFF" font-family="monospace" font-size="13">R1_LegalRuleMlAndOverlayFeed --&gt; T1_MutualTlsAndHttp451Nginx : PerimeterCheckPacket (35.6 bits)</text>
   <text x="36" y="2002" fill="#FFFFFF" font-family="monospace" font-size="13">EXT_ExcludedCrawler_Anthropic &lt;--&gt; T1_MutualTlsAndHttp451Nginx : PerimeterCheckPacket (35.6 bits)</text>
@@ -95,8 +95,8 @@
   <text x="36" y="2458" fill="#FFFFFF" font-family="monospace" font-size="13">T3_ComputeLeaseBroker_RamOnly --&gt; T4B_OperationalKernel_Python : ComputeLeaseScalarTelemetryClosed (66.8 bits)</text>
   <text x="36" y="2482" fill="#FFFFFF" font-family="monospace" font-size="13">T3_ComputeLeaseBroker_RamOnly --&gt; T4A_OperationalKernel_BEAM : EmergencyPodWindDownReportClosed (28.0 bits)</text>
   <text x="36" y="2506" fill="#FFFFFF" font-family="monospace" font-size="13">T3_ComputeLeaseBroker_RamOnly --&gt; T4B_OperationalKernel_Python : EmergencyPodWindDownReportClosed (28.0 bits)</text>
-  <text x="36" y="2530" fill="#FFFFFF" font-family="monospace" font-size="13">T4A_OperationalKernel_BEAM &lt;--&gt; T5_ClosedContractDataBrokerAndLenses : ClosedDomainRecordV2 (1328.6 bits)</text>
-  <text x="36" y="2554" fill="#FFFFFF" font-family="monospace" font-size="13">T4B_OperationalKernel_Python &lt;--&gt; T5_ClosedContractDataBrokerAndLenses : ClosedDomainRecordV2 (1328.6 bits)</text>
+  <text x="36" y="2530" fill="#FFFFFF" font-family="monospace" font-size="13">T4A_OperationalKernel_BEAM &lt;--&gt; T5_ClosedContractDataBrokerAndLenses : UniversalEntityNodeClosed (5823.1 bits)</text>
+  <text x="36" y="2554" fill="#FFFFFF" font-family="monospace" font-size="13">T4B_OperationalKernel_Python &lt;--&gt; T5_ClosedContractDataBrokerAndLenses : UniversalEntityNodeClosed (5823.1 bits)</text>
   <text x="36" y="2578" fill="#FFFFFF" font-family="monospace" font-size="13">T4A_OperationalKernel_BEAM &lt;--&gt; T5_ClosedContractDataBrokerAndLenses : WorkspaceSystemConfigurationClosed (802.0 bits)</text>
   <text x="36" y="2602" fill="#FFFFFF" font-family="monospace" font-size="13">T4B_OperationalKernel_Python &lt;--&gt; T5_ClosedContractDataBrokerAndLenses : WorkspaceSystemConfigurationClosed (802.0 bits)</text>
   <text x="36" y="2626" fill="#FFFFFF" font-family="monospace" font-size="13">T4A_OperationalKernel_BEAM &lt;--&gt; T5_ClosedContractDataBrokerAndLenses : ExtendedPodLoadingParametersClosed (80514.2 bits)</text>
@@ -110,11 +110,11 @@
   <text x="36" y="2818" fill="#FFFFFF" font-family="monospace" font-size="13">T4B_OperationalKernel_Python &lt;--&gt; T7_TimeZoneTranslationAuthority : OperatorTimeZonePreferenceClosed (848.5 bits)</text>
   <text x="36" y="2842" fill="#FFFFFF" font-family="monospace" font-size="13">T4A_OperationalKernel_BEAM &lt;--&gt; T7_TimeZoneTranslationAuthority : TimeZoneTransitionRuleClosed (1233.5 bits)</text>
   <text x="36" y="2866" fill="#FFFFFF" font-family="monospace" font-size="13">T4B_OperationalKernel_Python &lt;--&gt; T7_TimeZoneTranslationAuthority : TimeZoneTransitionRuleClosed (1233.5 bits)</text>
-  <text x="36" y="2890" fill="#FFFFFF" font-family="monospace" font-size="13">T7_TimeZoneTranslationAuthority --&gt; T8_PureUtcTimelineIndex : OperatorTimeZonePreferenceClosed (848.5 bits)</text>
-  <text x="36" y="2914" fill="#FFFFFF" font-family="monospace" font-size="13">T4A_OperationalKernel_BEAM &lt;--&gt; T8_PureUtcTimelineIndex : UtcTimeWindowQueryClosed (65.0 bits)</text>
-  <text x="36" y="2938" fill="#FFFFFF" font-family="monospace" font-size="13">T4B_OperationalKernel_Python &lt;--&gt; T8_PureUtcTimelineIndex : UtcTimeWindowQueryClosed (65.0 bits)</text>
-  <text x="36" y="2962" fill="#FFFFFF" font-family="monospace" font-size="13">T4A_OperationalKernel_BEAM &lt;--&gt; T8_PureUtcTimelineIndex : TimelineEventClosed (46060.2 bits)</text>
-  <text x="36" y="2986" fill="#FFFFFF" font-family="monospace" font-size="13">T4B_OperationalKernel_Python &lt;--&gt; T8_PureUtcTimelineIndex : TimelineEventClosed (46060.2 bits)</text>
+  <text x="36" y="2890" fill="#FFFFFF" font-family="monospace" font-size="13">T4A_OperationalKernel_BEAM &lt;--&gt; T8_PureUtcTimelineIndex : UniversalUtcWindowQueryClosed (65.0 bits)</text>
+  <text x="36" y="2914" fill="#FFFFFF" font-family="monospace" font-size="13">T4B_OperationalKernel_Python &lt;--&gt; T8_PureUtcTimelineIndex : UniversalUtcWindowQueryClosed (65.0 bits)</text>
+  <text x="36" y="2938" fill="#FFFFFF" font-family="monospace" font-size="13">T4A_OperationalKernel_BEAM &lt;--&gt; T8_PureUtcTimelineIndex : UniversalTimelineMatchProjectionClosed (8053.1 bits)</text>
+  <text x="36" y="2962" fill="#FFFFFF" font-family="monospace" font-size="13">T4B_OperationalKernel_Python &lt;--&gt; T8_PureUtcTimelineIndex : UniversalTimelineMatchProjectionClosed (8053.1 bits)</text>
+  <text x="36" y="2986" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; T8_PureUtcTimelineIndex : UniversalUtcTemporalAttachmentClosed (1668.1 bits)</text>
   <text x="36" y="3010" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; S1A_StorageSocketDaemon_PostgreSQL19 : StorageSocketRpcRequestClosed (264335.4 bits) [Sealed:ServerAtRestVaultKey]</text>
   <text x="36" y="3034" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; S1B_StorageSocketDaemon_SQLite3Wal : StorageSocketRpcRequestClosed (264335.4 bits) [Sealed:ServerAtRestVaultKey]</text>
   <text x="36" y="3058" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; S1C_StorageSocketDaemon_IbmDb2 : StorageSocketRpcRequestClosed (264335.4 bits) [Sealed:ServerAtRestVaultKey]</text>
@@ -130,43 +130,47 @@
   <text x="36" y="3298" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; K1_Tier1DeclarativePlugin_V1 : GroceryItemClosedVersion1 (1326.3 bits)</text>
   <text x="36" y="3322" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; K2_Tier2PolyglotSocketPlugin_V2 : ClosedDomainRecordV2 (1328.6 bits)</text>
   <text x="36" y="3346" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; K3_DormantCollectionVaultViewer : ClosedDomainRecordV2 (1328.6 bits)</text>
-  <text x="36" y="3370" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G1_HierarchicalEntitiesAndTemporalStates : EntityNodeClosed (4065.4 bits)</text>
-  <text x="36" y="3394" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G1_HierarchicalEntitiesAndTemporalStates : EntityMembranePortClosed (2370.6 bits)</text>
-  <text x="36" y="3418" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G1_HierarchicalEntitiesAndTemporalStates : EntityTemporalStateSliceClosed (145019.6 bits)</text>
-  <text x="36" y="3442" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G1_HierarchicalEntitiesAndTemporalStates : PersonalNoteClosedVersion1 (132961.0 bits)</text>
-  <text x="36" y="3466" fill="#FFFFFF" font-family="monospace" font-size="13">T7_TimeZoneTranslationAuthority --&gt; G1_HierarchicalEntitiesAndTemporalStates : OperatorTimeZonePreferenceClosed (848.5 bits)</text>
-  <text x="36" y="3490" fill="#FFFFFF" font-family="monospace" font-size="13">G1_HierarchicalEntitiesAndTemporalStates --&gt; T5_ClosedContractDataBrokerAndLenses : ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)</text>
-  <text x="36" y="3514" fill="#FFFFFF" font-family="monospace" font-size="13">G1_HierarchicalEntitiesAndTemporalStates --&gt; T8_PureUtcTimelineIndex : TimelineEventClosed (46060.2 bits)</text>
-  <text x="36" y="3538" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G2_MembraneRelationshipsAndSubcontracts : RelationshipContractNodeClosed (38359.6 bits)</text>
-  <text x="36" y="3562" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G2_MembraneRelationshipsAndSubcontracts : TemporalIntervalAccrualSummaryClosed (871.1 bits)</text>
-  <text x="36" y="3586" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G2_MembraneRelationshipsAndSubcontracts : ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)</text>
-  <text x="36" y="3610" fill="#FFFFFF" font-family="monospace" font-size="13">T7_TimeZoneTranslationAuthority --&gt; G2_MembraneRelationshipsAndSubcontracts : OperatorTimeZonePreferenceClosed (848.5 bits)</text>
-  <text x="36" y="3634" fill="#FFFFFF" font-family="monospace" font-size="13">G2_MembraneRelationshipsAndSubcontracts --&gt; T5_ClosedContractDataBrokerAndLenses : ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)</text>
-  <text x="36" y="3658" fill="#FFFFFF" font-family="monospace" font-size="13">G2_MembraneRelationshipsAndSubcontracts --&gt; T8_PureUtcTimelineIndex : TimelineEventClosed (46060.2 bits)</text>
-  <text x="36" y="3682" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G3_HierarchicalFinancialContracts : FinancialInstrumentClosed (4190.3 bits)</text>
-  <text x="36" y="3706" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G3_HierarchicalFinancialContracts : ExactRationalExchangeRateClosed (3471.7 bits)</text>
-  <text x="36" y="3730" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G3_HierarchicalFinancialContracts : BenchmarkRateIndexObservationClosed (861.0 bits)</text>
-  <text x="36" y="3754" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G3_HierarchicalFinancialContracts : RecursiveFinancialContractNodeClosed (5069.8 bits)</text>
-  <text x="36" y="3778" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G3_HierarchicalFinancialContracts : SeparateLeafFinancialTermsClosed (1498.7 bits)</text>
-  <text x="36" y="3802" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G3_HierarchicalFinancialContracts : JointMultiContractCovenantClosed (36588.0 bits)</text>
-  <text x="36" y="3826" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G3_HierarchicalFinancialContracts : JointCovenantMemberBindingClosed (885.3 bits)</text>
-  <text x="36" y="3850" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G3_HierarchicalFinancialContracts : FinancialContractPartyRoleClosed (1936.1 bits)</text>
-  <text x="36" y="3874" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G3_HierarchicalFinancialContracts : FinancialContractStateSnapshotClosed (779.4 bits)</text>
-  <text x="36" y="3898" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G3_HierarchicalFinancialContracts : FinancialCashFlowEventClosed (2703.6 bits)</text>
-  <text x="36" y="3922" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G3_HierarchicalFinancialContracts : ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)</text>
-  <text x="36" y="3946" fill="#FFFFFF" font-family="monospace" font-size="13">T7_TimeZoneTranslationAuthority --&gt; G3_HierarchicalFinancialContracts : OperatorTimeZonePreferenceClosed (848.5 bits)</text>
+  <text x="36" y="3370" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G1_HierarchicalEntitiesAndTemporalStates : UniversalEntityNodeClosed (5823.1 bits)</text>
+  <text x="36" y="3394" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G1_HierarchicalEntitiesAndTemporalStates : UniversalMembranePortClosed (3362.6 bits)</text>
+  <text x="36" y="3418" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G1_HierarchicalEntitiesAndTemporalStates : UniversalBitemporalFacetEnvelopeClosed (265776.6 bits)</text>
+  <text x="36" y="3442" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G1_HierarchicalEntitiesAndTemporalStates : EntityWorkspaceProfileFacetClosed (8771.3 bits)</text>
+  <text x="36" y="3466" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G1_HierarchicalEntitiesAndTemporalStates : PersonalNoteClosedVersion1 (132961.0 bits)</text>
+  <text x="36" y="3490" fill="#FFFFFF" font-family="monospace" font-size="13">T7_TimeZoneTranslationAuthority --&gt; G1_HierarchicalEntitiesAndTemporalStates : OperatorTimeZonePreferenceClosed (848.5 bits)</text>
+  <text x="36" y="3514" fill="#FFFFFF" font-family="monospace" font-size="13">G1_HierarchicalEntitiesAndTemporalStates --&gt; T5_ClosedContractDataBrokerAndLenses : ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)</text>
+  <text x="36" y="3538" fill="#FFFFFF" font-family="monospace" font-size="13">G1_HierarchicalEntitiesAndTemporalStates --&gt; T8_PureUtcTimelineIndex : UniversalUtcTemporalAttachmentClosed (1668.1 bits)</text>
+  <text x="36" y="3562" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G2_MembraneRelationshipsAndSubcontracts : UniversalEntityNodeClosed (5823.1 bits)</text>
+  <text x="36" y="3586" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G2_MembraneRelationshipsAndSubcontracts : UniversalPortBindingEdgeClosed (6460.6 bits)</text>
+  <text x="36" y="3610" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G2_MembraneRelationshipsAndSubcontracts : AccrualRuleFacetClosed (1581.3 bits)</text>
+  <text x="36" y="3634" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G2_MembraneRelationshipsAndSubcontracts : SlidingWindowQuotaSummaryClosed (807.1 bits)</text>
+  <text x="36" y="3658" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G2_MembraneRelationshipsAndSubcontracts : ContentAndBitmaskStateFacetClosed (143499.0 bits)</text>
+  <text x="36" y="3682" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G2_MembraneRelationshipsAndSubcontracts : ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)</text>
+  <text x="36" y="3706" fill="#FFFFFF" font-family="monospace" font-size="13">G2_MembraneRelationshipsAndSubcontracts --&gt; T5_ClosedContractDataBrokerAndLenses : ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)</text>
+  <text x="36" y="3730" fill="#FFFFFF" font-family="monospace" font-size="13">G2_MembraneRelationshipsAndSubcontracts --&gt; T8_PureUtcTimelineIndex : UniversalUtcTemporalAttachmentClosed (1668.1 bits)</text>
+  <text x="36" y="3754" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G3_HierarchicalFinancialContracts : UniversalEntityNodeClosed (5823.1 bits)</text>
+  <text x="36" y="3778" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G3_HierarchicalFinancialContracts : UniversalPortBindingEdgeClosed (6460.6 bits)</text>
+  <text x="36" y="3802" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G3_HierarchicalFinancialContracts : BenchmarkRateObservationFacetClosed (2109.0 bits)</text>
+  <text x="36" y="3826" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G3_HierarchicalFinancialContracts : CompositionalContractFacetClosed (2640.7 bits)</text>
+  <text x="36" y="3850" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G3_HierarchicalFinancialContracts : SeparateTrancheTermsFacetClosed (2394.7 bits)</text>
+  <text x="36" y="3874" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G3_HierarchicalFinancialContracts : JointCovenantRuleFacetClosed (34485.0 bits)</text>
+  <text x="36" y="3898" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G3_HierarchicalFinancialContracts : ContractBalanceSnapshotFacetClosed (1739.4 bits)</text>
+  <text x="36" y="3922" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G3_HierarchicalFinancialContracts : CashFlowDecompositionFacetClosed (1823.0 bits)</text>
+  <text x="36" y="3946" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G3_HierarchicalFinancialContracts : ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)</text>
   <text x="36" y="3970" fill="#FFFFFF" font-family="monospace" font-size="13">G3_HierarchicalFinancialContracts --&gt; T5_ClosedContractDataBrokerAndLenses : ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)</text>
-  <text x="36" y="3994" fill="#FFFFFF" font-family="monospace" font-size="13">G3_HierarchicalFinancialContracts --&gt; T8_PureUtcTimelineIndex : TimelineEventClosed (46060.2 bits)</text>
-  <text x="36" y="4018" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G4_ZeroSumMultiCurrencyLedger : ChartOfAccountsNodeClosed (3456.4 bits)</text>
-  <text x="36" y="4042" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G4_ZeroSumMultiCurrencyLedger : LedgerJournalEntryClosed (6991.5 bits)</text>
-  <text x="36" y="4066" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G4_ZeroSumMultiCurrencyLedger : LedgerJournalLineClosed (5084.1 bits)</text>
-  <text x="36" y="4090" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G4_ZeroSumMultiCurrencyLedger : ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)</text>
-  <text x="36" y="4114" fill="#FFFFFF" font-family="monospace" font-size="13">T7_TimeZoneTranslationAuthority --&gt; G4_ZeroSumMultiCurrencyLedger : OperatorTimeZonePreferenceClosed (848.5 bits)</text>
-  <text x="36" y="4138" fill="#FFFFFF" font-family="monospace" font-size="13">G4_ZeroSumMultiCurrencyLedger --&gt; T5_ClosedContractDataBrokerAndLenses : ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)</text>
-  <text x="36" y="4162" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G5_PureUtcCalendarAndSeriesView : StandaloneUtcCalendarAppointmentClosed (40204.2 bits)</text>
-  <text x="36" y="4186" fill="#FFFFFF" font-family="monospace" font-size="13">T7_TimeZoneTranslationAuthority --&gt; G5_PureUtcCalendarAndSeriesView : OperatorTimeZonePreferenceClosed (848.5 bits)</text>
-  <text x="36" y="4210" fill="#FFFFFF" font-family="monospace" font-size="13">T7_TimeZoneTranslationAuthority --&gt; G5_PureUtcCalendarAndSeriesView : TimeZoneTransitionRuleClosed (1233.5 bits)</text>
-  <text x="36" y="4234" fill="#FFFFFF" font-family="monospace" font-size="13">G5_PureUtcCalendarAndSeriesView --&gt; T8_PureUtcTimelineIndex : TimelineEventClosed (46060.2 bits)</text>
-  <text x="36" y="4258" fill="#FFFFFF" font-family="monospace" font-size="13">T8_PureUtcTimelineIndex &lt;--&gt; G5_PureUtcCalendarAndSeriesView : UtcTimeWindowQueryClosed (65.0 bits)</text>
-  <text x="36" y="4282" fill="#FFFFFF" font-family="monospace" font-size="13">T8_PureUtcTimelineIndex &lt;--&gt; G5_PureUtcCalendarAndSeriesView : TimelineEventClosed (46060.2 bits)</text>
+  <text x="36" y="3994" fill="#FFFFFF" font-family="monospace" font-size="13">G3_HierarchicalFinancialContracts --&gt; T8_PureUtcTimelineIndex : UniversalUtcTemporalAttachmentClosed (1668.1 bits)</text>
+  <text x="36" y="4018" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G4_ZeroSumMultiCurrencyLedger : UniversalEntityNodeClosed (5823.1 bits)</text>
+  <text x="36" y="4042" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G4_ZeroSumMultiCurrencyLedger : InstrumentUnitFacetClosed (2150.3 bits)</text>
+  <text x="36" y="4066" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G4_ZeroSumMultiCurrencyLedger : ExactRationalRateFacetClosed (4719.7 bits)</text>
+  <text x="36" y="4090" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G4_ZeroSumMultiCurrencyLedger : ConservationAccountFacetClosed (2402.3 bits)</text>
+  <text x="36" y="4114" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G4_ZeroSumMultiCurrencyLedger : ZeroSumConservationEntryFacetClosed (9199.5 bits)</text>
+  <text x="36" y="4138" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G4_ZeroSumMultiCurrencyLedger : ZeroSumConservationPostingLineFacetClosed (7068.1 bits)</text>
+  <text x="36" y="4162" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G4_ZeroSumMultiCurrencyLedger : ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)</text>
+  <text x="36" y="4186" fill="#FFFFFF" font-family="monospace" font-size="13">G4_ZeroSumMultiCurrencyLedger --&gt; T5_ClosedContractDataBrokerAndLenses : ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)</text>
+  <text x="36" y="4210" fill="#FFFFFF" font-family="monospace" font-size="13">G4_ZeroSumMultiCurrencyLedger --&gt; T8_PureUtcTimelineIndex : UniversalUtcTemporalAttachmentClosed (1668.1 bits)</text>
+  <text x="36" y="4234" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G5_PureUtcCalendarAndSeriesView : UniversalEntityNodeClosed (5823.1 bits)</text>
+  <text x="36" y="4258" fill="#FFFFFF" font-family="monospace" font-size="13">T5_ClosedContractDataBrokerAndLenses &lt;--&gt; G5_PureUtcCalendarAndSeriesView : CalendarOccurrenceFacetClosed (38849.6 bits)</text>
+  <text x="36" y="4282" fill="#FFFFFF" font-family="monospace" font-size="13">T7_TimeZoneTranslationAuthority --&gt; G5_PureUtcCalendarAndSeriesView : OperatorTimeZonePreferenceClosed (848.5 bits)</text>
+  <text x="36" y="4306" fill="#FFFFFF" font-family="monospace" font-size="13">T7_TimeZoneTranslationAuthority --&gt; G5_PureUtcCalendarAndSeriesView : TimeZoneTransitionRuleClosed (1233.5 bits)</text>
+  <text x="36" y="4330" fill="#FFFFFF" font-family="monospace" font-size="13">G5_PureUtcCalendarAndSeriesView --&gt; T8_PureUtcTimelineIndex : UniversalUtcTemporalAttachmentClosed (1668.1 bits)</text>
+  <text x="36" y="4354" fill="#FFFFFF" font-family="monospace" font-size="13">T8_PureUtcTimelineIndex &lt;--&gt; G5_PureUtcCalendarAndSeriesView : UniversalUtcWindowQueryClosed (65.0 bits)</text>
+  <text x="36" y="4378" fill="#FFFFFF" font-family="monospace" font-size="13">T8_PureUtcTimelineIndex &lt;--&gt; G5_PureUtcCalendarAndSeriesView : UniversalTimelineMatchProjectionClosed (8053.1 bits)</text>
 </svg>

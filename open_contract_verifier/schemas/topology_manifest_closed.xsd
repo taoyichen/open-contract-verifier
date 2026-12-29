@@ -3,6 +3,24 @@
            targetNamespace="urn:cell-tower:contract:system-topology:1.0"
            xmlns:tp="urn:cell-tower:contract:system-topology:1.0"
            elementFormDefault="qualified">
+  <xs:simpleType name="VerticalAbstractionLayerType">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="V0_ImmutableBootAndSlotSubstrate"/>
+      <xs:enumeration value="V1_CryptoPerimeterAndByteStorageLink"/>
+      <xs:enumeration value="V2_UniversalEntityMembraneAndUtcTimeWaist"/>
+      <xs:enumeration value="V3_CompositionalAlgebraAndRuleCartridges"/>
+      <xs:enumeration value="V4_EmergentDomainAndAgentApplications"/>
+      <xs:enumeration value="V5_HumanLocalizationAndWcagPresentation"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="MembraneOrientationType">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="HORIZONTAL_PEER_MEMBRANE"/>
+      <xs:enumeration value="VERTICAL_LAYER_SAP"/>
+    </xs:restriction>
+  </xs:simpleType>
+
   <xs:element name="SystemTopologyManifest">
     <xs:complexType>
       <xs:sequence>
@@ -32,6 +50,7 @@
                   <xs:attribute name="nodeIdentifier" type="xs:NCName" use="required"/>
                   <xs:attribute name="displayTitle" type="xs:string" use="required"/>
                   <xs:attribute name="parentCompositeIdentifier" type="xs:NCName" use="required"/>
+                  <xs:attribute name="verticalLayer" type="tp:VerticalAbstractionLayerType" use="required"/>
                   <xs:attribute name="privilegeRing" type="xs:string" use="required"/>
                   <xs:attribute name="swappableGroup" type="xs:NCName" use="optional"/>
                   <xs:attribute name="isCryptoOriginClient" type="xs:boolean" use="optional" default="false"/>
@@ -52,6 +71,7 @@
                   <xs:attribute name="sourceNode" type="xs:NCName" use="required"/>
                   <xs:attribute name="targetNode" type="xs:NCName" use="required"/>
                   <xs:attribute name="asn1ContractType" type="xs:NCName" use="required"/>
+                  <xs:attribute name="membraneOrientation" type="tp:MembraneOrientationType" use="required"/>
                   <xs:attribute name="interactionMode" use="required">
                     <xs:simpleType>
                       <xs:restriction base="xs:token">

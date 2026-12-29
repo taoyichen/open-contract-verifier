@@ -22,13 +22,40 @@ from open_contract_verifier.closed_contract_compiler import (
 
 SCHEMAS_DIRECTORY = Path(__file__).resolve().parent / "schemas"
 SECRET_CAPABLE_SHANNON_BIT_THRESHOLD = 128.0
-NEUTRAL_BOUNDARY_PORT_ASN1_TYPES: frozenset[str] = frozenset(
+VERTICAL_LAYER_RANK_BY_NAME: dict[str, int] = {
+    "V0_ImmutableBootAndSlotSubstrate": 0,
+    "V1_CryptoPerimeterAndByteStorageLink": 1,
+    "V2_UniversalEntityMembraneAndUtcTimeWaist": 2,
+    "V3_CompositionalAlgebraAndRuleCartridges": 3,
+    "V4_EmergentDomainAndAgentApplications": 4,
+    "V5_HumanLocalizationAndWcagPresentation": 5,
+}
+V1_STORAGE_BLIND_WIRE_TYPES: frozenset[str] = frozenset(
+    {
+        "StorageSocketRpcRequestClosed",
+        "StorageSocketRpcResponseClosed",
+        "DualTowerHlcReplicationFrameClosed",
+        "PostQuantumAgeBackupEnvelope",
+    }
+)
+V5_PRESENTATION_TIMEZONE_TYPES: frozenset[str] = frozenset(
     {
         "TimeZoneTransitionRuleClosed",
         "OperatorTimeZonePreferenceClosed",
-        "TimelineEventClosed",
-        "UtcTimeWindowQueryClosed",
+    }
+)
+NEUTRAL_BOUNDARY_PORT_ASN1_TYPES: frozenset[str] = frozenset(
+    {
+        "UniversalEntityNodeClosed",
+        "UniversalMembranePortClosed",
+        "UniversalPortBindingEdgeClosed",
+        "UniversalUtcTemporalAttachmentClosed",
+        "UniversalBitemporalFacetEnvelopeClosed",
+        "UniversalUtcWindowQueryClosed",
+        "UniversalTimelineMatchProjectionClosed",
         "ExportedArtifactDescriptorClosedVersion1",
+        "TimeZoneTransitionRuleClosed",
+        "OperatorTimeZonePreferenceClosed",
     }
 )
 
@@ -46,6 +73,7 @@ class LeafBlackBoxDefinition:
     node_identifier: str
     display_title: str
     parent_composite_identifier: str
+    vertical_layer: str
     privilege_ring: str
     swappable_group: str | None
     is_crypto_origin_client: bool
@@ -59,6 +87,7 @@ class ContractWiredEdgeDefinition:
     source_node: str
     target_node: str
     asn1_contract_type: str
+    membrane_orientation: str
     interaction_mode: str
     ciphertext_wrapped_under_key: str | None
     origin_injected_secrets: frozenset[str]
@@ -108,11 +137,16 @@ def load_and_validate_topology_manifest(topology_xml_path: Path) -> ParsedTopolo
     for leaf_element in root_element.xpath("tp:LeafBlackBoxes/tp:LeafBlackBox", namespaces=namespace_map):
         node_identifier = str(leaf_element.attrib["nodeIdentifier"])
         parent_identifier = str(leaf_element.attrib["parentCompositeIdentifier"])
+        vertical_layer = str(leaf_element.attrib["verticalLayer"])
         if node_identifier in leaves_by_identifier:
             raise ClosedContractViolationError(f"Duplicate leaf black box: {node_identifier}")
         if parent_identifier not in composites_by_identifier:
             raise ClosedContractViolationError(
                 f"Leaf {node_identifier} references undeclared composite {parent_identifier}."
+            )
+        if vertical_layer not in VERTICAL_LAYER_RANK_BY_NAME:
+            raise ClosedContractViolationError(
+                f"Leaf {node_identifier} declares unknown verticalLayer `{vertical_layer}`."
             )
         initial_secrets = frozenset(
             str(secret_element.text).strip()
@@ -128,6 +162,7 @@ def load_and_validate_topology_manifest(topology_xml_path: Path) -> ParsedTopolo
             node_identifier=node_identifier,
             display_title=str(leaf_element.attrib["displayTitle"]),
             parent_composite_identifier=parent_identifier,
+            vertical_layer=vertical_layer,
             privilege_ring=str(leaf_element.attrib["privilegeRing"]),
             swappable_group=leaf_element.attrib.get("swappableGroup"),
             is_crypto_origin_client=str(leaf_element.attrib.get("isCryptoOriginClient", "false")).lower() == "true",
@@ -159,6 +194,7 @@ def load_and_validate_topology_manifest(topology_xml_path: Path) -> ParsedTopolo
                 source_node=source_node,
                 target_node=target_node,
                 asn1_contract_type=str(edge_element.attrib["asn1ContractType"]),
+                membrane_orientation=str(edge_element.attrib["membraneOrientation"]),
                 interaction_mode=str(edge_element.attrib["interactionMode"]),
                 ciphertext_wrapped_under_key=edge_element.attrib.get("ciphertextWrappedUnderKey"),
                 origin_injected_secrets=origin_injected,
@@ -184,6 +220,7 @@ def load_and_validate_topology_manifest(topology_xml_path: Path) -> ParsedTopolo
                         source_node=edge_item.target_node,
                         target_node=edge_item.source_node,
                         asn1_contract_type=edge_item.asn1_contract_type,
+                        membrane_orientation=edge_item.membrane_orientation,
                         interaction_mode="ASYNC_MESSAGE_OR_POLL",
                         ciphertext_wrapped_under_key=edge_item.ciphertext_wrapped_under_key,
                         origin_injected_secrets=frozenset(),
@@ -271,19 +308,35 @@ def verify_hierarchical_black_box_topology(
     for dataflow_edge in manifest.bidirectional_dataflow_edges:
         source_leaf = manifest.leaves_by_identifier[dataflow_edge.source_node]
         target_leaf = manifest.leaves_by_identifier[dataflow_edge.target_node]
+
+        # Vertical Law V1: Exact 2D Membrane Orientation Truth (`HORIZONTAL_PEER_MEMBRANE` iff same verticalLayer)
+        if dataflow_edge.membrane_orientation == "HORIZONTAL_PEER_MEMBRANE":
+            if source_leaf.vertical_layer != target_leaf.vertical_layer:
+                raise ClosedContractViolationError(
+                    f"2D Membrane Orientation Violation: edge `{dataflow_edge.edge_identifier}` declared "
+                    f"`HORIZONTAL_PEER_MEMBRANE` across distinct vertical layers "
+                    f"(`{source_leaf.vertical_layer}` -> `{target_leaf.vertical_layer}`)."
+                )
+        elif dataflow_edge.membrane_orientation == "VERTICAL_LAYER_SAP":
+            if source_leaf.vertical_layer == target_leaf.vertical_layer:
+                raise ClosedContractViolationError(
+                    f"2D Membrane Orientation Violation: edge `{dataflow_edge.edge_identifier}` declared "
+                    f"`VERTICAL_LAYER_SAP` within the same vertical layer (`{source_leaf.vertical_layer}`)."
+                )
+
         if (
             source_leaf.parent_composite_identifier == "L1_PluginEcosystem"
             and target_leaf.parent_composite_identifier == "L1_SqlStorageSubsystem"
         ):
             raise ClosedContractViolationError(
-                f"Illegal direct Plugin -> SQL bypass edge: {dataflow_edge.edge_identifier}"
+                f"Illegal direct Plugin -> SQL bypass edge (violates Vertical V2 Waist Mediation): {dataflow_edge.edge_identifier}"
             )
         if (
             source_leaf.parent_composite_identifier == "L1_GlassBoxAgentPod"
             and target_leaf.parent_composite_identifier == "L1_SqlStorageSubsystem"
         ):
             raise ClosedContractViolationError(
-                f"Illegal direct Pod -> SQL bypass edge: {dataflow_edge.edge_identifier}"
+                f"Illegal direct Pod -> SQL bypass edge (violates Vertical V2 Waist Mediation): {dataflow_edge.edge_identifier}"
             )
         if (
             (
@@ -297,14 +350,52 @@ def verify_hierarchical_black_box_topology(
         ):
             raise ClosedContractViolationError(
                 f"Illegal direct OperationalKernel <-> SQL Storage coupling (zero in-process C NIFs or baked-in DB drivers allowed; "
-                f"all storage must cross StorageSocketRpcRequestClosed via T5/T6): {dataflow_edge.edge_identifier}"
+                f"all storage must cross V2 Universal Waist via StorageSocketRpcRequestClosed): {dataflow_edge.edge_identifier}"
             )
+
+        # Vertical Law V2 & V3: V1 Byte-Cell Storage Subsystem never skips V2 Universal Waist and never sees higher-layer schemas!
+        if (
+            source_leaf.parent_composite_identifier == "L1_SqlStorageSubsystem"
+            or target_leaf.parent_composite_identifier == "L1_SqlStorageSubsystem"
+        ):
+            other_leaf = (
+                target_leaf
+                if source_leaf.parent_composite_identifier == "L1_SqlStorageSubsystem"
+                else source_leaf
+            )
+            if (
+                other_leaf.parent_composite_identifier != "L1_SqlStorageSubsystem"
+                and VERTICAL_LAYER_RANK_BY_NAME[other_leaf.vertical_layer] > 2
+                and other_leaf.node_identifier != "EXT_Git_Ssh_CloudDrive_Web"
+            ):
+                raise ClosedContractViolationError(
+                    f"Vertical Layer-Bypass Violation (Law V2): node `{other_leaf.node_identifier}` at "
+                    f"`{other_leaf.vertical_layer}` bypassed the V2 Universal Entity Waist to touch V1 Storage on "
+                    f"`{dataflow_edge.edge_identifier}`."
+                )
+            if dataflow_edge.asn1_contract_type not in V1_STORAGE_BLIND_WIRE_TYPES:
+                raise ClosedContractViolationError(
+                    f"Vertical Upward-Coupling Violation (Law V3): V1 Storage touched higher-layer domain schema "
+                    f"`{dataflow_edge.asn1_contract_type}` on `{dataflow_edge.edge_identifier}`; V1 Storage must stay "
+                    f"100% schema-blind ({sorted(V1_STORAGE_BLIND_WIRE_TYPES)})."
+                )
+
+        # Vertical Law V4: Presentation-Only Timezone Isolation (zero local-timezone bleed into V0..V3 pure-UTC layers!)
+        if dataflow_edge.asn1_contract_type in V5_PRESENTATION_TIMEZONE_TYPES:
+            for endpoint_leaf in (source_leaf, target_leaf):
+                if VERTICAL_LAYER_RANK_BY_NAME[endpoint_leaf.vertical_layer] <= 3:
+                    raise ClosedContractViolationError(
+                        f"Vertical Layering Violation (Law V4): presentation-layer timezone contract "
+                        f"`{dataflow_edge.asn1_contract_type}` leaked downward into pure-UTC/algebraic layer "
+                        f"`{endpoint_leaf.vertical_layer}` at `{endpoint_leaf.node_identifier}`!"
+                    )
+
         if (
             source_leaf.parent_composite_identifier == "L1_PluginEcosystem"
             and target_leaf.parent_composite_identifier == "L1_PluginEcosystem"
         ):
             raise ClosedContractViolationError(
-                f"Illegal direct Plugin -> Plugin bypass edge: {dataflow_edge.edge_identifier}"
+                f"Illegal direct Plugin -> Plugin bypass edge (violates Horizontal Peer Membrane): {dataflow_edge.edge_identifier}"
             )
         if (
             dataflow_edge.source_node == "P8_DynamicMcpBus_Mcpo"
@@ -314,8 +405,8 @@ def verify_hierarchical_black_box_topology(
                 f"Illegal private-MCP-to-public-search exfiltration bridge (`P8 -> P9`): {dataflow_edge.edge_identifier}"
             )
 
-    # Law 5: Strict Black-Box Private-Contract Disjointness across all active plugins (`optional_plugin`).
-    # No two active plugins may touch the same private ASN.1 contract type; collaboration MUST use neutral boundary port contracts!
+    # Law 6: Strict Horizontal Black-Box Private-Contract Disjointness across all active plugins (`optional_plugin`).
+    # No two active plugins may touch the same private ASN.1 contract type; collaboration MUST use V2/V5 neutral SAP port contracts!
     private_contract_owners: dict[str, set[str]] = {}
     for call_edge in manifest.call_edges:
         for endpoint_node in (call_edge.source_node, call_edge.target_node):
@@ -356,7 +447,7 @@ def verify_hierarchical_black_box_topology(
     if not networkx.is_weakly_connected(graph_without_optional_plugins):
         raise ClosedContractViolationError("Removing optional plugins disconnected the core Cell-Tower topology!")
 
-    # Liskov port-signature equivalence across every swappable black-box group (checking all parallel contract wires)
+    # 2D Liskov port-signature & vertical-layer equivalence across every swappable black-box group
     swappable_groups: dict[str, list[str]] = {}
     for leaf_node in manifest.leaves_by_identifier.values():
         if leaf_node.swappable_group and leaf_node.swappable_group != "optional_plugin":
@@ -364,6 +455,7 @@ def verify_hierarchical_black_box_topology(
 
     for group_name, group_members in swappable_groups.items():
         reference_member = group_members[0]
+        reference_layer = manifest.leaves_by_identifier[reference_member].vertical_layer
         reference_incoming = {
             (predecessor, online_call_graph[predecessor][reference_member]["contracts"])
             for predecessor in online_call_graph.predecessors(reference_member)
@@ -373,6 +465,12 @@ def verify_hierarchical_black_box_topology(
             for successor in online_call_graph.successors(reference_member)
         }
         for candidate_member in group_members[1:]:
+            candidate_layer = manifest.leaves_by_identifier[candidate_member].vertical_layer
+            if candidate_layer != reference_layer:
+                raise ClosedContractViolationError(
+                    f"2D Vertical-Layer Liskov violation in `{group_name}`: `{candidate_member}` "
+                    f"is in `{candidate_layer}` while `{reference_member}` is in `{reference_layer}`."
+                )
             candidate_incoming = {
                 (predecessor, online_call_graph[predecessor][candidate_member]["contracts"])
                 for predecessor in online_call_graph.predecessors(candidate_member)
@@ -561,14 +659,39 @@ def verify_hierarchical_black_box_topology(
                 )
             )
 
+    vertical_layer_node_counts: dict[str, int] = {
+        layer_name: sum(
+            1
+            for leaf in manifest.leaves_by_identifier.values()
+            if leaf.vertical_layer == layer_name
+        )
+        for layer_name in VERTICAL_LAYER_RANK_BY_NAME
+    }
+    for layer_name, count in vertical_layer_node_counts.items():
+        if count == 0:
+            raise ClosedContractViolationError(
+                f"Vertical Abstraction Stack Incomplete: layer `{layer_name}` has 0 black-box nodes!"
+            )
+
+    horizontal_call_edges = sum(
+        1 for edge in manifest.call_edges if edge.membrane_orientation == "HORIZONTAL_PEER_MEMBRANE"
+    )
+    vertical_sap_call_edges = sum(
+        1 for edge in manifest.call_edges if edge.membrane_orientation == "VERTICAL_LAYER_SAP"
+    )
+
     return {
         "topology_version": manifest.topology_version,
         "total_l1_composite_boxes": len(manifest.composites_by_identifier),
         "total_l2_leaf_black_boxes": len(manifest.leaves_by_identifier),
         "total_call_edges": len(manifest.call_edges),
+        "horizontal_peer_membrane_edges": horizontal_call_edges,
+        "vertical_layer_sap_edges": vertical_sap_call_edges,
+        "vertical_layer_node_counts": vertical_layer_node_counts,
         "total_bidirectional_dataflow_edges": len(manifest.bidirectional_dataflow_edges),
         "synchronous_rpc_call_graph_deadlock_free_dag": True,
         "assume_guarantee_port_subtyping_passed": True,
+        "vertical_membrane_laws_v1_through_v4_verified": True,
         "zero_plugin_to_sql_or_pod_to_sql_or_p8_to_p9_bypasses": True,
         "strict_plugin_private_contract_disjointness_verified": True,
         "liskov_verified_swappable_groups": swappable_groups,

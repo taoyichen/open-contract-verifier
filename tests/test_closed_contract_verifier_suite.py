@@ -39,6 +39,7 @@ def test_complete_reference_system_passes_all_subgates(tmp_path: Path) -> None:
     assert exit_code == 0
     assert (diagrams_output / "ARCHITECTURE_DIAGRAMS.md").exists()
     assert (diagrams_output / "level1_constellation.svg").exists()
+    assert (diagrams_output / "level1_vertical_abstraction_stack.svg").exists()
     assert (diagrams_output / "level2_glass_box_agent_pod.svg").exists()
     assert (diagrams_output / "level2_cell_tower_plugins_storage.svg").exists()
     assert (diagrams_output / "level2_plugin_ecosystem_contracts.svg").exists()
@@ -48,7 +49,7 @@ def test_complete_reference_system_passes_all_subgates(tmp_path: Path) -> None:
     compiled_spec = compile_closed_asn1_specification(
         (CONTRACTS_DIRECTORY / "MainframeClosedSystemContracts.asn").read_text(encoding="utf-8")
     )
-    assert compiled_spec.total_types_compiled == 83
+    assert compiled_spec.total_types_compiled == 85
     render_accessible_architecture_diagrams(
         compiled_spec,
         CONTRACTS_DIRECTORY / "system_topology_35_nodes.xml",
@@ -144,7 +145,7 @@ def test_bidirectional_lens_prover_catches_vacuous_premises_and_broken_getput() 
 
     theory_files = sorted((CONTRACTS_DIRECTORY / "theories").glob("*.smt2"))
     theory_report = verify_bidirectional_lenses_and_projections(theory_files)
-    assert theory_report["total_lenses_and_projections_proven"] == 7
+    assert theory_report["total_lenses_and_projections_proven"] == 8
 
     compiled_spec = compile_closed_asn1_specification(
         (CONTRACTS_DIRECTORY / "MainframeClosedSystemContracts.asn").read_text(encoding="utf-8")
@@ -186,7 +187,7 @@ def test_bidirectional_lens_prover_catches_vacuous_premises_and_broken_getput() 
         verify_smtlib2_proof_module(broken_getput_lens, "broken_getput.smt2")
 
 
-def test_topology_prover_catches_deadlock_cycle_key_leak_cnif_baking_and_p8_p9_bridge(tmp_path: Path) -> None:
+def test_topology_prover_catches_deadlock_key_leak_cnif_and_vertical_membrane_violations(tmp_path: Path) -> None:
     compiled_spec = compile_closed_asn1_specification(
         (CONTRACTS_DIRECTORY / "MainframeClosedSystemContracts.asn").read_text(encoding="utf-8")
     )
@@ -197,7 +198,7 @@ def test_topology_prover_catches_deadlock_cycle_key_leak_cnif_baking_and_p8_p9_b
         "</ContractEdges>",
         '  <ContractEdge edgeIdentifier="IllegalDeadlock" sourceNode="P7_WorkspaceSandbox_OpenTerminal" '
         'targetNode="P5A_GlassBoxUi_OpenWebUI" asn1ContractType="GlassBoxAgentRpcPacketClosed" '
-        'interactionMode="SYNC_BLOCKING_RPC"/>\n  </ContractEdges>',
+        'membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="SYNC_BLOCKING_RPC"/>\n  </ContractEdges>',
     )
     deadlock_path = tmp_path / "deadlock_topology.xml"
     deadlock_path.write_text(deadlock_xml, encoding="utf-8")
@@ -220,35 +221,35 @@ def test_topology_prover_catches_deadlock_cycle_key_leak_cnif_baking_and_p8_p9_b
         "</ContractEdges>",
         '  <ContractEdge edgeIdentifier="IllegalMcpSearchBridge" sourceNode="P8_DynamicMcpBus_Mcpo" '
         'targetNode="P9A_WebSearch_Ddgs" asn1ContractType="GlassBoxAgentRpcPacketClosed" '
-        'interactionMode="SYNC_BLOCKING_RPC"/>\n  </ContractEdges>',
+        'membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="SYNC_BLOCKING_RPC"/>\n  </ContractEdges>',
     )
     p8_p9_path = tmp_path / "p8_p9_bridge.xml"
     p8_p9_path.write_text(p8_p9_bridge_xml, encoding="utf-8")
     with pytest.raises(ClosedContractViolationError, match="P8 -> P9"):
         verify_hierarchical_black_box_topology(compiled_spec, p8_p9_path)
 
-    # 4. Inject illegal direct `Plugin -> Plugin` bypass (`G2 -> G5` bypassing T5/T8) -> caught immediately!
+    # 4. Inject illegal direct `Plugin -> Plugin` bypass (`G1 -> G5` bypassing V2 Universal Waist) -> caught immediately!
     plugin_bypass_xml = base_topology_xml.replace(
         "</ContractEdges>",
         '  <ContractEdge edgeIdentifier="IllegalPluginToPluginBypass" '
-        'sourceNode="G2_MembraneRelationshipsAndSubcontracts" '
+        'sourceNode="G1_HierarchicalEntitiesAndTemporalStates" '
         'targetNode="G5_PureUtcCalendarAndSeriesView" '
-        'asn1ContractType="TimelineEventClosed" '
-        'interactionMode="SYNC_BLOCKING_RPC"/>\n  </ContractEdges>',
+        'asn1ContractType="UniversalUtcTemporalAttachmentClosed" '
+        'membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="SYNC_BLOCKING_RPC"/>\n  </ContractEdges>',
     )
     plugin_bypass_path = tmp_path / "plugin_bypass.xml"
     plugin_bypass_path.write_text(plugin_bypass_xml, encoding="utf-8")
     with pytest.raises(ClosedContractViolationError, match="Plugin -> Plugin"):
         verify_hierarchical_black_box_topology(compiled_spec, plugin_bypass_path)
 
-    # 5. Inject illegal direct `Plugin -> SQL` bypass (`G4 -> S1A` bypassing Data Broker `T5`) -> caught immediately!
+    # 5. Inject illegal direct `Plugin -> SQL` bypass (`G4 -> S1A` bypassing V2 Waist `T5`) -> caught immediately!
     sql_bypass_xml = base_topology_xml.replace(
         "</ContractEdges>",
         '  <ContractEdge edgeIdentifier="IllegalPluginToSqlBypass" '
         'sourceNode="G4_ZeroSumMultiCurrencyLedger" '
         'targetNode="S1A_StorageSocketDaemon_PostgreSQL19" '
-        'asn1ContractType="LedgerJournalEntryClosed" '
-        'interactionMode="SYNC_BLOCKING_RPC"/>\n  </ContractEdges>',
+        'asn1ContractType="ZeroSumConservationEntryFacetClosed" '
+        'membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>\n  </ContractEdges>',
     )
     sql_bypass_path = tmp_path / "sql_bypass.xml"
     sql_bypass_path.write_text(sql_bypass_xml, encoding="utf-8")
@@ -262,26 +263,83 @@ def test_topology_prover_catches_deadlock_cycle_key_leak_cnif_baking_and_p8_p9_b
         'sourceNode="T4A_OperationalKernel_BEAM" '
         'targetNode="S1B_StorageSocketDaemon_SQLite3Wal" '
         'asn1ContractType="StorageSocketRpcRequestClosed" '
-        'interactionMode="SYNC_BLOCKING_RPC"/>\n  </ContractEdges>',
+        'membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>\n  </ContractEdges>',
     )
     cnif_path = tmp_path / "cnif_baked_db_topology.xml"
     cnif_path.write_text(cnif_baked_db_xml, encoding="utf-8")
     with pytest.raises(ClosedContractViolationError, match="zero in-process C NIFs"):
         verify_hierarchical_black_box_topology(compiled_spec, cnif_path)
 
-    # 7. Law 5: Inject cross-plugin private-contract tentacle EVEN via T5 (`T5 -> G5` reading `EntityNodeClosed`) -> caught immediately!
+    # 7. Law 6: Inject cross-plugin private-facet tentacle EVEN via V2 Waist (`T5 -> G5` reading `EntityWorkspaceProfileFacetClosed`) -> caught!
     cross_plugin_private_tentacle_xml = base_topology_xml.replace(
         "</ContractEdges>",
         '  <ContractEdge edgeIdentifier="IllegalCalendarPrivateTentacleIntoEntities" '
         'sourceNode="T5_ClosedContractDataBrokerAndLenses" '
         'targetNode="G5_PureUtcCalendarAndSeriesView" '
-        'asn1ContractType="EntityNodeClosed" '
-        'interactionMode="SYNC_BLOCKING_RPC"/>\n  </ContractEdges>',
+        'asn1ContractType="EntityWorkspaceProfileFacetClosed" '
+        'membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>\n  </ContractEdges>',
     )
     tentacle_path = tmp_path / "private_tentacle_topology.xml"
     tentacle_path.write_text(cross_plugin_private_tentacle_xml, encoding="utf-8")
     with pytest.raises(ClosedContractViolationError, match="Black-Box Encapsulation Breach"):
         verify_hierarchical_black_box_topology(compiled_spec, tentacle_path)
+
+    # 8. Vertical Law V1: Mislabel a cross-layer vertical SAP (`T4A` at V5 -> `T5` at V2) as `HORIZONTAL_PEER_MEMBRANE` -> caught!
+    bad_orientation_xml = base_topology_xml.replace(
+        'edgeIdentifier="T4A_To_T5_UniversalEntities" sourceNode="T4A_OperationalKernel_BEAM" '
+        'targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="UniversalEntityNodeClosed" '
+        'membraneOrientation="VERTICAL_LAYER_SAP"',
+        'edgeIdentifier="T4A_To_T5_UniversalEntities" sourceNode="T4A_OperationalKernel_BEAM" '
+        'targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="UniversalEntityNodeClosed" '
+        'membraneOrientation="HORIZONTAL_PEER_MEMBRANE"',
+    )
+    bad_orientation_path = tmp_path / "bad_orientation_topology.xml"
+    bad_orientation_path.write_text(bad_orientation_xml, encoding="utf-8")
+    with pytest.raises(ClosedContractViolationError, match="2D Membrane Orientation Violation"):
+        verify_hierarchical_black_box_topology(compiled_spec, bad_orientation_path)
+
+    # 9. Vertical Law V2: Higher-layer node (`T3` at V4) bypasses V2 Universal Waist to hit V1 Storage (`S1A`) -> caught!
+    waist_bypass_xml = base_topology_xml.replace(
+        "</ContractEdges>",
+        '  <ContractEdge edgeIdentifier="IllegalV4BypassV2WaistIntoV1Storage" '
+        'sourceNode="T3_ComputeLeaseBroker_RamOnly" '
+        'targetNode="S1A_StorageSocketDaemon_PostgreSQL19" '
+        'asn1ContractType="StorageSocketRpcRequestClosed" '
+        'membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="ASYNC_MESSAGE_OR_POLL"/>\n  </ContractEdges>',
+    )
+    waist_bypass_path = tmp_path / "waist_bypass_topology.xml"
+    waist_bypass_path.write_text(waist_bypass_xml, encoding="utf-8")
+    with pytest.raises(ClosedContractViolationError, match="Vertical Layer-Bypass Violation"):
+        verify_hierarchical_black_box_topology(compiled_spec, waist_bypass_path)
+
+    # 10. Vertical Law V3: Leak higher-layer domain schema (`UniversalEntityNodeClosed`) directly into V1 Byte-Cell Storage -> caught!
+    v1_schema_coupling_xml = base_topology_xml.replace(
+        "</ContractEdges>",
+        '  <ContractEdge edgeIdentifier="IllegalDomainSchemaInV1Storage" '
+        'sourceNode="T5_ClosedContractDataBrokerAndLenses" '
+        'targetNode="S1A_StorageSocketDaemon_PostgreSQL19" '
+        'asn1ContractType="UniversalEntityNodeClosed" '
+        'membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="ASYNC_MESSAGE_OR_POLL" '
+        'ciphertextWrappedUnderKey="ServerAtRestVaultKey"/>\n  </ContractEdges>',
+    )
+    v1_schema_path = tmp_path / "v1_schema_coupling_topology.xml"
+    v1_schema_path.write_text(v1_schema_coupling_xml, encoding="utf-8")
+    with pytest.raises(ClosedContractViolationError, match="Vertical Upward-Coupling Violation"):
+        verify_hierarchical_black_box_topology(compiled_spec, v1_schema_path)
+
+    # 11. Vertical Law V4: Leak V5 presentation timezone (`OperatorTimeZonePreferenceClosed`) downward into V3 financial algebra (`G3`) -> caught!
+    tz_bleed_xml = base_topology_xml.replace(
+        "</ContractEdges>",
+        '  <ContractEdge edgeIdentifier="IllegalTimezoneBleedIntoV3FinancialAlgebra" '
+        'sourceNode="T7_TimeZoneTranslationAuthority" '
+        'targetNode="G3_HierarchicalFinancialContracts" '
+        'asn1ContractType="OperatorTimeZonePreferenceClosed" '
+        'membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="ASYNC_MESSAGE_OR_POLL"/>\n  </ContractEdges>',
+    )
+    tz_bleed_path = tmp_path / "tz_bleed_topology.xml"
+    tz_bleed_path.write_text(tz_bleed_xml, encoding="utf-8")
+    with pytest.raises(ClosedContractViolationError, match="Vertical Layering Violation \\(Law V4\\)"):
+        verify_hierarchical_black_box_topology(compiled_spec, tz_bleed_path)
 
 
 def test_plugin_verifier_rejects_database_url_wildcards_vault_uris_and_cross_plugin_private_grants(
@@ -295,19 +353,19 @@ def test_plugin_verifier_rejects_database_url_wildcards_vault_uris_and_cross_plu
         ('permitsOpenWildcardFields="false"', 'permitsOpenWildcardFields="true"'),
         ('wcag22AccessibleLabelsComplete="true"', 'wcag22AccessibleLabelsComplete="false"'),
         ('targetContractUri="urn:cell-tower:contract:grocery-item"', 'targetContractUri="urn:cell-tower:vault:passkey-secrets"'),
-        # Law 5: Plugin tries to grant itself read access to another plugin's private contract (`entity-node`)!
-        ('targetContractUri="urn:cell-tower:contract:grocery-item"', 'targetContractUri="urn:cell-tower:contract:entity-node"'),
+        # Law 6: Plugin tries to grant itself read access to another plugin's private contract (`entity-workspace-profile-facet`)!
+        ('targetContractUri="urn:cell-tower:contract:grocery-item"', 'targetContractUri="urn:cell-tower:contract:entity-workspace-profile-facet"'),
     ):
         bad_manifest = tmp_path / "bad_plugin.xml"
         bad_manifest.write_text(valid_xml.replace(*bad_replacement), encoding="utf-8")
         with pytest.raises(ClosedContractViolationError):
             verify_plugin_manifest_and_contracts(bad_manifest)
 
-    # Law 5: Plugin tries to smuggle a private ASN.1 record across `<EmitsNeutralBoundaryPort>` -> rejected!
+    # Law 6: Plugin tries to smuggle a private ASN.1 record across `<EmitsNeutralBoundaryPort>` -> rejected!
     smuggled_private_port_xml = valid_xml.replace(
         "</PluginManifest>",
         '  <EmitsNeutralBoundaryPort boundaryPortUri="urn:cell-tower:port:artifact-descriptor" '
-        'portVersion="1.0.0" asn1PortTypeName="EntityNodeClosed" '
+        'portVersion="1.0.0" asn1PortTypeName="EntityWorkspaceProfileFacetClosed" '
         'verifiedProjectionMorphism="BlackBoxNeutralPortDecouplingAndLinkIntegrity.smt2"/>\n</PluginManifest>',
     )
     smuggled_manifest = tmp_path / "smuggled_private_port.xml"

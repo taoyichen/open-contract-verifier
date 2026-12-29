@@ -1,52 +1,53 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <SystemTopologyManifest xmlns="urn:cell-tower:contract:system-topology:1.0"
-                        topologyVersion="4.0.0"
+                        topologyVersion="5.0.0"
                         asn1ModuleName="MainframeClosedSystemContracts">
   <CompositeBlackBoxes>
     <CompositeBlackBox compositeIdentifier="L1_ExternalClient"
-                       displayTitle="Human &amp; Assistive Client Browser (Standard HTML5 / LiveView over Hardware-Keychain Mutual TLS 1.3; 0 Browser Crypto JS)"
+                       displayTitle="Human &amp; Assistive Client Browser (V5 WCAG 2.2 HTML5 / LiveView over Hardware-Keychain Mutual TLS 1.3; 0 Browser Crypto JS)"
                        repositoryName="external-client-browser"/>
     <CompositeBlackBox compositeIdentifier="L1_OfflinePki"
-                       displayTitle="Air-Gapped Offline Root CA &amp; Post-Quantum Backup Decryption Keystores"
+                       displayTitle="Air-Gapped Offline Root CA &amp; Post-Quantum Backup Decryption Keystores (V0 Hardware Trust Anchors)"
                        repositoryName="offline-hardware-keystore"
                        isAirGappedOffline="true"/>
     <CompositeBlackBox compositeIdentifier="L1_ExternalAdversary"
-                       displayTitle="Untrusted Network &amp; Disqualified Enclosure Crawlers"
+                       displayTitle="Untrusted Network &amp; Disqualified Enclosure Crawlers (V1 Edge Link)"
                        repositoryName="external-untrusted-network"/>
     <CompositeBlackBox compositeIdentifier="L1_ExternalRunpod"
-                       displayTitle="Third-Party GPU Cloud Control API"
+                       displayTitle="Third-Party GPU Cloud Control API (V4 Compute Lease Provider)"
                        repositoryName="external-gpu-cloud-control-api"/>
     <CompositeBlackBox compositeIdentifier="L1_ExternalInternet"
                        displayTitle="Authorized Git Hosts, SSH Targets, Encrypted Cloud Archive &amp; Public Web"
                        repositoryName="external-internet-endpoints"/>
     <CompositeBlackBox compositeIdentifier="L1_PeerTower"
-                       displayTitle="Peer Cell-Tower Appliance (Dual-Tower Hostile-Network Replica)"
+                       displayTitle="Peer Cell-Tower Appliance (V1 Dual-Tower Hostile-Network HLC Replica)"
                        repositoryName="cell-tower-chassis"/>
     <CompositeBlackBox compositeIdentifier="L1_OpenResearchPerimeter"
-                       displayTitle="Repo 2: open-research-perimeter (Z3 Deontic Contract &amp; HTTP 451 Feed)"
+                       displayTitle="Repo 2: open-research-perimeter (Z3 Deontic Contract &amp; V1 HTTP 451 Feed)"
                        repositoryName="open-research-perimeter"/>
     <CompositeBlackBox compositeIdentifier="L1_SecurityAndPkiVault"
-                       displayTitle="Isolated Server-Side Encrypted Secret Vault (age/sops) &amp; Constrained pathlen:0 Pod Leaf PKI (step-ca/openssl)"
+                       displayTitle="Isolated V1 Server-Side Encrypted Secret Vault (age/sops) &amp; Constrained pathlen:0 Pod Leaf PKI (step-ca/openssl)"
                        repositoryName="cell-tower-chassis"/>
     <CompositeBlackBox compositeIdentifier="L1_CellTowerAppliance"
-                       displayTitle="Composite Box A: Cell-Tower Appliance (Chassis + RAM Lease Broker + Elixir/Phoenix &amp; Python Kernels + Pure-UTC Time T7/T8)"
+                       displayTitle="Composite Box A: Cell-Tower Appliance (V0 Watchdog + V1 mTLS/HLC + V2 Universal Entity/UTC Waist T5/T8 + V4 Lease Broker + V5 BEAM/Python &amp; Timezone T7)"
                        repositoryName="cell-tower-chassis"/>
     <CompositeBlackBox compositeIdentifier="L1_PluginEcosystem"
-                       displayTitle="Composite Box B: Zero-DDL Bigraph Entity, Membrane-Relationship, Compositional Financial Contract &amp; Pure-UTC Calendar Cartridges"
+                       displayTitle="Composite Box B: V3 Algebraic Cartridges (ACTUS Waterfalls, Zero-Sum Ledger, Quota/Cascade) &amp; V4 Emergent Workspaces (Entities, Multi-Window Appointments &amp; Alarms)"
                        repositoryName="mainframe-plugin-template"/>
     <CompositeBlackBox compositeIdentifier="L1_SqlStorageSubsystem"
-                       displayTitle="Composite Box C: External Socket-Isolated Storage Daemons (PostgreSQL 19 / C-C++ SQLite 3 WAL / IBM DB2; 0 C NIFs)"
+                       displayTitle="Composite Box C: V1 Schema-Blind External Socket Storage Daemons (PostgreSQL 19 / C-C++ SQLite 3 WAL / IBM DB2; 0 C NIFs)"
                        repositoryName="cell-tower-sql-storage"/>
     <CompositeBlackBox compositeIdentifier="L1_GlassBoxAgentPod"
-                       displayTitle="Composite Box D: Repo 7 unchained-agent-harness (9-Slot Non-Root Glass-Box GPU Agent Pod)"
+                       displayTitle="Composite Box D: Repo 7 unchained-agent-harness (9-Slot Non-Root V1/V4 Glass-Box GPU Agent Pod)"
                        repositoryName="unchained-agent-harness"/>
   </CompositeBlackBoxes>
 
   <LeafBlackBoxes>
     <!-- External & Offline PKI Black Boxes (7 nodes) -->
     <LeafBlackBox nodeIdentifier="EXT_ClientBrowser_MutualTlsUi"
-                  displayTitle="Standard Accessible Browser over Hardware-Keychain Mutual TLS 1.3 (0 Custom WebCrypto or CSR JS)"
+                  displayTitle="Standard Accessible Browser over Hardware-Keychain Mutual TLS 1.3 (V5 WCAG 2.2 Presentation; 0 Browser Crypto JS)"
                   parentCompositeIdentifier="L1_ExternalClient"
+                  verticalLayer="V5_HumanLocalizationAndWcagPresentation"
                   privilegeRing="Human Mutual TLS Client (0 Stored Keys)"
                   isCryptoOriginClient="true">
       <ForbiddenSecret>ServerAtRestVaultKey</ForbiddenSecret>
@@ -59,6 +60,7 @@
     <LeafBlackBox nodeIdentifier="EXT_OfflineRootCaKeystore"
                   displayTitle="Air-Gapped Mutual TLS Root Certificate Authority Keystore"
                   parentCompositeIdentifier="L1_OfflinePki"
+                  verticalLayer="V0_ImmutableBootAndSlotSubstrate"
                   privilegeRing="Air-Gapped Offline Hardware"
                   isCryptoOriginClient="true">
       <InitialSecret>RootCaSigningPrivateKey</InitialSecret>
@@ -67,6 +69,7 @@
     <LeafBlackBox nodeIdentifier="EXT_OfflineLocalAgePqKeystore"
                   displayTitle="Offline Local Post-Quantum age (ML-KEM-768 + X25519) Decryption Keystore"
                   parentCompositeIdentifier="L1_OfflinePki"
+                  verticalLayer="V0_ImmutableBootAndSlotSubstrate"
                   privilegeRing="Offline Local Decryption Only"
                   isCryptoOriginClient="true">
       <InitialSecret>OfflineAgePqPrivateKey</InitialSecret>
@@ -75,6 +78,7 @@
     <LeafBlackBox nodeIdentifier="EXT_ExcludedCrawler_Anthropic"
                   displayTitle="Disqualified Enclosure Crawler / AS399358 Adversary"
                   parentCompositeIdentifier="L1_ExternalAdversary"
+                  verticalLayer="V1_CryptoPerimeterAndByteStorageLink"
                   privilegeRing="Untrusted Public Internet">
       <ForbiddenSecret>ServerAtRestVaultKey</ForbiddenSecret>
       <ForbiddenSecret>PodServerOnlyIssuerKey</ForbiddenSecret>
@@ -88,6 +92,7 @@
     <LeafBlackBox nodeIdentifier="EXT_RunpodCloudApi"
                   displayTitle="GPU Cloud Provider Control Plane API"
                   parentCompositeIdentifier="L1_ExternalRunpod"
+                  verticalLayer="V4_EmergentDomainAndAgentApplications"
                   privilegeRing="Third-Party Cloud Control API">
       <ForbiddenSecret>ServerAtRestVaultKey</ForbiddenSecret>
       <ForbiddenSecret>PodServerOnlyIssuerKey</ForbiddenSecret>
@@ -100,6 +105,7 @@
     <LeafBlackBox nodeIdentifier="EXT_Git_Ssh_CloudDrive_Web"
                   displayTitle="External Git Hosts, SSH Servers, Encrypted Cloud Backup &amp; Public Web"
                   parentCompositeIdentifier="L1_ExternalInternet"
+                  verticalLayer="V4_EmergentDomainAndAgentApplications"
                   privilegeRing="External Remote Endpoints">
       <ForbiddenSecret>ServerAtRestVaultKey</ForbiddenSecret>
       <ForbiddenSecret>PodServerOnlyIssuerKey</ForbiddenSecret>
@@ -109,8 +115,9 @@
     </LeafBlackBox>
 
     <LeafBlackBox nodeIdentifier="EXT_PeerCellTower"
-                  displayTitle="Peer Cell-Tower Appliance (Bidirectional HLC Replica)"
+                  displayTitle="Peer Cell-Tower Appliance (V1 Schema-Blind Bidirectional HLC Replica)"
                   parentCompositeIdentifier="L1_PeerTower"
+                  verticalLayer="V1_CryptoPerimeterAndByteStorageLink"
                   privilegeRing="Unprivileged Peer Service">
       <ForbiddenSecret>ServerAtRestVaultKey</ForbiddenSecret>
       <ForbiddenSecret>PodServerOnlyIssuerKey</ForbiddenSecret>
@@ -121,10 +128,11 @@
       <ForbiddenSecret>RcloneEncryptedArchiveToken</ForbiddenSecret>
     </LeafBlackBox>
 
-    <!-- Open Research Perimeter (1 node) -->
+    <!-- Open Research Perimeter (1 node at V1) -->
     <LeafBlackBox nodeIdentifier="R1_LegalRuleMlAndOverlayFeed"
                   displayTitle="R1: Verified Deontic Legal &amp; Banned-Entity HTTP 451 Rule Feed"
                   parentCompositeIdentifier="L1_OpenResearchPerimeter"
+                  verticalLayer="V1_CryptoPerimeterAndByteStorageLink"
                   privilegeRing="Unprivileged Static Rules">
       <ForbiddenSecret>ServerAtRestVaultKey</ForbiddenSecret>
       <ForbiddenSecret>PodServerOnlyIssuerKey</ForbiddenSecret>
@@ -135,10 +143,11 @@
       <ForbiddenSecret>RcloneEncryptedArchiveToken</ForbiddenSecret>
     </LeafBlackBox>
 
-    <!-- Isolated Server-Side Encrypted Vault & Constrained Pod Leaf PKI Black Boxes (2 nodes: V1, V2) -->
+    <!-- Isolated Server-Side Encrypted Vault & Constrained Pod Leaf PKI Black Boxes (2 nodes at V1) -->
     <LeafBlackBox nodeIdentifier="V1_EncryptedSecretVaultDaemon"
                   displayTitle="V1: Socket-Isolated Encrypted Secret Vault Daemon (age/sops Sealed At Rest; Scoped Socket Release)"
                   parentCompositeIdentifier="L1_SecurityAndPkiVault"
+                  verticalLayer="V1_CryptoPerimeterAndByteStorageLink"
                   privilegeRing="Isolated Vault Daemon Socket"
                   isCryptoOriginClient="true">
       <InitialSecret>ServerAtRestVaultKey</InitialSecret>
@@ -153,6 +162,7 @@
     <LeafBlackBox nodeIdentifier="V2_ConstrainedPodLeafPkiDaemon"
                   displayTitle="V2: Socket-Isolated Constrained Pod Leaf PKI Daemon (step-ca/openssl pathlen:0 EKU=serverAuth Only)"
                   parentCompositeIdentifier="L1_SecurityAndPkiVault"
+                  verticalLayer="V1_CryptoPerimeterAndByteStorageLink"
                   privilegeRing="Isolated Constrained PKI Socket"
                   isCryptoOriginClient="true">
       <InitialSecret>PodServerOnlyIssuerKey</InitialSecret>
@@ -164,10 +174,11 @@
       <ForbiddenSecret>RcloneEncryptedArchiveToken</ForbiddenSecret>
     </LeafBlackBox>
 
-    <!-- Cell-Tower Appliance Internal Black Boxes (10 nodes: T0, T1, T2, T3, T4A, T4B, T5, T6, T7, T8) -->
+    <!-- Cell-Tower Appliance Internal Black Boxes Across Vertical Layers V0, V1, V2, V4, V5 (10 nodes) -->
     <LeafBlackBox nodeIdentifier="T0_Layer0ImmutableWatchdog"
                   displayTitle="T0: Layer-0 Immutable Boot Watchdog (0555 chattr +i / chflags uchg)"
                   parentCompositeIdentifier="L1_CellTowerAppliance"
+                  verticalLayer="V0_ImmutableBootAndSlotSubstrate"
                   privilegeRing="Kernel-Immutable Watchdog">
       <ForbiddenSecret>ServerAtRestVaultKey</ForbiddenSecret>
       <ForbiddenSecret>PodServerOnlyIssuerKey</ForbiddenSecret>
@@ -178,8 +189,9 @@
     </LeafBlackBox>
 
     <LeafBlackBox nodeIdentifier="T1_MutualTlsAndHttp451Nginx"
-                  displayTitle="T1: Static Mutual TLS 1.3 &amp; HTTP 451 Edge Router (:443 -> :8000/:8001)"
+                  displayTitle="T1: Static Mutual TLS 1.3 &amp; HTTP 451 Edge Router (:443 -&gt; :8000/:8001)"
                   parentCompositeIdentifier="L1_CellTowerAppliance"
+                  verticalLayer="V1_CryptoPerimeterAndByteStorageLink"
                   privilegeRing="Unprivileged Edge Proxy">
       <ForbiddenSecret>ServerAtRestVaultKey</ForbiddenSecret>
       <ForbiddenSecret>PodServerOnlyIssuerKey</ForbiddenSecret>
@@ -192,6 +204,7 @@
     <LeafBlackBox nodeIdentifier="T2_Layer1SignedSlotUpgrader"
                   displayTitle="T2: Layer-1 Unprivileged OpenSSH Commit-Verified Blue/Green Slot Upgrader"
                   parentCompositeIdentifier="L1_CellTowerAppliance"
+                  verticalLayer="V0_ImmutableBootAndSlotSubstrate"
                   privilegeRing="Unprivileged Service User">
       <ForbiddenSecret>ServerAtRestVaultKey</ForbiddenSecret>
       <ForbiddenSecret>PodServerOnlyIssuerKey</ForbiddenSecret>
@@ -204,6 +217,7 @@
     <LeafBlackBox nodeIdentifier="T3_ComputeLeaseBroker_RamOnly"
                   displayTitle="T3: Isolated RAM-Only Compute Lease &amp; Emergency Wind-Down Broker (0 SQL Edges, 0 Plugin Edges)"
                   parentCompositeIdentifier="L1_CellTowerAppliance"
+                  verticalLayer="V4_EmergentDomainAndAgentApplications"
                   privilegeRing="Isolated Volatile RAM Actor">
       <ForbiddenSecret>ServerAtRestVaultKey</ForbiddenSecret>
       <ForbiddenSecret>PodServerOnlyIssuerKey</ForbiddenSecret>
@@ -214,8 +228,9 @@
     </LeafBlackBox>
 
     <LeafBlackBox nodeIdentifier="T4A_OperationalKernel_BEAM"
-                  displayTitle="T4A: Operational Kernel Slot A (Elixir + Phoenix LiveView + Bandit + OTP :asn1 Pure Socket Orchestrator; 0 C NIFs)"
+                  displayTitle="T4A: Operational UI Kernel Slot A (V5 Elixir + Phoenix LiveView + Bandit + OTP :asn1; 0 C NIFs)"
                   parentCompositeIdentifier="L1_CellTowerAppliance"
+                  verticalLayer="V5_HumanLocalizationAndWcagPresentation"
                   privilegeRing="Unprivileged Operational User"
                   swappableGroup="swap_operational_kernel">
       <ForbiddenSecret>ServerAtRestVaultKey</ForbiddenSecret>
@@ -228,8 +243,9 @@
     </LeafBlackBox>
 
     <LeafBlackBox nodeIdentifier="T4B_OperationalKernel_Python"
-                  displayTitle="T4B: Operational Kernel Slot B (Python FastAPI/Uvicorn + asn1tools Pure Socket Orchestrator; 0 Baked-In DB)"
+                  displayTitle="T4B: Operational UI Kernel Slot B (V5 Python FastAPI/Uvicorn + asn1tools; 0 Baked-In DB)"
                   parentCompositeIdentifier="L1_CellTowerAppliance"
+                  verticalLayer="V5_HumanLocalizationAndWcagPresentation"
                   privilegeRing="Unprivileged Operational User"
                   swappableGroup="swap_operational_kernel">
       <ForbiddenSecret>ServerAtRestVaultKey</ForbiddenSecret>
@@ -242,9 +258,10 @@
     </LeafBlackBox>
 
     <LeafBlackBox nodeIdentifier="T5_ClosedContractDataBrokerAndLenses"
-                  displayTitle="T5: Closed-Contract Data Broker, Bidirectional Lenses &amp; Membrane Descriptor Bus (ASN.1 DER Socket to Storage)"
+                  displayTitle="T5: V2 Universal Entity, Membrane-Port, Hyper-Binding, Bitemporal Facet &amp; Version-Lens Kernel (Hourglass Waist)"
                   parentCompositeIdentifier="L1_CellTowerAppliance"
-                  privilegeRing="Unprivileged Operational User">
+                  verticalLayer="V2_UniversalEntityMembraneAndUtcTimeWaist"
+                  privilegeRing="Unprivileged Universal Waist">
       <ForbiddenSecret>ServerAtRestVaultKey</ForbiddenSecret>
       <ForbiddenSecret>PodServerOnlyIssuerKey</ForbiddenSecret>
       <ForbiddenSecret>RootCaSigningPrivateKey</ForbiddenSecret>
@@ -255,8 +272,9 @@
     </LeafBlackBox>
 
     <LeafBlackBox nodeIdentifier="T6_DualTowerHlcSyncEngine"
-                  displayTitle="T6: Contract-Decoupled Dual-Tower HLC Join-Semilattice Replication Engine (ASN.1 UPER)"
+                  displayTitle="T6: V1 Schema-Blind Dual-Tower HLC Join-Semilattice Replication Engine (ASN.1 UPER)"
                   parentCompositeIdentifier="L1_CellTowerAppliance"
+                  verticalLayer="V1_CryptoPerimeterAndByteStorageLink"
                   privilegeRing="Unprivileged Operational User">
       <ForbiddenSecret>ServerAtRestVaultKey</ForbiddenSecret>
       <ForbiddenSecret>PodServerOnlyIssuerKey</ForbiddenSecret>
@@ -268,9 +286,10 @@
     </LeafBlackBox>
 
     <LeafBlackBox nodeIdentifier="T7_TimeZoneTranslationAuthority"
-                  displayTitle="T7: IANA Timezone Offset Table &amp; Operator Active Timezone Translation Boundary (e.g. Beijing UTC+8 &lt;-&gt; Pure UTC)"
+                  displayTitle="T7: V5 Presentation-Only IANA Timezone Table &amp; Active Operator Timezone (Beijing UTC+8 &lt;-&gt; V2 Pure UTC; 0 Bleed Into V0..V3)"
                   parentCompositeIdentifier="L1_CellTowerAppliance"
-                  privilegeRing="Unprivileged Timezone Boundary">
+                  verticalLayer="V5_HumanLocalizationAndWcagPresentation"
+                  privilegeRing="Unprivileged Presentation Timezone">
       <ForbiddenSecret>ServerAtRestVaultKey</ForbiddenSecret>
       <ForbiddenSecret>PodServerOnlyIssuerKey</ForbiddenSecret>
       <ForbiddenSecret>RootCaSigningPrivateKey</ForbiddenSecret>
@@ -281,9 +300,10 @@
     </LeafBlackBox>
 
     <LeafBlackBox nodeIdentifier="T8_PureUtcTimelineIndex"
-                  displayTitle="T8: Pure-UTC [start, end] Timeline Index (0-Duration Points, Spans &amp; seriesGroupIdentifier Rhythms)"
+                  displayTitle="T8: V2 Universal 0..N Pure-UTC Temporal Attachment Index (1-Timestamp Alarms, [start,end] Appointments &amp; Multi-Window Events)"
                   parentCompositeIdentifier="L1_CellTowerAppliance"
-                  privilegeRing="Unprivileged Pure-UTC Timeline">
+                  verticalLayer="V2_UniversalEntityMembraneAndUtcTimeWaist"
+                  privilegeRing="Unprivileged Universal Waist">
       <ForbiddenSecret>ServerAtRestVaultKey</ForbiddenSecret>
       <ForbiddenSecret>PodServerOnlyIssuerKey</ForbiddenSecret>
       <ForbiddenSecret>RootCaSigningPrivateKey</ForbiddenSecret>
@@ -293,10 +313,11 @@
       <ForbiddenSecret>RcloneEncryptedArchiveToken</ForbiddenSecret>
     </LeafBlackBox>
 
-    <!-- Zero-DDL Bigraph Entity, Membrane-Relationship, Compositional Financial Contract & Pure-UTC Calendar Cartridges (3 template/fallback + 5 core domain cartridges = 8 nodes) -->
+    <!-- V3 Algebraic Mechanism Cartridges & V4 Emergent Domain Workspace Cartridges (8 nodes) -->
     <LeafBlackBox nodeIdentifier="K1_Tier1DeclarativePlugin_V1"
-                  displayTitle="K1: Tier-1 Declarative Grocery Cartridge (0 MB RAM, Version 1 via Bidirectional Lens)"
+                  displayTitle="K1: V4 Tier-1 Declarative Grocery Cartridge (0 MB RAM, Version 1 via V2 Bidirectional Lens)"
                   parentCompositeIdentifier="L1_PluginEcosystem"
+                  verticalLayer="V4_EmergentDomainAndAgentApplications"
                   privilegeRing="Zero-Code Declarative Schema"
                   swappableGroup="optional_plugin">
       <ForbiddenSecret>ServerAtRestVaultKey</ForbiddenSecret>
@@ -309,8 +330,9 @@
     </LeafBlackBox>
 
     <LeafBlackBox nodeIdentifier="K2_Tier2PolyglotSocketPlugin_V2"
-                  displayTitle="K2: Tier-2 Sandboxed Polyglot Unix-Socket Grocery Cartridge (ASN.1 DER + 5s Circuit Breaker)"
+                  displayTitle="K2: V4 Tier-2 Sandboxed Polyglot Unix-Socket Grocery Cartridge (ASN.1 DER + 5s Circuit Breaker)"
                   parentCompositeIdentifier="L1_PluginEcosystem"
+                  verticalLayer="V4_EmergentDomainAndAgentApplications"
                   privilegeRing="Sandboxed Plugin User (0 DB Credentials)"
                   swappableGroup="optional_plugin">
       <ForbiddenSecret>ServerAtRestVaultKey</ForbiddenSecret>
@@ -323,8 +345,9 @@
     </LeafBlackBox>
 
     <LeafBlackBox nodeIdentifier="K3_DormantCollectionVaultViewer"
-                  displayTitle="K3: Dormant Closed-Record Collection Vault (/data/ Always-On Zero-Plugin Fallback &amp; CSV/JSON Exporter)"
+                  displayTitle="K3: V4 Dormant Closed-Record Collection Vault (/data/ Always-On Zero-Plugin Fallback &amp; CSV/JSON Exporter)"
                   parentCompositeIdentifier="L1_PluginEcosystem"
+                  verticalLayer="V4_EmergentDomainAndAgentApplications"
                   privilegeRing="Read/Export Fallback View">
       <ForbiddenSecret>ServerAtRestVaultKey</ForbiddenSecret>
       <ForbiddenSecret>PodServerOnlyIssuerKey</ForbiddenSecret>
@@ -336,9 +359,10 @@
     </LeafBlackBox>
 
     <LeafBlackBox nodeIdentifier="G1_HierarchicalEntitiesAndTemporalStates"
-                  displayTitle="G1: Milner Bigraph Entities, Recursive Sub-Entities, Membrane Ports &amp; Bitemporal UTC State Slices (/entities/)"
+                  displayTitle="G1: V4 Emergent Entity Workspace (/entities/ — People, Orgs, Labs, IDs, Notes, Drive Pointers &amp; Courses Over V2 Universal Entities)"
                   parentCompositeIdentifier="L1_PluginEcosystem"
-                  privilegeRing="Zero-DDL Closed-Contract Graph"
+                  verticalLayer="V4_EmergentDomainAndAgentApplications"
+                  privilegeRing="Zero-DDL Emergent Workspace"
                   swappableGroup="optional_plugin">
       <ForbiddenSecret>ServerAtRestVaultKey</ForbiddenSecret>
       <ForbiddenSecret>PodServerOnlyIssuerKey</ForbiddenSecret>
@@ -350,9 +374,10 @@
     </LeafBlackBox>
 
     <LeafBlackBox nodeIdentifier="G2_MembraneRelationshipsAndSubcontracts"
-                  displayTitle="G2: Cell-Membrane Relationship Contracts, Recursive Sub-Contracts, Renewal Cascade &amp; UTC Interval Accruals (/relationships/)"
+                  displayTitle="G2: V3 Quota, Freshness-Cascade &amp; Bitmask Completion Algebra (/relationships/ — Over V2 Port Bindings &amp; UTC Attachments)"
                   parentCompositeIdentifier="L1_PluginEcosystem"
-                  privilegeRing="Zero-DDL Closed-Contract Graph"
+                  verticalLayer="V3_CompositionalAlgebraAndRuleCartridges"
+                  privilegeRing="Zero-DDL V3 Rule Algebra"
                   swappableGroup="optional_plugin">
       <ForbiddenSecret>ServerAtRestVaultKey</ForbiddenSecret>
       <ForbiddenSecret>PodServerOnlyIssuerKey</ForbiddenSecret>
@@ -364,9 +389,10 @@
     </LeafBlackBox>
 
     <LeafBlackBox nodeIdentifier="G3_HierarchicalFinancialContracts"
-                  displayTitle="G3: Uncollapsed ACTUS + Peyton Jones/Eber Recursive Financial Contracts, Sub-Loans, Sub-Sub-Loans, Separate Leaf Terms &amp; Joint Covenants/Waterfalls (/financial-contracts/)"
+                  displayTitle="G3: V3 Compositional ACTUS + Peyton Jones/Eber Financial &amp; Waterfall Algebra (/financial-contracts/ — Sub-Loans &amp; Covenants Over V2 Entities)"
                   parentCompositeIdentifier="L1_PluginEcosystem"
-                  privilegeRing="Zero-DDL Financial Contract Algebra"
+                  verticalLayer="V3_CompositionalAlgebraAndRuleCartridges"
+                  privilegeRing="Zero-DDL V3 Financial Algebra"
                   swappableGroup="optional_plugin">
       <ForbiddenSecret>ServerAtRestVaultKey</ForbiddenSecret>
       <ForbiddenSecret>PodServerOnlyIssuerKey</ForbiddenSecret>
@@ -378,9 +404,10 @@
     </LeafBlackBox>
 
     <LeafBlackBox nodeIdentifier="G4_ZeroSumMultiCurrencyLedger"
-                  displayTitle="G4: Zero-Sum Multi-Currency Double-Entry Chart of Accounts &amp; Settlement Journal (/ledger/)"
+                  displayTitle="G4: V3 Zero-Sum Multi-Currency Conservation &amp; Exact Rational FX Algebra (/ledger/ — Over V2 Account &amp; Entry Entities)"
                   parentCompositeIdentifier="L1_PluginEcosystem"
-                  privilegeRing="Zero-DDL Double-Entry Ledger"
+                  verticalLayer="V3_CompositionalAlgebraAndRuleCartridges"
+                  privilegeRing="Zero-DDL V3 Conservation Algebra"
                   swappableGroup="optional_plugin">
       <ForbiddenSecret>ServerAtRestVaultKey</ForbiddenSecret>
       <ForbiddenSecret>PodServerOnlyIssuerKey</ForbiddenSecret>
@@ -392,9 +419,10 @@
     </LeafBlackBox>
 
     <LeafBlackBox nodeIdentifier="G5_PureUtcCalendarAndSeriesView"
-                  displayTitle="G5: Pure-UTC Unified Month Calendar, Series Occurrences &amp; RFC 5545 .ics View (/calendar/ — Displayed in Active Timezone via T7)"
+                  displayTitle="G5: V4 Emergent Alarms (1 Timestamp), Appointments ([start,end]), Multi-Window Events &amp; Unified Month View (/calendar/)"
                   parentCompositeIdentifier="L1_PluginEcosystem"
-                  privilegeRing="Zero-DDL Pure-UTC Calendar View"
+                  verticalLayer="V4_EmergentDomainAndAgentApplications"
+                  privilegeRing="Zero-DDL V4 Emergent Calendar"
                   swappableGroup="optional_plugin">
       <ForbiddenSecret>ServerAtRestVaultKey</ForbiddenSecret>
       <ForbiddenSecret>PodServerOnlyIssuerKey</ForbiddenSecret>
@@ -405,10 +433,11 @@
       <ForbiddenSecret>RcloneEncryptedArchiveToken</ForbiddenSecret>
     </LeafBlackBox>
 
-    <!-- External Socket-Isolated Storage Daemons (4 nodes: S1A, S1B, S1C, S3 — 0 In-Process C NIFs!) -->
+    <!-- V1 Schema-Blind External Socket-Isolated Storage Daemons (4 nodes: S1A, S1B, S1C, S3 — 0 C NIFs!) -->
     <LeafBlackBox nodeIdentifier="S1A_StorageSocketDaemon_PostgreSQL19"
-                  displayTitle="S1A: External PostgreSQL 19 Socket Storage Daemon (ASN.1 DER Socket Contract; 0 In-Process Kernel Drivers)"
+                  displayTitle="S1A: V1 External PostgreSQL 19 Byte-Cell Socket Storage Daemon (ASN.1 DER Socket; 0 Domain Schema Coupling)"
                   parentCompositeIdentifier="L1_SqlStorageSubsystem"
+                  verticalLayer="V1_CryptoPerimeterAndByteStorageLink"
                   privilegeRing="External Socket Storage Process"
                   swappableGroup="swap_sql_storage_engine">
       <ForbiddenSecret>ServerAtRestVaultKey</ForbiddenSecret>
@@ -421,8 +450,9 @@
     </LeafBlackBox>
 
     <LeafBlackBox nodeIdentifier="S1B_StorageSocketDaemon_SQLite3Wal"
-                  displayTitle="S1B: External Standalone C/C++ SQLite 3 WAL Socket Storage Daemon (ASN.1 DER Socket Contract; 0 BEAM C NIFs)"
+                  displayTitle="S1B: V1 External Standalone C/C++ SQLite 3 WAL Byte-Cell Socket Storage Daemon (0 BEAM C NIFs)"
                   parentCompositeIdentifier="L1_SqlStorageSubsystem"
+                  verticalLayer="V1_CryptoPerimeterAndByteStorageLink"
                   privilegeRing="External Socket Storage Process"
                   swappableGroup="swap_sql_storage_engine">
       <ForbiddenSecret>ServerAtRestVaultKey</ForbiddenSecret>
@@ -435,8 +465,9 @@
     </LeafBlackBox>
 
     <LeafBlackBox nodeIdentifier="S1C_StorageSocketDaemon_IbmDb2"
-                  displayTitle="S1C: External IBM Mainframe DB2 Socket Storage Daemon (ASN.1 DER Socket Contract)"
+                  displayTitle="S1C: V1 External IBM Mainframe DB2 Byte-Cell Socket Storage Daemon (ASN.1 DER Socket)"
                   parentCompositeIdentifier="L1_SqlStorageSubsystem"
+                  verticalLayer="V1_CryptoPerimeterAndByteStorageLink"
                   privilegeRing="External Socket Storage Process"
                   swappableGroup="swap_sql_storage_engine">
       <ForbiddenSecret>ServerAtRestVaultKey</ForbiddenSecret>
@@ -449,8 +480,9 @@
     </LeafBlackBox>
 
     <LeafBlackBox nodeIdentifier="S3_PostQuantumAgeBackupDiode"
-                  displayTitle="S3: Post-Quantum Encrypted Backup Diode (zstd + age ML-KEM-768 + X25519)"
+                  displayTitle="S3: V1 Post-Quantum Encrypted Backup Diode (zstd + age ML-KEM-768 + X25519)"
                   parentCompositeIdentifier="L1_SqlStorageSubsystem"
+                  verticalLayer="V1_CryptoPerimeterAndByteStorageLink"
                   privilegeRing="Public-Recipient Encryption Diode">
       <ForbiddenSecret>ServerAtRestVaultKey</ForbiddenSecret>
       <ForbiddenSecret>PodServerOnlyIssuerKey</ForbiddenSecret>
@@ -460,10 +492,11 @@
       <ForbiddenSecret>WorkloadRuntimeSecrets</ForbiddenSecret>
     </LeafBlackBox>
 
-    <!-- Repo 7 unchained-agent-harness: Fixed 9-Slot Non-Root UID 1000 Glass-Box GPU Agent Pod (12 leaf nodes incl. swappable pairs) -->
+    <!-- Repo 7 unchained-agent-harness: Fixed 9-Slot Non-Root UID 1000 Glass-Box GPU Agent Pod (3 V1 Link/Crypto nodes + 9 V4 Agent nodes) -->
     <LeafBlackBox nodeIdentifier="P1_PodCsrAndRamTlsKeygen"
-                  displayTitle="P1: Ephemeral RAM ECDSA P-256 TLS Keygen &amp; Public PKCS#10 CSR Emitter"
+                  displayTitle="P1: V1 Ephemeral RAM ECDSA P-256 TLS Keygen &amp; Public PKCS#10 CSR Emitter"
                   parentCompositeIdentifier="L1_GlassBoxAgentPod"
+                  verticalLayer="V1_CryptoPerimeterAndByteStorageLink"
                   privilegeRing="Pod UID 1000 /run/pod-tls 0400">
       <ForbiddenSecret>ServerAtRestVaultKey</ForbiddenSecret>
       <ForbiddenSecret>PodServerOnlyIssuerKey</ForbiddenSecret>
@@ -474,8 +507,9 @@
     </LeafBlackBox>
 
     <LeafBlackBox nodeIdentifier="P2_PodMutualTlsAndHttp451Nginx"
-                  displayTitle="P2: Pod Mutual TLS 1.3 (:8443 444 Raw Drop) &amp; HTTP 451 Edge Proxy"
+                  displayTitle="P2: V1 Pod Mutual TLS 1.3 (:8443 444 Raw Drop) &amp; HTTP 451 Edge Proxy"
                   parentCompositeIdentifier="L1_GlassBoxAgentPod"
+                  verticalLayer="V1_CryptoPerimeterAndByteStorageLink"
                   privilegeRing="Pod UID 1000 Edge Proxy">
       <ForbiddenSecret>ServerAtRestVaultKey</ForbiddenSecret>
       <ForbiddenSecret>PodServerOnlyIssuerKey</ForbiddenSecret>
@@ -485,8 +519,9 @@
     </LeafBlackBox>
 
     <LeafBlackBox nodeIdentifier="P3_DirectMtlsWorkloadSecretBroker"
-                  displayTitle="P3: Direct Mutual TLS RAM Secret Broker (/dev/shm 0600 ssh-agent &amp; Host-Pinned Proxy)"
+                  displayTitle="P3: V1 Direct Mutual TLS RAM Secret Broker (/dev/shm 0600 ssh-agent &amp; Host-Pinned Proxy)"
                   parentCompositeIdentifier="L1_GlassBoxAgentPod"
+                  verticalLayer="V1_CryptoPerimeterAndByteStorageLink"
                   privilegeRing="Pod UID 1000 /dev/shm 0600">
       <ForbiddenSecret>ServerAtRestVaultKey</ForbiddenSecret>
       <ForbiddenSecret>PodServerOnlyIssuerKey</ForbiddenSecret>
@@ -496,8 +531,9 @@
     </LeafBlackBox>
 
     <LeafBlackBox nodeIdentifier="P4_ZeroPrivLeaseMonitorAndExitSync"
-                  displayTitle="P4: Zero-Privilege Lease Monitor &amp; Encrypted Exit Sync (0 Cloud Billing Keys)"
+                  displayTitle="P4: V4 Zero-Privilege Lease Monitor &amp; Encrypted Exit Sync (0 Cloud Billing Keys)"
                   parentCompositeIdentifier="L1_GlassBoxAgentPod"
+                  verticalLayer="V4_EmergentDomainAndAgentApplications"
                   privilegeRing="Pod UID 1000 Lease Monitor">
       <ForbiddenSecret>ServerAtRestVaultKey</ForbiddenSecret>
       <ForbiddenSecret>PodServerOnlyIssuerKey</ForbiddenSecret>
@@ -508,8 +544,9 @@
     </LeafBlackBox>
 
     <LeafBlackBox nodeIdentifier="P5A_GlassBoxUi_OpenWebUI"
-                  displayTitle="P5A: Open WebUI Glass-Box Causal Context Editor (:3000 provider=llama.cpp)"
+                  displayTitle="P5A: V4 Open WebUI Glass-Box Causal Context Editor (:3000 provider=llama.cpp)"
                   parentCompositeIdentifier="L1_GlassBoxAgentPod"
+                  verticalLayer="V4_EmergentDomainAndAgentApplications"
                   privilegeRing="Pod UID 1000 Web Harness"
                   swappableGroup="swap_pod_agent_harness">
       <ForbiddenSecret>ServerAtRestVaultKey</ForbiddenSecret>
@@ -520,8 +557,9 @@
     </LeafBlackBox>
 
     <LeafBlackBox nodeIdentifier="P5B_AltAgentHarness_Headless"
-                  displayTitle="P5B: Swappable Alternative Headless / CLI OpenAI-Compatible Agent Harness"
+                  displayTitle="P5B: V4 Swappable Alternative Headless / CLI OpenAI-Compatible Agent Harness"
                   parentCompositeIdentifier="L1_GlassBoxAgentPod"
+                  verticalLayer="V4_EmergentDomainAndAgentApplications"
                   privilegeRing="Pod UID 1000 Headless Harness"
                   swappableGroup="swap_pod_agent_harness">
       <ForbiddenSecret>ServerAtRestVaultKey</ForbiddenSecret>
@@ -532,8 +570,9 @@
     </LeafBlackBox>
 
     <LeafBlackBox nodeIdentifier="P6A_InferenceAlu_LlamaServer"
-                  displayTitle="P6A: llama-server CUDA Inference Engine (:8080 256K Native / 512K YaRN)"
+                  displayTitle="P6A: V4 llama-server CUDA Inference Engine (:8080 256K Native / 512K YaRN)"
                   parentCompositeIdentifier="L1_GlassBoxAgentPod"
+                  verticalLayer="V4_EmergentDomainAndAgentApplications"
                   privilegeRing="Pod UID 1000 GPU Engine"
                   swappableGroup="swap_pod_inference_engine">
       <ForbiddenSecret>ServerAtRestVaultKey</ForbiddenSecret>
@@ -544,8 +583,9 @@
     </LeafBlackBox>
 
     <LeafBlackBox nodeIdentifier="P6B_InferenceAlu_vLLM"
-                  displayTitle="P6B: Swappable vLLM / SGLang CUDA Inference Engine (:8080)"
+                  displayTitle="P6B: V4 Swappable vLLM / SGLang CUDA Inference Engine (:8080)"
                   parentCompositeIdentifier="L1_GlassBoxAgentPod"
+                  verticalLayer="V4_EmergentDomainAndAgentApplications"
                   privilegeRing="Pod UID 1000 GPU Engine"
                   swappableGroup="swap_pod_inference_engine">
       <ForbiddenSecret>ServerAtRestVaultKey</ForbiddenSecret>
@@ -556,8 +596,9 @@
     </LeafBlackBox>
 
     <LeafBlackBox nodeIdentifier="P7_WorkspaceSandbox_OpenTerminal"
-                  displayTitle="P7: Open-Terminal Workspace Sandbox (:8001 git, openpyxl, ssh/scp, apt-get/uv)"
+                  displayTitle="P7: V4 Open-Terminal Workspace Sandbox (:8001 git, openpyxl, ssh/scp, apt-get/uv)"
                   parentCompositeIdentifier="L1_GlassBoxAgentPod"
+                  verticalLayer="V4_EmergentDomainAndAgentApplications"
                   privilegeRing="Pod UID 1000 Workspace">
       <ForbiddenSecret>ServerAtRestVaultKey</ForbiddenSecret>
       <ForbiddenSecret>PodServerOnlyIssuerKey</ForbiddenSecret>
@@ -567,8 +608,9 @@
     </LeafBlackBox>
 
     <LeafBlackBox nodeIdentifier="P8_DynamicMcpBus_Mcpo"
-                  displayTitle="P8: Dynamic Private MCP-to-OpenAPI Bus (:8002 mcpo --hot-reload, 0 Edges to P9)"
+                  displayTitle="P8: V4 Dynamic Private MCP-to-OpenAPI Bus (:8002 mcpo --hot-reload, 0 Edges to P9)"
                   parentCompositeIdentifier="L1_GlassBoxAgentPod"
+                  verticalLayer="V4_EmergentDomainAndAgentApplications"
                   privilegeRing="Pod UID 1000 Private MCP Bus">
       <ForbiddenSecret>ServerAtRestVaultKey</ForbiddenSecret>
       <ForbiddenSecret>PodServerOnlyIssuerKey</ForbiddenSecret>
@@ -578,8 +620,9 @@
     </LeafBlackBox>
 
     <LeafBlackBox nodeIdentifier="P9A_WebSearch_Ddgs"
-                  displayTitle="P9A: Disjoint Public Web Grounding (ddgs Zero-Key Search + mcp-server-fetch)"
+                  displayTitle="P9A: V4 Disjoint Public Web Grounding (ddgs Zero-Key Search + mcp-server-fetch)"
                   parentCompositeIdentifier="L1_GlassBoxAgentPod"
+                  verticalLayer="V4_EmergentDomainAndAgentApplications"
                   privilegeRing="Pod UID 1000 Zero-Secret Search"
                   swappableGroup="swap_pod_web_search">
       <ForbiddenSecret>ServerAtRestVaultKey</ForbiddenSecret>
@@ -590,8 +633,9 @@
     </LeafBlackBox>
 
     <LeafBlackBox nodeIdentifier="P9B_WebSearch_Searxng"
-                  displayTitle="P9B: Swappable Alternative SearXNG Public Web Search Engine"
+                  displayTitle="P9B: V4 Swappable Alternative SearXNG Public Web Search Engine"
                   parentCompositeIdentifier="L1_GlassBoxAgentPod"
+                  verticalLayer="V4_EmergentDomainAndAgentApplications"
                   privilegeRing="Pod UID 1000 Zero-Secret Search"
                   swappableGroup="swap_pod_web_search">
       <ForbiddenSecret>ServerAtRestVaultKey</ForbiddenSecret>
@@ -603,176 +647,179 @@
   </LeafBlackBoxes>
 
   <ContractEdges>
-    <!-- Perimeter & Crawler Edges -->
-    <ContractEdge edgeIdentifier="E1_PerimeterToTowerNginx" sourceNode="R1_LegalRuleMlAndOverlayFeed" targetNode="T1_MutualTlsAndHttp451Nginx" asn1ContractType="PerimeterCheckPacket" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
-    <ContractEdge edgeIdentifier="E1_PerimeterToPodNginx" sourceNode="R1_LegalRuleMlAndOverlayFeed" targetNode="P2_PodMutualTlsAndHttp451Nginx" asn1ContractType="PerimeterCheckPacket" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
-    <ContractEdge edgeIdentifier="E1_AdversaryToTowerNginx" sourceNode="EXT_ExcludedCrawler_Anthropic" targetNode="T1_MutualTlsAndHttp451Nginx" asn1ContractType="PerimeterCheckPacket" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="E1_AdversaryToPodNginx" sourceNode="EXT_ExcludedCrawler_Anthropic" targetNode="P2_PodMutualTlsAndHttp451Nginx" asn1ContractType="PerimeterCheckPacket" interactionMode="SYNC_BLOCKING_RPC"/>
+    <!-- V1 Horizontal Perimeter & Crawler Peer Edges -->
+    <ContractEdge edgeIdentifier="E1_PerimeterToTowerNginx" sourceNode="R1_LegalRuleMlAndOverlayFeed" targetNode="T1_MutualTlsAndHttp451Nginx" asn1ContractType="PerimeterCheckPacket" membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <ContractEdge edgeIdentifier="E1_PerimeterToPodNginx" sourceNode="R1_LegalRuleMlAndOverlayFeed" targetNode="P2_PodMutualTlsAndHttp451Nginx" asn1ContractType="PerimeterCheckPacket" membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <ContractEdge edgeIdentifier="E1_AdversaryToTowerNginx" sourceNode="EXT_ExcludedCrawler_Anthropic" targetNode="T1_MutualTlsAndHttp451Nginx" asn1ContractType="PerimeterCheckPacket" membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E1_AdversaryToPodNginx" sourceNode="EXT_ExcludedCrawler_Anthropic" targetNode="P2_PodMutualTlsAndHttp451Nginx" asn1ContractType="PerimeterCheckPacket" membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="SYNC_BLOCKING_RPC"/>
 
-    <!-- Tower Watchdog & Signed Slot Upgrader -->
-    <ContractEdge edgeIdentifier="E2_WatchdogToUpgrader" sourceNode="T0_Layer0ImmutableWatchdog" targetNode="T2_Layer1SignedSlotUpgrader" asn1ContractType="SlotControlSignalPacket" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
-    <ContractEdge edgeIdentifier="E2_SignedGitTagToUpgrader" sourceNode="EXT_Git_Ssh_CloudDrive_Web" targetNode="T2_Layer1SignedSlotUpgrader" asn1ContractType="SlotControlSignalPacket" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <!-- V0 Boot Watchdog & Signed Slot Upgrader -->
+    <ContractEdge edgeIdentifier="E2_WatchdogToUpgrader" sourceNode="T0_Layer0ImmutableWatchdog" targetNode="T2_Layer1SignedSlotUpgrader" asn1ContractType="SlotControlSignalPacket" membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <ContractEdge edgeIdentifier="E2_SignedGitTagToUpgrader" sourceNode="EXT_Git_Ssh_CloudDrive_Web" targetNode="T2_Layer1SignedSlotUpgrader" asn1ContractType="SlotControlSignalPacket" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
 
-    <!-- Standard Mutual TLS Browser -> Cell Tower (:443) & Pod (:8443) (0 Browser WebCrypto or CSR JS!) -->
-    <ContractEdge edgeIdentifier="E2_BrowserMtlsToTowerNginx" sourceNode="EXT_ClientBrowser_MutualTlsUi" targetNode="T1_MutualTlsAndHttp451Nginx" asn1ContractType="SystemHealthAndOperationsTelemetryClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="E6_BrowserMtlsSessionToPodNginx" sourceNode="EXT_ClientBrowser_MutualTlsUi" targetNode="P2_PodMutualTlsAndHttp451Nginx" asn1ContractType="GlassBoxAgentRpcPacketClosed" interactionMode="SYNC_BLOCKING_RPC"/>
+    <!-- V5 Client Browser <-> V1 Mutual TLS Edge Proxies -->
+    <ContractEdge edgeIdentifier="E2_BrowserMtlsToTowerNginx" sourceNode="EXT_ClientBrowser_MutualTlsUi" targetNode="T1_MutualTlsAndHttp451Nginx" asn1ContractType="SystemHealthAndOperationsTelemetryClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E6_BrowserMtlsSessionToPodNginx" sourceNode="EXT_ClientBrowser_MutualTlsUi" targetNode="P2_PodMutualTlsAndHttp451Nginx" asn1ContractType="GlassBoxAgentRpcPacketClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
 
-    <!-- Server-Side Encrypted Vault Daemon (V1) Scoped Socket Releases & Sealed Replication -->
-    <ContractEdge edgeIdentifier="T4A_To_V1_VaultReleaseCommand" sourceNode="T4A_OperationalKernel_BEAM" targetNode="V1_EncryptedSecretVaultDaemon" asn1ContractType="VaultReleaseCommandPacket" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="T4B_To_V1_VaultReleaseCommand" sourceNode="T4B_OperationalKernel_Python" targetNode="V1_EncryptedSecretVaultDaemon" asn1ContractType="VaultReleaseCommandPacket" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="E5a_VaultToTowerLeaseBroker" sourceNode="V1_EncryptedSecretVaultDaemon" targetNode="T3_ComputeLeaseBroker_RamOnly" asn1ContractType="ComputeLeaseProvisionPacket" interactionMode="SYNC_BLOCKING_RPC">
+    <!-- V1 Encrypted Vault & Constrained Pod Leaf PKI Vertical & Horizontal Edges -->
+    <ContractEdge edgeIdentifier="T4A_To_V1_VaultReleaseCommand" sourceNode="T4A_OperationalKernel_BEAM" targetNode="V1_EncryptedSecretVaultDaemon" asn1ContractType="VaultReleaseCommandPacket" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="T4B_To_V1_VaultReleaseCommand" sourceNode="T4B_OperationalKernel_Python" targetNode="V1_EncryptedSecretVaultDaemon" asn1ContractType="VaultReleaseCommandPacket" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E5a_VaultToTowerLeaseBroker" sourceNode="V1_EncryptedSecretVaultDaemon" targetNode="T3_ComputeLeaseBroker_RamOnly" asn1ContractType="ComputeLeaseProvisionPacket" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC">
       <OriginInjectedSecret>MasterRunpodApiKey</OriginInjectedSecret>
     </ContractEdge>
-    <ContractEdge edgeIdentifier="E5a_TowerLeaseBrokerToCloudApi" sourceNode="T3_ComputeLeaseBroker_RamOnly" targetNode="EXT_RunpodCloudApi" asn1ContractType="ComputeLeaseProvisionPacket" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="E6_VaultHydratePodSecretBrokerOverMtls" sourceNode="V1_EncryptedSecretVaultDaemon" targetNode="P3_DirectMtlsWorkloadSecretBroker" asn1ContractType="DirectMtlsWorkloadHydrationClosed" interactionMode="SYNC_BLOCKING_RPC">
+    <ContractEdge edgeIdentifier="E5a_TowerLeaseBrokerToCloudApi" sourceNode="T3_ComputeLeaseBroker_RamOnly" targetNode="EXT_RunpodCloudApi" asn1ContractType="ComputeLeaseProvisionPacket" membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E6_VaultHydratePodSecretBrokerOverMtls" sourceNode="V1_EncryptedSecretVaultDaemon" targetNode="P3_DirectMtlsWorkloadSecretBroker" asn1ContractType="DirectMtlsWorkloadHydrationClosed" membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="SYNC_BLOCKING_RPC">
       <OriginInjectedSecret>WorkloadRuntimeSecrets</OriginInjectedSecret>
       <OriginInjectedSecret>RcloneEncryptedArchiveToken</OriginInjectedSecret>
     </ContractEdge>
-    <ContractEdge edgeIdentifier="V1_To_T5_SealedVaultEnvelope" sourceNode="V1_EncryptedSecretVaultDaemon" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="VaultSealedSecretEnvelopeClosed" interactionMode="ASYNC_MESSAGE_OR_POLL" ciphertextWrappedUnderKey="ServerAtRestVaultKey"/>
+    <ContractEdge edgeIdentifier="V1_To_T5_SealedVaultEnvelope" sourceNode="V1_EncryptedSecretVaultDaemon" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="VaultSealedSecretEnvelopeClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="ASYNC_MESSAGE_OR_POLL" ciphertextWrappedUnderKey="ServerAtRestVaultKey"/>
 
-    <!-- Server-Side Constrained Pod Leaf PKI Daemon (V2: step-ca/openssl pathlen:0 EKU=serverAuth; 0 Browser CSR JS!) -->
-    <ContractEdge edgeIdentifier="E6_PodCsrToConstrainedPkiV2" sourceNode="P1_PodCsrAndRamTlsKeygen" targetNode="V2_ConstrainedPodLeafPkiDaemon" asn1ContractType="PodPublicPkcs10CsrPacket" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
-    <ContractEdge edgeIdentifier="E6_ConstrainedPkiV2VerifyActiveLeaseIp" sourceNode="V2_ConstrainedPodLeafPkiDaemon" targetNode="T3_ComputeLeaseBroker_RamOnly" asn1ContractType="PodCsrLeaseIpCheckPacket" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="E6_ConstrainedPkiV2SignedLeafToPodP1" sourceNode="V2_ConstrainedPodLeafPkiDaemon" targetNode="P1_PodCsrAndRamTlsKeygen" asn1ContractType="SignedCaFalseServerAuthLeafPacket" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
-    <ContractEdge edgeIdentifier="E6_PodP1BindLeafToNginxP2" sourceNode="P1_PodCsrAndRamTlsKeygen" targetNode="P2_PodMutualTlsAndHttp451Nginx" asn1ContractType="SignedCaFalseServerAuthLeafPacket" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <ContractEdge edgeIdentifier="E6_PodCsrToConstrainedPkiV2" sourceNode="P1_PodCsrAndRamTlsKeygen" targetNode="V2_ConstrainedPodLeafPkiDaemon" asn1ContractType="PodPublicPkcs10CsrPacket" membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <ContractEdge edgeIdentifier="E6_ConstrainedPkiV2VerifyActiveLeaseIp" sourceNode="V2_ConstrainedPodLeafPkiDaemon" targetNode="T3_ComputeLeaseBroker_RamOnly" asn1ContractType="PodCsrLeaseIpCheckPacket" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E6_ConstrainedPkiV2SignedLeafToPodP1" sourceNode="V2_ConstrainedPodLeafPkiDaemon" targetNode="P1_PodCsrAndRamTlsKeygen" asn1ContractType="SignedCaFalseServerAuthLeafPacket" membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <ContractEdge edgeIdentifier="E6_PodP1BindLeafToNginxP2" sourceNode="P1_PodCsrAndRamTlsKeygen" targetNode="P2_PodMutualTlsAndHttp451Nginx" asn1ContractType="SignedCaFalseServerAuthLeafPacket" membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
 
-    <!-- Cloud Container Launch (<128 bits) & Single-Pod Lease Release (<128 bits) -->
-    <ContractEdge edgeIdentifier="E5b_CloudLaunchToPodLeaseMonitor" sourceNode="EXT_RunpodCloudApi" targetNode="P4_ZeroPrivLeaseMonitorAndExitSync" asn1ContractType="PodContainerLaunchPacketClosed" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
-    <ContractEdge edgeIdentifier="E5c_PodLeaseReleaseWebhookToTower" sourceNode="P4_ZeroPrivLeaseMonitorAndExitSync" targetNode="T3_ComputeLeaseBroker_RamOnly" asn1ContractType="SinglePodLeaseReleaseWebhookClosed" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <!-- V4 Cloud Container Launch & Single-Pod Lease Release -->
+    <ContractEdge edgeIdentifier="E5b_CloudLaunchToPodLeaseMonitor" sourceNode="EXT_RunpodCloudApi" targetNode="P4_ZeroPrivLeaseMonitorAndExitSync" asn1ContractType="PodContainerLaunchPacketClosed" membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <ContractEdge edgeIdentifier="E5c_PodLeaseReleaseWebhookToTower" sourceNode="P4_ZeroPrivLeaseMonitorAndExitSync" targetNode="T3_ComputeLeaseBroker_RamOnly" asn1ContractType="SinglePodLeaseReleaseWebhookClosed" membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
 
-    <!-- Pod Internal & External Endpoints -->
-    <ContractEdge edgeIdentifier="P7_TerminalToSecretBrokerProxy" sourceNode="P7_WorkspaceSandbox_OpenTerminal" targetNode="P3_DirectMtlsWorkloadSecretBroker" asn1ContractType="GlassBoxAgentRpcPacketClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="P8_PrivateMcpToSecretBrokerProxy" sourceNode="P8_DynamicMcpBus_Mcpo" targetNode="P3_DirectMtlsWorkloadSecretBroker" asn1ContractType="GlassBoxAgentRpcPacketClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="P4_ExitSyncSignalToSecretBroker" sourceNode="P4_ZeroPrivLeaseMonitorAndExitSync" targetNode="P3_DirectMtlsWorkloadSecretBroker" asn1ContractType="SlotControlSignalPacket" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
-    <ContractEdge edgeIdentifier="P3_HostPinnedOutboundGitSshApi" sourceNode="P3_DirectMtlsWorkloadSecretBroker" targetNode="EXT_Git_Ssh_CloudDrive_Web" asn1ContractType="DirectMtlsWorkloadHydrationClosed" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
-    <ContractEdge edgeIdentifier="P4_PostQuantumEncryptedExitArchive" sourceNode="P4_ZeroPrivLeaseMonitorAndExitSync" targetNode="EXT_Git_Ssh_CloudDrive_Web" asn1ContractType="PostQuantumAgeBackupEnvelope" interactionMode="ASYNC_MESSAGE_OR_POLL" ciphertextWrappedUnderKey="OfflineAgePqPrivateKey"/>
-    <ContractEdge edgeIdentifier="P7_UnauthenticatedPackageFetch" sourceNode="P7_WorkspaceSandbox_OpenTerminal" targetNode="EXT_Git_Ssh_CloudDrive_Web" asn1ContractType="GlassBoxAgentRpcPacketClosed" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
-    <ContractEdge edgeIdentifier="S3_PostQuantumNightlySqlBackup" sourceNode="S3_PostQuantumAgeBackupDiode" targetNode="EXT_Git_Ssh_CloudDrive_Web" asn1ContractType="PostQuantumAgeBackupEnvelope" interactionMode="ASYNC_MESSAGE_OR_POLL" ciphertextWrappedUnderKey="OfflineAgePqPrivateKey"/>
-    <ContractEdge edgeIdentifier="E7_TowerToPeerHlcOut" sourceNode="T6_DualTowerHlcSyncEngine" targetNode="EXT_PeerCellTower" asn1ContractType="DualTowerHlcReplicationFrameClosed" interactionMode="ASYNC_MESSAGE_OR_POLL" ciphertextWrappedUnderKey="ServerAtRestVaultKey"/>
-    <ContractEdge edgeIdentifier="E7_PeerToTowerHlcIn" sourceNode="EXT_PeerCellTower" targetNode="T6_DualTowerHlcSyncEngine" asn1ContractType="DualTowerHlcReplicationFrameClosed" interactionMode="ASYNC_MESSAGE_OR_POLL" ciphertextWrappedUnderKey="ServerAtRestVaultKey"/>
+    <!-- Pod V4 <-> V1 Secret Broker & External Endpoints -->
+    <ContractEdge edgeIdentifier="P7_TerminalToSecretBrokerProxy" sourceNode="P7_WorkspaceSandbox_OpenTerminal" targetNode="P3_DirectMtlsWorkloadSecretBroker" asn1ContractType="GlassBoxAgentRpcPacketClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="P8_PrivateMcpToSecretBrokerProxy" sourceNode="P8_DynamicMcpBus_Mcpo" targetNode="P3_DirectMtlsWorkloadSecretBroker" asn1ContractType="GlassBoxAgentRpcPacketClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="P4_ExitSyncSignalToSecretBroker" sourceNode="P4_ZeroPrivLeaseMonitorAndExitSync" targetNode="P3_DirectMtlsWorkloadSecretBroker" asn1ContractType="SlotControlSignalPacket" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <ContractEdge edgeIdentifier="P3_HostPinnedOutboundGitSshApi" sourceNode="P3_DirectMtlsWorkloadSecretBroker" targetNode="EXT_Git_Ssh_CloudDrive_Web" asn1ContractType="DirectMtlsWorkloadHydrationClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <ContractEdge edgeIdentifier="P4_PostQuantumEncryptedExitArchive" sourceNode="P4_ZeroPrivLeaseMonitorAndExitSync" targetNode="EXT_Git_Ssh_CloudDrive_Web" asn1ContractType="PostQuantumAgeBackupEnvelope" membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="ASYNC_MESSAGE_OR_POLL" ciphertextWrappedUnderKey="OfflineAgePqPrivateKey"/>
+    <ContractEdge edgeIdentifier="P7_UnauthenticatedPackageFetch" sourceNode="P7_WorkspaceSandbox_OpenTerminal" targetNode="EXT_Git_Ssh_CloudDrive_Web" asn1ContractType="GlassBoxAgentRpcPacketClosed" membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <ContractEdge edgeIdentifier="S3_PostQuantumNightlySqlBackup" sourceNode="S3_PostQuantumAgeBackupDiode" targetNode="EXT_Git_Ssh_CloudDrive_Web" asn1ContractType="PostQuantumAgeBackupEnvelope" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="ASYNC_MESSAGE_OR_POLL" ciphertextWrappedUnderKey="OfflineAgePqPrivateKey"/>
+    <ContractEdge edgeIdentifier="E7_TowerToPeerHlcOut" sourceNode="T6_DualTowerHlcSyncEngine" targetNode="EXT_PeerCellTower" asn1ContractType="DualTowerHlcReplicationFrameClosed" membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="ASYNC_MESSAGE_OR_POLL" ciphertextWrappedUnderKey="ServerAtRestVaultKey"/>
+    <ContractEdge edgeIdentifier="E7_PeerToTowerHlcIn" sourceNode="EXT_PeerCellTower" targetNode="T6_DualTowerHlcSyncEngine" asn1ContractType="DualTowerHlcReplicationFrameClosed" membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="ASYNC_MESSAGE_OR_POLL" ciphertextWrappedUnderKey="ServerAtRestVaultKey"/>
 
-    <!-- Symmetric Operational Kernel Wiring: Slot A (Elixir + Phoenix LiveView + Bandit) & Slot B (Python FastAPI) — 0 Direct SQL Edges! -->
-    <ContractEdge edgeIdentifier="T1_To_T4A_HealthTelemetry" sourceNode="T1_MutualTlsAndHttp451Nginx" targetNode="T4A_OperationalKernel_BEAM" asn1ContractType="SystemHealthAndOperationsTelemetryClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="T1_To_T4B_HealthTelemetry" sourceNode="T1_MutualTlsAndHttp451Nginx" targetNode="T4B_OperationalKernel_Python" asn1ContractType="SystemHealthAndOperationsTelemetryClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="T2_To_T4A_SlotControl" sourceNode="T2_Layer1SignedSlotUpgrader" targetNode="T4A_OperationalKernel_BEAM" asn1ContractType="SlotControlSignalPacket" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
-    <ContractEdge edgeIdentifier="T2_To_T4B_SlotControl" sourceNode="T2_Layer1SignedSlotUpgrader" targetNode="T4B_OperationalKernel_Python" asn1ContractType="SlotControlSignalPacket" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
-    <ContractEdge edgeIdentifier="T3_To_T4A_ScalarLeaseTelemetry" sourceNode="T3_ComputeLeaseBroker_RamOnly" targetNode="T4A_OperationalKernel_BEAM" asn1ContractType="ComputeLeaseScalarTelemetryClosed" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
-    <ContractEdge edgeIdentifier="T3_To_T4B_ScalarLeaseTelemetry" sourceNode="T3_ComputeLeaseBroker_RamOnly" targetNode="T4B_OperationalKernel_Python" asn1ContractType="ComputeLeaseScalarTelemetryClosed" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
-    <ContractEdge edgeIdentifier="T3_To_T4A_EmergencyWindDownReport" sourceNode="T3_ComputeLeaseBroker_RamOnly" targetNode="T4A_OperationalKernel_BEAM" asn1ContractType="EmergencyPodWindDownReportClosed" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
-    <ContractEdge edgeIdentifier="T3_To_T4B_EmergencyWindDownReport" sourceNode="T3_ComputeLeaseBroker_RamOnly" targetNode="T4B_OperationalKernel_Python" asn1ContractType="EmergencyPodWindDownReportClosed" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
-    <ContractEdge edgeIdentifier="T4A_To_T5_DataBroker" sourceNode="T4A_OperationalKernel_BEAM" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="ClosedDomainRecordV2" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="T4B_To_T5_DataBroker" sourceNode="T4B_OperationalKernel_Python" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="ClosedDomainRecordV2" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="T4A_To_T5_SystemConfiguration" sourceNode="T4A_OperationalKernel_BEAM" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="WorkspaceSystemConfigurationClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="T4B_To_T5_SystemConfiguration" sourceNode="T4B_OperationalKernel_Python" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="WorkspaceSystemConfigurationClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="T4A_To_T5_LoadingParameters" sourceNode="T4A_OperationalKernel_BEAM" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="ExtendedPodLoadingParametersClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="T4B_To_T5_LoadingParameters" sourceNode="T4B_OperationalKernel_Python" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="ExtendedPodLoadingParametersClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="T4A_To_T5_NeutralArtifactDescriptorPort" sourceNode="T4A_OperationalKernel_BEAM" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="ExportedArtifactDescriptorClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="T4B_To_T5_NeutralArtifactDescriptorPort" sourceNode="T4B_OperationalKernel_Python" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="ExportedArtifactDescriptorClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="T4A_To_T6_HlcSync" sourceNode="T4A_OperationalKernel_BEAM" targetNode="T6_DualTowerHlcSyncEngine" asn1ContractType="DualTowerHlcReplicationFrameClosed" interactionMode="ASYNC_MESSAGE_OR_POLL" ciphertextWrappedUnderKey="ServerAtRestVaultKey"/>
-    <ContractEdge edgeIdentifier="T4B_To_T6_HlcSync" sourceNode="T4B_OperationalKernel_Python" targetNode="T6_DualTowerHlcSyncEngine" asn1ContractType="DualTowerHlcReplicationFrameClosed" interactionMode="ASYNC_MESSAGE_OR_POLL" ciphertextWrappedUnderKey="ServerAtRestVaultKey"/>
-    <ContractEdge edgeIdentifier="T6_To_T5_ConflictReview" sourceNode="T6_DualTowerHlcSyncEngine" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="SynchronizationConflictReviewEntryClosed" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <!-- V5 Operational UI Kernels (Slot A Elixir/Phoenix & Slot B Python) Vertical SAPs to V1, V2, V4 & Horizontal Peer Wiring to V5 Timezone T7 -->
+    <ContractEdge edgeIdentifier="T1_To_T4A_HealthTelemetry" sourceNode="T1_MutualTlsAndHttp451Nginx" targetNode="T4A_OperationalKernel_BEAM" asn1ContractType="SystemHealthAndOperationsTelemetryClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="T1_To_T4B_HealthTelemetry" sourceNode="T1_MutualTlsAndHttp451Nginx" targetNode="T4B_OperationalKernel_Python" asn1ContractType="SystemHealthAndOperationsTelemetryClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="T2_To_T4A_SlotControl" sourceNode="T2_Layer1SignedSlotUpgrader" targetNode="T4A_OperationalKernel_BEAM" asn1ContractType="SlotControlSignalPacket" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <ContractEdge edgeIdentifier="T2_To_T4B_SlotControl" sourceNode="T2_Layer1SignedSlotUpgrader" targetNode="T4B_OperationalKernel_Python" asn1ContractType="SlotControlSignalPacket" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <ContractEdge edgeIdentifier="T3_To_T4A_ScalarLeaseTelemetry" sourceNode="T3_ComputeLeaseBroker_RamOnly" targetNode="T4A_OperationalKernel_BEAM" asn1ContractType="ComputeLeaseScalarTelemetryClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <ContractEdge edgeIdentifier="T3_To_T4B_ScalarLeaseTelemetry" sourceNode="T3_ComputeLeaseBroker_RamOnly" targetNode="T4B_OperationalKernel_Python" asn1ContractType="ComputeLeaseScalarTelemetryClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <ContractEdge edgeIdentifier="T3_To_T4A_EmergencyWindDownReport" sourceNode="T3_ComputeLeaseBroker_RamOnly" targetNode="T4A_OperationalKernel_BEAM" asn1ContractType="EmergencyPodWindDownReportClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <ContractEdge edgeIdentifier="T3_To_T4B_EmergencyWindDownReport" sourceNode="T3_ComputeLeaseBroker_RamOnly" targetNode="T4B_OperationalKernel_Python" asn1ContractType="EmergencyPodWindDownReportClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <ContractEdge edgeIdentifier="T4A_To_T5_UniversalEntities" sourceNode="T4A_OperationalKernel_BEAM" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="UniversalEntityNodeClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="T4B_To_T5_UniversalEntities" sourceNode="T4B_OperationalKernel_Python" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="UniversalEntityNodeClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="T4A_To_T5_SystemConfiguration" sourceNode="T4A_OperationalKernel_BEAM" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="WorkspaceSystemConfigurationClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="T4B_To_T5_SystemConfiguration" sourceNode="T4B_OperationalKernel_Python" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="WorkspaceSystemConfigurationClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="T4A_To_T5_LoadingParameters" sourceNode="T4A_OperationalKernel_BEAM" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="ExtendedPodLoadingParametersClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="T4B_To_T5_LoadingParameters" sourceNode="T4B_OperationalKernel_Python" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="ExtendedPodLoadingParametersClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="T4A_To_T5_NeutralArtifactDescriptorPort" sourceNode="T4A_OperationalKernel_BEAM" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="ExportedArtifactDescriptorClosedVersion1" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="T4B_To_T5_NeutralArtifactDescriptorPort" sourceNode="T4B_OperationalKernel_Python" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="ExportedArtifactDescriptorClosedVersion1" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="T4A_To_T6_HlcSync" sourceNode="T4A_OperationalKernel_BEAM" targetNode="T6_DualTowerHlcSyncEngine" asn1ContractType="DualTowerHlcReplicationFrameClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="ASYNC_MESSAGE_OR_POLL" ciphertextWrappedUnderKey="ServerAtRestVaultKey"/>
+    <ContractEdge edgeIdentifier="T4B_To_T6_HlcSync" sourceNode="T4B_OperationalKernel_Python" targetNode="T6_DualTowerHlcSyncEngine" asn1ContractType="DualTowerHlcReplicationFrameClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="ASYNC_MESSAGE_OR_POLL" ciphertextWrappedUnderKey="ServerAtRestVaultKey"/>
+    <ContractEdge edgeIdentifier="T6_To_T5_ConflictReview" sourceNode="T6_DualTowerHlcSyncEngine" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="SynchronizationConflictReviewEntryClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
 
-    <!-- Pure-UTC Time & Timezone Boundary Translation Wiring (T7 Timezone Table + T8 Pure-UTC [start, end] Timeline Index) -->
-    <ContractEdge edgeIdentifier="T4A_To_T7_OperatorZone" sourceNode="T4A_OperationalKernel_BEAM" targetNode="T7_TimeZoneTranslationAuthority" asn1ContractType="OperatorTimeZonePreferenceClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="T4B_To_T7_OperatorZone" sourceNode="T4B_OperationalKernel_Python" targetNode="T7_TimeZoneTranslationAuthority" asn1ContractType="OperatorTimeZonePreferenceClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="T4A_To_T7_ZoneRules" sourceNode="T4A_OperationalKernel_BEAM" targetNode="T7_TimeZoneTranslationAuthority" asn1ContractType="TimeZoneTransitionRuleClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="T4B_To_T7_ZoneRules" sourceNode="T4B_OperationalKernel_Python" targetNode="T7_TimeZoneTranslationAuthority" asn1ContractType="TimeZoneTransitionRuleClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="T7_To_T8_OperatorZoneFeed" sourceNode="T7_TimeZoneTranslationAuthority" targetNode="T8_PureUtcTimelineIndex" asn1ContractType="OperatorTimeZonePreferenceClosed" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
-    <ContractEdge edgeIdentifier="T4A_To_T8_UtcWindowQuery" sourceNode="T4A_OperationalKernel_BEAM" targetNode="T8_PureUtcTimelineIndex" asn1ContractType="UtcTimeWindowQueryClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="T4B_To_T8_UtcWindowQuery" sourceNode="T4B_OperationalKernel_Python" targetNode="T8_PureUtcTimelineIndex" asn1ContractType="UtcTimeWindowQueryClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="T4A_To_T8_UtcTimelineEvent" sourceNode="T4A_OperationalKernel_BEAM" targetNode="T8_PureUtcTimelineIndex" asn1ContractType="TimelineEventClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="T4B_To_T8_UtcTimelineEvent" sourceNode="T4B_OperationalKernel_Python" targetNode="T8_PureUtcTimelineIndex" asn1ContractType="TimelineEventClosed" interactionMode="SYNC_BLOCKING_RPC"/>
+    <!-- V5 Presentation Timezone (T7 — 0 Bleed Into V0..V3!) & V5 -> V2 Universal UTC Timeline Queries (T8) -->
+    <ContractEdge edgeIdentifier="T4A_To_T7_OperatorZone" sourceNode="T4A_OperationalKernel_BEAM" targetNode="T7_TimeZoneTranslationAuthority" asn1ContractType="OperatorTimeZonePreferenceClosed" membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="T4B_To_T7_OperatorZone" sourceNode="T4B_OperationalKernel_Python" targetNode="T7_TimeZoneTranslationAuthority" asn1ContractType="OperatorTimeZonePreferenceClosed" membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="T4A_To_T7_ZoneRules" sourceNode="T4A_OperationalKernel_BEAM" targetNode="T7_TimeZoneTranslationAuthority" asn1ContractType="TimeZoneTransitionRuleClosed" membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="T4B_To_T7_ZoneRules" sourceNode="T4B_OperationalKernel_Python" targetNode="T7_TimeZoneTranslationAuthority" asn1ContractType="TimeZoneTransitionRuleClosed" membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="T4A_To_T8_UtcWindowQuery" sourceNode="T4A_OperationalKernel_BEAM" targetNode="T8_PureUtcTimelineIndex" asn1ContractType="UniversalUtcWindowQueryClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="T4B_To_T8_UtcWindowQuery" sourceNode="T4B_OperationalKernel_Python" targetNode="T8_PureUtcTimelineIndex" asn1ContractType="UniversalUtcWindowQueryClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="T4A_To_T8_TimelineMatches" sourceNode="T4A_OperationalKernel_BEAM" targetNode="T8_PureUtcTimelineIndex" asn1ContractType="UniversalTimelineMatchProjectionClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="T4B_To_T8_TimelineMatches" sourceNode="T4B_OperationalKernel_Python" targetNode="T8_PureUtcTimelineIndex" asn1ContractType="UniversalTimelineMatchProjectionClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="T5_To_T8_UniversalUtcAttachmentSync" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="T8_PureUtcTimelineIndex" asn1ContractType="UniversalUtcTemporalAttachmentClosed" membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="SYNC_BLOCKING_RPC"/>
 
-    <!-- Symmetric External Socket-Isolated Storage Wiring (T5 & T6 -> S1A PostgreSQL 19 / S1B C-C++ SQLite 3 WAL / S1C IBM DB2; 0 C NIFs!) -->
-    <ContractEdge edgeIdentifier="T5_To_S1A_StorageSocketReq" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="S1A_StorageSocketDaemon_PostgreSQL19" asn1ContractType="StorageSocketRpcRequestClosed" interactionMode="SYNC_BLOCKING_RPC" ciphertextWrappedUnderKey="ServerAtRestVaultKey"/>
-    <ContractEdge edgeIdentifier="T5_To_S1B_StorageSocketReq" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="S1B_StorageSocketDaemon_SQLite3Wal" asn1ContractType="StorageSocketRpcRequestClosed" interactionMode="SYNC_BLOCKING_RPC" ciphertextWrappedUnderKey="ServerAtRestVaultKey"/>
-    <ContractEdge edgeIdentifier="T5_To_S1C_StorageSocketReq" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="S1C_StorageSocketDaemon_IbmDb2" asn1ContractType="StorageSocketRpcRequestClosed" interactionMode="SYNC_BLOCKING_RPC" ciphertextWrappedUnderKey="ServerAtRestVaultKey"/>
-    <ContractEdge edgeIdentifier="T5_To_S1A_StorageSocketResp" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="S1A_StorageSocketDaemon_PostgreSQL19" asn1ContractType="StorageSocketRpcResponseClosed" interactionMode="SYNC_BLOCKING_RPC" ciphertextWrappedUnderKey="ServerAtRestVaultKey"/>
-    <ContractEdge edgeIdentifier="T5_To_S1B_StorageSocketResp" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="S1B_StorageSocketDaemon_SQLite3Wal" asn1ContractType="StorageSocketRpcResponseClosed" interactionMode="SYNC_BLOCKING_RPC" ciphertextWrappedUnderKey="ServerAtRestVaultKey"/>
-    <ContractEdge edgeIdentifier="T5_To_S1C_StorageSocketResp" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="S1C_StorageSocketDaemon_IbmDb2" asn1ContractType="StorageSocketRpcResponseClosed" interactionMode="SYNC_BLOCKING_RPC" ciphertextWrappedUnderKey="ServerAtRestVaultKey"/>
-    <ContractEdge edgeIdentifier="T6_To_S1A_HlcReplication" sourceNode="T6_DualTowerHlcSyncEngine" targetNode="S1A_StorageSocketDaemon_PostgreSQL19" asn1ContractType="DualTowerHlcReplicationFrameClosed" interactionMode="SYNC_BLOCKING_RPC" ciphertextWrappedUnderKey="ServerAtRestVaultKey"/>
-    <ContractEdge edgeIdentifier="T6_To_S1B_HlcReplication" sourceNode="T6_DualTowerHlcSyncEngine" targetNode="S1B_StorageSocketDaemon_SQLite3Wal" asn1ContractType="DualTowerHlcReplicationFrameClosed" interactionMode="SYNC_BLOCKING_RPC" ciphertextWrappedUnderKey="ServerAtRestVaultKey"/>
-    <ContractEdge edgeIdentifier="T6_To_S1C_HlcReplication" sourceNode="T6_DualTowerHlcSyncEngine" targetNode="S1C_StorageSocketDaemon_IbmDb2" asn1ContractType="DualTowerHlcReplicationFrameClosed" interactionMode="SYNC_BLOCKING_RPC" ciphertextWrappedUnderKey="ServerAtRestVaultKey"/>
-    <ContractEdge edgeIdentifier="S1A_To_S3_BackupDiode" sourceNode="S1A_StorageSocketDaemon_PostgreSQL19" targetNode="S3_PostQuantumAgeBackupDiode" asn1ContractType="PostQuantumAgeBackupEnvelope" interactionMode="ASYNC_MESSAGE_OR_POLL" ciphertextWrappedUnderKey="OfflineAgePqPrivateKey"/>
-    <ContractEdge edgeIdentifier="S1B_To_S3_BackupDiode" sourceNode="S1B_StorageSocketDaemon_SQLite3Wal" targetNode="S3_PostQuantumAgeBackupDiode" asn1ContractType="PostQuantumAgeBackupEnvelope" interactionMode="ASYNC_MESSAGE_OR_POLL" ciphertextWrappedUnderKey="OfflineAgePqPrivateKey"/>
-    <ContractEdge edgeIdentifier="S1C_To_S3_BackupDiode" sourceNode="S1C_StorageSocketDaemon_IbmDb2" targetNode="S3_PostQuantumAgeBackupDiode" asn1ContractType="PostQuantumAgeBackupEnvelope" interactionMode="ASYNC_MESSAGE_OR_POLL" ciphertextWrappedUnderKey="OfflineAgePqPrivateKey"/>
+    <!-- V2 Universal Waist (T5) <-> V1 Schema-Blind Byte-Cell Storage Sockets (S1A PostgreSQL 19 / S1B C-C++ SQLite 3 / S1C IBM DB2; 0 C NIFs!) -->
+    <ContractEdge edgeIdentifier="T5_To_S1A_StorageSocketReq" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="S1A_StorageSocketDaemon_PostgreSQL19" asn1ContractType="StorageSocketRpcRequestClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC" ciphertextWrappedUnderKey="ServerAtRestVaultKey"/>
+    <ContractEdge edgeIdentifier="T5_To_S1B_StorageSocketReq" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="S1B_StorageSocketDaemon_SQLite3Wal" asn1ContractType="StorageSocketRpcRequestClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC" ciphertextWrappedUnderKey="ServerAtRestVaultKey"/>
+    <ContractEdge edgeIdentifier="T5_To_S1C_StorageSocketReq" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="S1C_StorageSocketDaemon_IbmDb2" asn1ContractType="StorageSocketRpcRequestClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC" ciphertextWrappedUnderKey="ServerAtRestVaultKey"/>
+    <ContractEdge edgeIdentifier="T5_To_S1A_StorageSocketResp" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="S1A_StorageSocketDaemon_PostgreSQL19" asn1ContractType="StorageSocketRpcResponseClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC" ciphertextWrappedUnderKey="ServerAtRestVaultKey"/>
+    <ContractEdge edgeIdentifier="T5_To_S1B_StorageSocketResp" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="S1B_StorageSocketDaemon_SQLite3Wal" asn1ContractType="StorageSocketRpcResponseClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC" ciphertextWrappedUnderKey="ServerAtRestVaultKey"/>
+    <ContractEdge edgeIdentifier="T5_To_S1C_StorageSocketResp" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="S1C_StorageSocketDaemon_IbmDb2" asn1ContractType="StorageSocketRpcResponseClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC" ciphertextWrappedUnderKey="ServerAtRestVaultKey"/>
+    <ContractEdge edgeIdentifier="T6_To_S1A_HlcReplication" sourceNode="T6_DualTowerHlcSyncEngine" targetNode="S1A_StorageSocketDaemon_PostgreSQL19" asn1ContractType="DualTowerHlcReplicationFrameClosed" membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="SYNC_BLOCKING_RPC" ciphertextWrappedUnderKey="ServerAtRestVaultKey"/>
+    <ContractEdge edgeIdentifier="T6_To_S1B_HlcReplication" sourceNode="T6_DualTowerHlcSyncEngine" targetNode="S1B_StorageSocketDaemon_SQLite3Wal" asn1ContractType="DualTowerHlcReplicationFrameClosed" membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="SYNC_BLOCKING_RPC" ciphertextWrappedUnderKey="ServerAtRestVaultKey"/>
+    <ContractEdge edgeIdentifier="T6_To_S1C_HlcReplication" sourceNode="T6_DualTowerHlcSyncEngine" targetNode="S1C_StorageSocketDaemon_IbmDb2" asn1ContractType="DualTowerHlcReplicationFrameClosed" membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="SYNC_BLOCKING_RPC" ciphertextWrappedUnderKey="ServerAtRestVaultKey"/>
+    <ContractEdge edgeIdentifier="S1A_To_S3_BackupDiode" sourceNode="S1A_StorageSocketDaemon_PostgreSQL19" targetNode="S3_PostQuantumAgeBackupDiode" asn1ContractType="PostQuantumAgeBackupEnvelope" membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="ASYNC_MESSAGE_OR_POLL" ciphertextWrappedUnderKey="OfflineAgePqPrivateKey"/>
+    <ContractEdge edgeIdentifier="S1B_To_S3_BackupDiode" sourceNode="S1B_StorageSocketDaemon_SQLite3Wal" targetNode="S3_PostQuantumAgeBackupDiode" asn1ContractType="PostQuantumAgeBackupEnvelope" membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="ASYNC_MESSAGE_OR_POLL" ciphertextWrappedUnderKey="OfflineAgePqPrivateKey"/>
+    <ContractEdge edgeIdentifier="S1C_To_S3_BackupDiode" sourceNode="S1C_StorageSocketDaemon_IbmDb2" targetNode="S3_PostQuantumAgeBackupDiode" asn1ContractType="PostQuantumAgeBackupEnvelope" membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="ASYNC_MESSAGE_OR_POLL" ciphertextWrappedUnderKey="OfflineAgePqPrivateKey"/>
 
-    <!-- Template & Dormant Fallback Cartridges (K1, K2, K3) -->
-    <ContractEdge edgeIdentifier="E4_DataBrokerToTier1PluginV1" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K1_Tier1DeclarativePlugin_V1" asn1ContractType="GroceryItemClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="E4_DataBrokerToTier2PluginV2" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K2_Tier2PolyglotSocketPlugin_V2" asn1ContractType="ClosedDomainRecordV2" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="E4_DataBrokerToDormantVault" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K3_DormantCollectionVaultViewer" asn1ContractType="ClosedDomainRecordV2" interactionMode="SYNC_BLOCKING_RPC"/>
+    <!-- V4 Template & Dormant Fallback Cartridges (K1, K2, K3) Over V2 Universal Waist -->
+    <ContractEdge edgeIdentifier="E4_DataBrokerToTier1PluginV1" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K1_Tier1DeclarativePlugin_V1" asn1ContractType="GroceryItemClosedVersion1" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E4_DataBrokerToTier2PluginV2" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K2_Tier2PolyglotSocketPlugin_V2" asn1ContractType="ClosedDomainRecordV2" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E4_DataBrokerToDormantVault" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="K3_DormantCollectionVaultViewer" asn1ContractType="ClosedDomainRecordV2" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
 
-    <!-- Cartridge G1: Milner Bigraph Entities, Sub-Entities, Membrane Ports & Bitemporal UTC State Slices -->
-    <ContractEdge edgeIdentifier="E4_BrokerToG1_EntityNodes" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G1_HierarchicalEntitiesAndTemporalStates" asn1ContractType="EntityNodeClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="E4_BrokerToG1_MembranePorts" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G1_HierarchicalEntitiesAndTemporalStates" asn1ContractType="EntityMembranePortClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="E4_BrokerToG1_TemporalSlices" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G1_HierarchicalEntitiesAndTemporalStates" asn1ContractType="EntityTemporalStateSliceClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="E4_BrokerToG1_NoteV1Lens" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G1_HierarchicalEntitiesAndTemporalStates" asn1ContractType="PersonalNoteClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="E4_T7_ZoneToG1" sourceNode="T7_TimeZoneTranslationAuthority" targetNode="G1_HierarchicalEntitiesAndTemporalStates" asn1ContractType="OperatorTimeZonePreferenceClosed" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
-    <ContractEdge edgeIdentifier="E4_G1_EmitsArtifactDescriptor" sourceNode="G1_HierarchicalEntitiesAndTemporalStates" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="ExportedArtifactDescriptorClosedVersion1" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
-    <ContractEdge edgeIdentifier="E4_G1_EmitsUtcTimelineEvent" sourceNode="G1_HierarchicalEntitiesAndTemporalStates" targetNode="T8_PureUtcTimelineIndex" asn1ContractType="TimelineEventClosed" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <!-- Cartridge G1 (V4 Emergent Entity Workspace) <-> V2 Universal Entity Waist & V5 Timezone Presentation -->
+    <ContractEdge edgeIdentifier="E4_BrokerToG1_UniversalEntities" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G1_HierarchicalEntitiesAndTemporalStates" asn1ContractType="UniversalEntityNodeClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E4_BrokerToG1_MembranePorts" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G1_HierarchicalEntitiesAndTemporalStates" asn1ContractType="UniversalMembranePortClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E4_BrokerToG1_FacetEnvelope" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G1_HierarchicalEntitiesAndTemporalStates" asn1ContractType="UniversalBitemporalFacetEnvelopeClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E4_BrokerToG1_ProfileFacet" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G1_HierarchicalEntitiesAndTemporalStates" asn1ContractType="EntityWorkspaceProfileFacetClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E4_BrokerToG1_NoteV1Lens" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G1_HierarchicalEntitiesAndTemporalStates" asn1ContractType="PersonalNoteClosedVersion1" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E4_T7_ZoneToG1" sourceNode="T7_TimeZoneTranslationAuthority" targetNode="G1_HierarchicalEntitiesAndTemporalStates" asn1ContractType="OperatorTimeZonePreferenceClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <ContractEdge edgeIdentifier="E4_G1_EmitsArtifactDescriptor" sourceNode="G1_HierarchicalEntitiesAndTemporalStates" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="ExportedArtifactDescriptorClosedVersion1" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <ContractEdge edgeIdentifier="E4_G1_EmitsUtcAttachment" sourceNode="G1_HierarchicalEntitiesAndTemporalStates" targetNode="T8_PureUtcTimelineIndex" asn1ContractType="UniversalUtcTemporalAttachmentClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
 
-    <!-- Cartridge G2: Cell-Membrane Relationship Contracts, Sub-Contracts & UTC Interval Accruals -->
-    <ContractEdge edgeIdentifier="E4_BrokerToG2_RelationshipNodes" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G2_MembraneRelationshipsAndSubcontracts" asn1ContractType="RelationshipContractNodeClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="E4_BrokerToG2_AccrualSummaries" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G2_MembraneRelationshipsAndSubcontracts" asn1ContractType="TemporalIntervalAccrualSummaryClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="E4_BrokerToG2_ConsumesDescriptors" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G2_MembraneRelationshipsAndSubcontracts" asn1ContractType="ExportedArtifactDescriptorClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="E4_T7_ZoneToG2" sourceNode="T7_TimeZoneTranslationAuthority" targetNode="G2_MembraneRelationshipsAndSubcontracts" asn1ContractType="OperatorTimeZonePreferenceClosed" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
-    <ContractEdge edgeIdentifier="E4_G2_EmitsArtifactDescriptor" sourceNode="G2_MembraneRelationshipsAndSubcontracts" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="ExportedArtifactDescriptorClosedVersion1" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
-    <ContractEdge edgeIdentifier="E4_G2_EmitsUtcTimelineEvent" sourceNode="G2_MembraneRelationshipsAndSubcontracts" targetNode="T8_PureUtcTimelineIndex" asn1ContractType="TimelineEventClosed" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <!-- Cartridge G2 (V3 Quota, Freshness-Cascade & Bitmask Algebra) <-> V2 Universal Entity Waist (0 V5 Timezone Bleed!) -->
+    <ContractEdge edgeIdentifier="E4_BrokerToG2_UniversalEntities" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G2_MembraneRelationshipsAndSubcontracts" asn1ContractType="UniversalEntityNodeClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E4_BrokerToG2_PortBindings" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G2_MembraneRelationshipsAndSubcontracts" asn1ContractType="UniversalPortBindingEdgeClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E4_BrokerToG2_AccrualFacet" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G2_MembraneRelationshipsAndSubcontracts" asn1ContractType="AccrualRuleFacetClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E4_BrokerToG2_QuotaSummary" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G2_MembraneRelationshipsAndSubcontracts" asn1ContractType="SlidingWindowQuotaSummaryClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E4_BrokerToG2_ContentBitmaskFacet" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G2_MembraneRelationshipsAndSubcontracts" asn1ContractType="ContentAndBitmaskStateFacetClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E4_BrokerToG2_ConsumesDescriptors" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G2_MembraneRelationshipsAndSubcontracts" asn1ContractType="ExportedArtifactDescriptorClosedVersion1" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E4_G2_EmitsArtifactDescriptor" sourceNode="G2_MembraneRelationshipsAndSubcontracts" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="ExportedArtifactDescriptorClosedVersion1" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <ContractEdge edgeIdentifier="E4_G2_EmitsUtcAttachment" sourceNode="G2_MembraneRelationshipsAndSubcontracts" targetNode="T8_PureUtcTimelineIndex" asn1ContractType="UniversalUtcTemporalAttachmentClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
 
-    <!-- Cartridge G3: Uncollapsed ACTUS + Peyton Jones/Eber Recursive Financial Contracts, Sub-Loans, Sub-Sub-Loans, Separate Terms & Joint Covenants -->
-    <ContractEdge edgeIdentifier="E4_BrokerToG3_Instruments" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G3_HierarchicalFinancialContracts" asn1ContractType="FinancialInstrumentClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="E4_BrokerToG3_ExchangeRates" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G3_HierarchicalFinancialContracts" asn1ContractType="ExactRationalExchangeRateClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="E4_BrokerToG3_Benchmarks" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G3_HierarchicalFinancialContracts" asn1ContractType="BenchmarkRateIndexObservationClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="E4_BrokerToG3_ContractTree" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G3_HierarchicalFinancialContracts" asn1ContractType="RecursiveFinancialContractNodeClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="E4_BrokerToG3_SeparateLeafTerms" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G3_HierarchicalFinancialContracts" asn1ContractType="SeparateLeafFinancialTermsClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="E4_BrokerToG3_JointCovenants" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G3_HierarchicalFinancialContracts" asn1ContractType="JointMultiContractCovenantClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="E4_BrokerToG3_JointMembers" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G3_HierarchicalFinancialContracts" asn1ContractType="JointCovenantMemberBindingClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="E4_BrokerToG3_PartyRoles" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G3_HierarchicalFinancialContracts" asn1ContractType="FinancialContractPartyRoleClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="E4_BrokerToG3_StateSnapshots" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G3_HierarchicalFinancialContracts" asn1ContractType="FinancialContractStateSnapshotClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="E4_BrokerToG3_CashFlowEvents" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G3_HierarchicalFinancialContracts" asn1ContractType="FinancialCashFlowEventClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="E4_BrokerToG3_ConsumesDescriptors" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G3_HierarchicalFinancialContracts" asn1ContractType="ExportedArtifactDescriptorClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="E4_T7_ZoneToG3" sourceNode="T7_TimeZoneTranslationAuthority" targetNode="G3_HierarchicalFinancialContracts" asn1ContractType="OperatorTimeZonePreferenceClosed" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
-    <ContractEdge edgeIdentifier="E4_G3_EmitsArtifactDescriptor" sourceNode="G3_HierarchicalFinancialContracts" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="ExportedArtifactDescriptorClosedVersion1" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
-    <ContractEdge edgeIdentifier="E4_G3_EmitsUtcTimelineEvent" sourceNode="G3_HierarchicalFinancialContracts" targetNode="T8_PureUtcTimelineIndex" asn1ContractType="TimelineEventClosed" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <!-- Cartridge G3 (V3 Compositional ACTUS + Peyton Jones/Eber Financial & Waterfall Algebra) <-> V2 Universal Entity Waist (0 V5 Timezone Bleed!) -->
+    <ContractEdge edgeIdentifier="E4_BrokerToG3_UniversalEntities" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G3_HierarchicalFinancialContracts" asn1ContractType="UniversalEntityNodeClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E4_BrokerToG3_PortBindings" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G3_HierarchicalFinancialContracts" asn1ContractType="UniversalPortBindingEdgeClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E4_BrokerToG3_Benchmarks" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G3_HierarchicalFinancialContracts" asn1ContractType="BenchmarkRateObservationFacetClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E4_BrokerToG3_CompositionalContract" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G3_HierarchicalFinancialContracts" asn1ContractType="CompositionalContractFacetClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E4_BrokerToG3_SeparateTrancheTerms" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G3_HierarchicalFinancialContracts" asn1ContractType="SeparateTrancheTermsFacetClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E4_BrokerToG3_JointCovenants" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G3_HierarchicalFinancialContracts" asn1ContractType="JointCovenantRuleFacetClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E4_BrokerToG3_BalanceSnapshots" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G3_HierarchicalFinancialContracts" asn1ContractType="ContractBalanceSnapshotFacetClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E4_BrokerToG3_CashFlowDecomposition" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G3_HierarchicalFinancialContracts" asn1ContractType="CashFlowDecompositionFacetClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E4_BrokerToG3_ConsumesDescriptors" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G3_HierarchicalFinancialContracts" asn1ContractType="ExportedArtifactDescriptorClosedVersion1" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E4_G3_EmitsArtifactDescriptor" sourceNode="G3_HierarchicalFinancialContracts" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="ExportedArtifactDescriptorClosedVersion1" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <ContractEdge edgeIdentifier="E4_G3_EmitsUtcAttachment" sourceNode="G3_HierarchicalFinancialContracts" targetNode="T8_PureUtcTimelineIndex" asn1ContractType="UniversalUtcTemporalAttachmentClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
 
-    <!-- Cartridge G4: Zero-Sum Multi-Currency Double-Entry Settlement Ledger -->
-    <ContractEdge edgeIdentifier="E4_BrokerToG4_ChartOfAccounts" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G4_ZeroSumMultiCurrencyLedger" asn1ContractType="ChartOfAccountsNodeClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="E4_BrokerToG4_JournalEntries" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G4_ZeroSumMultiCurrencyLedger" asn1ContractType="LedgerJournalEntryClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="E4_BrokerToG4_JournalLines" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G4_ZeroSumMultiCurrencyLedger" asn1ContractType="LedgerJournalLineClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="E4_BrokerToG4_ConsumesDescriptors" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G4_ZeroSumMultiCurrencyLedger" asn1ContractType="ExportedArtifactDescriptorClosedVersion1" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="E4_T7_ZoneToG4" sourceNode="T7_TimeZoneTranslationAuthority" targetNode="G4_ZeroSumMultiCurrencyLedger" asn1ContractType="OperatorTimeZonePreferenceClosed" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
-    <ContractEdge edgeIdentifier="E4_G4_EmitsArtifactDescriptor" sourceNode="G4_ZeroSumMultiCurrencyLedger" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="ExportedArtifactDescriptorClosedVersion1" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <!-- Cartridge G4 (V3 Zero-Sum Multi-Currency Conservation & Rational FX Algebra) <-> V2 Universal Entity Waist (0 V5 Timezone Bleed!) -->
+    <ContractEdge edgeIdentifier="E4_BrokerToG4_UniversalEntities" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G4_ZeroSumMultiCurrencyLedger" asn1ContractType="UniversalEntityNodeClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E4_BrokerToG4_Instruments" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G4_ZeroSumMultiCurrencyLedger" asn1ContractType="InstrumentUnitFacetClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E4_BrokerToG4_RationalFx" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G4_ZeroSumMultiCurrencyLedger" asn1ContractType="ExactRationalRateFacetClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E4_BrokerToG4_Accounts" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G4_ZeroSumMultiCurrencyLedger" asn1ContractType="ConservationAccountFacetClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E4_BrokerToG4_Entries" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G4_ZeroSumMultiCurrencyLedger" asn1ContractType="ZeroSumConservationEntryFacetClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E4_BrokerToG4_PostingLines" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G4_ZeroSumMultiCurrencyLedger" asn1ContractType="ZeroSumConservationPostingLineFacetClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E4_BrokerToG4_ConsumesDescriptors" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G4_ZeroSumMultiCurrencyLedger" asn1ContractType="ExportedArtifactDescriptorClosedVersion1" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E4_G4_EmitsArtifactDescriptor" sourceNode="G4_ZeroSumMultiCurrencyLedger" targetNode="T5_ClosedContractDataBrokerAndLenses" asn1ContractType="ExportedArtifactDescriptorClosedVersion1" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <ContractEdge edgeIdentifier="E4_G4_EmitsUtcAttachment" sourceNode="G4_ZeroSumMultiCurrencyLedger" targetNode="T8_PureUtcTimelineIndex" asn1ContractType="UniversalUtcTemporalAttachmentClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
 
-    <!-- Cartridge G5: Pure-UTC Unified Month Calendar & Series View (Translated to Active Timezone via T7) -->
-    <ContractEdge edgeIdentifier="E4_BrokerToG5_StandaloneAppointments" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G5_PureUtcCalendarAndSeriesView" asn1ContractType="StandaloneUtcCalendarAppointmentClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="E4_T7_OperatorZoneToG5" sourceNode="T7_TimeZoneTranslationAuthority" targetNode="G5_PureUtcCalendarAndSeriesView" asn1ContractType="OperatorTimeZonePreferenceClosed" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
-    <ContractEdge edgeIdentifier="E4_T7_ZoneRulesToG5" sourceNode="T7_TimeZoneTranslationAuthority" targetNode="G5_PureUtcCalendarAndSeriesView" asn1ContractType="TimeZoneTransitionRuleClosed" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
-    <ContractEdge edgeIdentifier="E4_G5_EmitsStandaloneUtcEvent" sourceNode="G5_PureUtcCalendarAndSeriesView" targetNode="T8_PureUtcTimelineIndex" asn1ContractType="TimelineEventClosed" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
-    <ContractEdge edgeIdentifier="E4_T8_WindowQueryForG5" sourceNode="T8_PureUtcTimelineIndex" targetNode="G5_PureUtcCalendarAndSeriesView" asn1ContractType="UtcTimeWindowQueryClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="E4_T8_UtcEventsToG5" sourceNode="T8_PureUtcTimelineIndex" targetNode="G5_PureUtcCalendarAndSeriesView" asn1ContractType="TimelineEventClosed" interactionMode="SYNC_BLOCKING_RPC"/>
+    <!-- Cartridge G5 (V4 Emergent 1-Timestamp Alarms, [start,end] Appointments, Multi-Window Events & Unified Month View) <-> V2 Waist & V5 Timezone -->
+    <ContractEdge edgeIdentifier="E4_BrokerToG5_UniversalEntities" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G5_PureUtcCalendarAndSeriesView" asn1ContractType="UniversalEntityNodeClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E4_BrokerToG5_CalendarFacet" sourceNode="T5_ClosedContractDataBrokerAndLenses" targetNode="G5_PureUtcCalendarAndSeriesView" asn1ContractType="CalendarOccurrenceFacetClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E4_T7_OperatorZoneToG5" sourceNode="T7_TimeZoneTranslationAuthority" targetNode="G5_PureUtcCalendarAndSeriesView" asn1ContractType="OperatorTimeZonePreferenceClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <ContractEdge edgeIdentifier="E4_T7_ZoneRulesToG5" sourceNode="T7_TimeZoneTranslationAuthority" targetNode="G5_PureUtcCalendarAndSeriesView" asn1ContractType="TimeZoneTransitionRuleClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <ContractEdge edgeIdentifier="E4_G5_EmitsUtcAttachments" sourceNode="G5_PureUtcCalendarAndSeriesView" targetNode="T8_PureUtcTimelineIndex" asn1ContractType="UniversalUtcTemporalAttachmentClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <ContractEdge edgeIdentifier="E4_T8_WindowQueryForG5" sourceNode="T8_PureUtcTimelineIndex" targetNode="G5_PureUtcCalendarAndSeriesView" asn1ContractType="UniversalUtcWindowQueryClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="E4_T8_TimelineMatchesToG5" sourceNode="T8_PureUtcTimelineIndex" targetNode="G5_PureUtcCalendarAndSeriesView" asn1ContractType="UniversalTimelineMatchProjectionClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
 
-    <!-- Symmetric Glass-Box Pod Internal Wiring (P5A/P5B, P6A/P6B, P7, P8, P9A/P9B — 0 Edges from P8 to P9!) -->
-    <ContractEdge edgeIdentifier="E5b_CloudLaunchToLlamaServer" sourceNode="EXT_RunpodCloudApi" targetNode="P6A_InferenceAlu_LlamaServer" asn1ContractType="PodContainerLaunchPacketClosed" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
-    <ContractEdge edgeIdentifier="E5b_CloudLaunchTovLLM" sourceNode="EXT_RunpodCloudApi" targetNode="P6B_InferenceAlu_vLLM" asn1ContractType="PodContainerLaunchPacketClosed" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
-    <ContractEdge edgeIdentifier="P2_To_P5A_Rpc" sourceNode="P2_PodMutualTlsAndHttp451Nginx" targetNode="P5A_GlassBoxUi_OpenWebUI" asn1ContractType="GlassBoxAgentRpcPacketClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="P2_To_P5B_Rpc" sourceNode="P2_PodMutualTlsAndHttp451Nginx" targetNode="P5B_AltAgentHarness_Headless" asn1ContractType="GlassBoxAgentRpcPacketClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="P2_To_P6A_PropsAudit" sourceNode="P2_PodMutualTlsAndHttp451Nginx" targetNode="P6A_InferenceAlu_LlamaServer" asn1ContractType="InferenceSlotsScalarTelemetryClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="P2_To_P6B_PropsAudit" sourceNode="P2_PodMutualTlsAndHttp451Nginx" targetNode="P6B_InferenceAlu_vLLM" asn1ContractType="InferenceSlotsScalarTelemetryClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="P5A_To_P3_ModalTrigger" sourceNode="P5A_GlassBoxUi_OpenWebUI" targetNode="P3_DirectMtlsWorkloadSecretBroker" asn1ContractType="SlotControlSignalPacket" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
-    <ContractEdge edgeIdentifier="P5B_To_P3_ModalTrigger" sourceNode="P5B_AltAgentHarness_Headless" targetNode="P3_DirectMtlsWorkloadSecretBroker" asn1ContractType="SlotControlSignalPacket" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
-    <ContractEdge edgeIdentifier="P5A_To_P7_Terminal" sourceNode="P5A_GlassBoxUi_OpenWebUI" targetNode="P7_WorkspaceSandbox_OpenTerminal" asn1ContractType="GlassBoxAgentRpcPacketClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="P5B_To_P7_Terminal" sourceNode="P5B_AltAgentHarness_Headless" targetNode="P7_WorkspaceSandbox_OpenTerminal" asn1ContractType="GlassBoxAgentRpcPacketClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="P5A_To_P8_PrivateMcp" sourceNode="P5A_GlassBoxUi_OpenWebUI" targetNode="P8_DynamicMcpBus_Mcpo" asn1ContractType="GlassBoxAgentRpcPacketClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="P5B_To_P8_PrivateMcp" sourceNode="P5B_AltAgentHarness_Headless" targetNode="P8_DynamicMcpBus_Mcpo" asn1ContractType="GlassBoxAgentRpcPacketClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="P5A_To_P6A_Inference" sourceNode="P5A_GlassBoxUi_OpenWebUI" targetNode="P6A_InferenceAlu_LlamaServer" asn1ContractType="GlassBoxAgentRpcPacketClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="P5A_To_P6B_Inference" sourceNode="P5A_GlassBoxUi_OpenWebUI" targetNode="P6B_InferenceAlu_vLLM" asn1ContractType="GlassBoxAgentRpcPacketClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="P5B_To_P6A_Inference" sourceNode="P5B_AltAgentHarness_Headless" targetNode="P6A_InferenceAlu_LlamaServer" asn1ContractType="GlassBoxAgentRpcPacketClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="P5B_To_P6B_Inference" sourceNode="P5B_AltAgentHarness_Headless" targetNode="P6B_InferenceAlu_vLLM" asn1ContractType="GlassBoxAgentRpcPacketClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="P6A_To_P4_ScalarSlots" sourceNode="P6A_InferenceAlu_LlamaServer" targetNode="P4_ZeroPrivLeaseMonitorAndExitSync" asn1ContractType="InferenceSlotsScalarTelemetryClosed" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
-    <ContractEdge edgeIdentifier="P6B_To_P4_ScalarSlots" sourceNode="P6B_InferenceAlu_vLLM" targetNode="P4_ZeroPrivLeaseMonitorAndExitSync" asn1ContractType="InferenceSlotsScalarTelemetryClosed" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
-    <ContractEdge edgeIdentifier="P5A_To_P9A_PublicSearch" sourceNode="P5A_GlassBoxUi_OpenWebUI" targetNode="P9A_WebSearch_Ddgs" asn1ContractType="GlassBoxAgentRpcPacketClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="P5A_To_P9B_PublicSearch" sourceNode="P5A_GlassBoxUi_OpenWebUI" targetNode="P9B_WebSearch_Searxng" asn1ContractType="GlassBoxAgentRpcPacketClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="P5B_To_P9A_PublicSearch" sourceNode="P5B_AltAgentHarness_Headless" targetNode="P9A_WebSearch_Ddgs" asn1ContractType="GlassBoxAgentRpcPacketClosed" interactionMode="SYNC_BLOCKING_RPC"/>
-    <ContractEdge edgeIdentifier="P5B_To_P9B_PublicSearch" sourceNode="P5B_AltAgentHarness_Headless" targetNode="P9B_WebSearch_Searxng" asn1ContractType="GlassBoxAgentRpcPacketClosed" interactionMode="SYNC_BLOCKING_RPC"/>
+    <!-- Glass-Box Agent Pod V1 <-> V4 Vertical SAPs & V4 Horizontal Peer Membranes (0 Edges from P8 to P9!) -->
+    <ContractEdge edgeIdentifier="E5b_CloudLaunchToLlamaServer" sourceNode="EXT_RunpodCloudApi" targetNode="P6A_InferenceAlu_LlamaServer" asn1ContractType="PodContainerLaunchPacketClosed" membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <ContractEdge edgeIdentifier="E5b_CloudLaunchTovLLM" sourceNode="EXT_RunpodCloudApi" targetNode="P6B_InferenceAlu_vLLM" asn1ContractType="PodContainerLaunchPacketClosed" membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <ContractEdge edgeIdentifier="P2_To_P5A_Rpc" sourceNode="P2_PodMutualTlsAndHttp451Nginx" targetNode="P5A_GlassBoxUi_OpenWebUI" asn1ContractType="GlassBoxAgentRpcPacketClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="P2_To_P5B_Rpc" sourceNode="P2_PodMutualTlsAndHttp451Nginx" targetNode="P5B_AltAgentHarness_Headless" asn1ContractType="GlassBoxAgentRpcPacketClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="P2_To_P6A_PropsAudit" sourceNode="P2_PodMutualTlsAndHttp451Nginx" targetNode="P6A_InferenceAlu_LlamaServer" asn1ContractType="InferenceSlotsScalarTelemetryClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="P2_To_P6B_PropsAudit" sourceNode="P2_PodMutualTlsAndHttp451Nginx" targetNode="P6B_InferenceAlu_vLLM" asn1ContractType="InferenceSlotsScalarTelemetryClosed" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="P5A_To_P3_ModalTrigger" sourceNode="P5A_GlassBoxUi_OpenWebUI" targetNode="P3_DirectMtlsWorkloadSecretBroker" asn1ContractType="SlotControlSignalPacket" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <ContractEdge edgeIdentifier="P5B_To_P3_ModalTrigger" sourceNode="P5B_AltAgentHarness_Headless" targetNode="P3_DirectMtlsWorkloadSecretBroker" asn1ContractType="SlotControlSignalPacket" membraneOrientation="VERTICAL_LAYER_SAP" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <ContractEdge edgeIdentifier="P5A_To_P7_Terminal" sourceNode="P5A_GlassBoxUi_OpenWebUI" targetNode="P7_WorkspaceSandbox_OpenTerminal" asn1ContractType="GlassBoxAgentRpcPacketClosed" membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="P5B_To_P7_Terminal" sourceNode="P5B_AltAgentHarness_Headless" targetNode="P7_WorkspaceSandbox_OpenTerminal" asn1ContractType="GlassBoxAgentRpcPacketClosed" membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="P5A_To_P8_PrivateMcp" sourceNode="P5A_GlassBoxUi_OpenWebUI" targetNode="P8_DynamicMcpBus_Mcpo" asn1ContractType="GlassBoxAgentRpcPacketClosed" membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="P5B_To_P8_PrivateMcp" sourceNode="P5B_AltAgentHarness_Headless" targetNode="P8_DynamicMcpBus_Mcpo" asn1ContractType="GlassBoxAgentRpcPacketClosed" membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="P5A_To_P6A_Inference" sourceNode="P5A_GlassBoxUi_OpenWebUI" targetNode="P6A_InferenceAlu_LlamaServer" asn1ContractType="GlassBoxAgentRpcPacketClosed" membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="P5A_To_P6B_Inference" sourceNode="P5A_GlassBoxUi_OpenWebUI" targetNode="P6B_InferenceAlu_vLLM" asn1ContractType="GlassBoxAgentRpcPacketClosed" membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="P5B_To_P6A_Inference" sourceNode="P5B_AltAgentHarness_Headless" targetNode="P6A_InferenceAlu_LlamaServer" asn1ContractType="GlassBoxAgentRpcPacketClosed" membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="P5B_To_P6B_Inference" sourceNode="P5B_AltAgentHarness_Headless" targetNode="P6B_InferenceAlu_vLLM" asn1ContractType="GlassBoxAgentRpcPacketClosed" membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="P6A_To_P4_ScalarSlots" sourceNode="P6A_InferenceAlu_LlamaServer" targetNode="P4_ZeroPrivLeaseMonitorAndExitSync" asn1ContractType="InferenceSlotsScalarTelemetryClosed" membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <ContractEdge edgeIdentifier="P6B_To_P4_ScalarSlots" sourceNode="P6B_InferenceAlu_vLLM" targetNode="P4_ZeroPrivLeaseMonitorAndExitSync" asn1ContractType="InferenceSlotsScalarTelemetryClosed" membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="ASYNC_MESSAGE_OR_POLL"/>
+    <ContractEdge edgeIdentifier="P5A_To_P9A_PublicSearch" sourceNode="P5A_GlassBoxUi_OpenWebUI" targetNode="P9A_WebSearch_Ddgs" asn1ContractType="GlassBoxAgentRpcPacketClosed" membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="P5A_To_P9B_PublicSearch" sourceNode="P5A_GlassBoxUi_OpenWebUI" targetNode="P9B_WebSearch_Searxng" asn1ContractType="GlassBoxAgentRpcPacketClosed" membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="P5B_To_P9A_PublicSearch" sourceNode="P5B_AltAgentHarness_Headless" targetNode="P9A_WebSearch_Ddgs" asn1ContractType="GlassBoxAgentRpcPacketClosed" membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="SYNC_BLOCKING_RPC"/>
+    <ContractEdge edgeIdentifier="P5B_To_P9B_PublicSearch" sourceNode="P5B_AltAgentHarness_Headless" targetNode="P9B_WebSearch_Searxng" asn1ContractType="GlassBoxAgentRpcPacketClosed" membraneOrientation="HORIZONTAL_PEER_MEMBRANE" interactionMode="SYNC_BLOCKING_RPC"/>
   </ContractEdges>
 </SystemTopologyManifest>

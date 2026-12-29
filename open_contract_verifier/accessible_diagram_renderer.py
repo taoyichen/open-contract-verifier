@@ -210,8 +210,8 @@ def _build_accessible_html_and_markdown_tables(
             incoming_by_node[edge_item.target_node].append(tag)
 
     markdown_table_lines = [
-        "| Black-Box Node Identifier | Parent `L1` Composite | Swappable Group | Privilege Ring | Accepted Closed Input Contracts | Emitted Closed Output Contracts | Forbidden Secrets (`Z3` Proven `UNSAT`) |",
-        "| :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
+        "| Black-Box Node Identifier | Vertical Layer (`V0`..`V5`) | Parent `L1` Composite | Swappable Group | Privilege Ring | Accepted Closed Input Contracts | Emitted Closed Output Contracts | Forbidden Secrets (`Z3` Proven `UNSAT`) |",
+        "| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
     ]
     html_rows: list[str] = []
 
@@ -223,12 +223,13 @@ def _build_accessible_html_and_markdown_tables(
         swap_text = leaf.swappable_group or "—"
 
         markdown_table_lines.append(
-            f"| `{node_id}` | `{leaf.parent_composite_identifier}` | `{swap_text}` | "
+            f"| `{node_id}` | `{leaf.vertical_layer}` | `{leaf.parent_composite_identifier}` | `{swap_text}` | "
             f"{leaf.privilege_ring} | `{accepted_text}` | `{emitted_text}` | `{forbidden_text}` |"
         )
         html_rows.append(
             "        <tr>"
             f'<th scope="row"><code>{html.escape(node_id)}</code></th>'
+            f"<td><code>{html.escape(leaf.vertical_layer)}</code></td>"
             f"<td><code>{html.escape(leaf.parent_composite_identifier)}</code></td>"
             f"<td><code>{html.escape(swap_text)}</code></td>"
             f"<td>{html.escape(leaf.privilege_ring)}</td>"
@@ -244,7 +245,7 @@ def _build_accessible_html_and_markdown_tables(
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Verified {node_count}-Node Closed-Contract Black-Box Port Adjacency Matrix</title>
+  <title>Verified {node_count}-Node 2D (Horizontal + Vertical) Closed-Contract Port Matrix</title>
   <style>
     :root {{
       color-scheme: light dark;
@@ -300,16 +301,17 @@ def _build_accessible_html_and_markdown_tables(
 <body>
   <header>
     <a class="skip-link" href="#main-content">Skip to main content</a>
-    <h1>Verified Closed-Contract Black-Box Architecture &amp; Port Adjacency Matrix</h1>
+    <h1>Verified 2D (Horizontal + Vertical) Closed-Contract Architecture &amp; Port Matrix</h1>
   </header>
   <main id="main-content" tabindex="-1">
     <section aria-labelledby="matrix-heading">
-      <h2 id="matrix-heading">Complete {node_count}-Node Black-Box Port &amp; Secret-Isolation Table</h2>
+      <h2 id="matrix-heading">Complete {node_count}-Node 2D Port &amp; Secret-Isolation Table</h2>
       <table>
-        <caption>Every L2 black-box node, its L1 composite shell, swappable equivalence class, closed ASN.1 input/output wires with AST-computed Shannon bit capacities, and Microsoft Z3-verified forbidden secret boundaries.</caption>
+        <caption>Every L2 black-box node, its Vertical Abstraction Layer (V0..V5), L1 composite shell, swappable equivalence class, closed ASN.1 input/output wires with AST-computed Shannon bit capacities, and Microsoft Z3-verified forbidden secret boundaries.</caption>
         <thead>
           <tr>
             <th scope="col">Black-Box Node Identifier</th>
+            <th scope="col">Vertical Abstraction Layer</th>
             <th scope="col">Parent L1 Composite</th>
             <th scope="col">Swappable Group</th>
             <th scope="col">Privilege Ring</th>
@@ -328,6 +330,71 @@ def _build_accessible_html_and_markdown_tables(
 </html>
 """
     return accessible_html, markdown_table_lines
+
+
+def _build_vertical_abstraction_stack_mermaid(
+    manifest: ParsedTopologyManifest,
+    shannon_bits: dict[str, float],
+) -> tuple[str, list[tuple[str, str, str]], list[str]]:
+    from open_contract_verifier.hierarchical_topology_prover import VERTICAL_LAYER_RANK_BY_NAME
+
+    layer_descriptions = {
+        "V5_HumanLocalizationAndWcagPresentation": "Layer V5: Human Localization (Beijing/IANA Timezone T7), WCAG 2.2 UI Kernels (Elixir/Phoenix <-> Python) & Accessible Client",
+        "V4_EmergentDomainAndAgentApplications": "Layer V4: Emergent Domain Workspaces (Entities, Unified Calendar/Appointments/Alarms) & 9-Slot Glass-Box Agent Pod",
+        "V3_CompositionalAlgebraAndRuleCartridges": "Layer V3: Compositional Mathematical Algebras (ACTUS + Peyton Jones/Eber Financial Waterfalls, Zero-Sum Ledger, Quota/Cascade Rules)",
+        "V2_UniversalEntityMembraneAndUtcTimeWaist": "Layer V2 (The Narrow Universal Hourglass Waist): Universal Entity, Membrane Port, Hyper-Binding & 0..N Pure-UTC Temporal Attachment Kernel",
+        "V1_CryptoPerimeterAndByteStorageLink": "Layer V1: Mutual TLS 1.3 / HTTP 451 Perimeter, Sealed Vault/PKI & Schema-Blind Byte-Cell Storage Sockets (PostgreSQL 19 / C-C++ SQLite 3 / IBM DB2)",
+        "V0_ImmutableBootAndSlotSubstrate": "Layer V0: Immutable Boot Watchdog (0555 chattr +i), OpenSSH Signed Slot Supervisor & Air-Gapped Hardware Trust Anchors",
+    }
+    ordered_layers_top_down = sorted(
+        VERTICAL_LAYER_RANK_BY_NAME.keys(),
+        key=lambda name: -VERTICAL_LAYER_RANK_BY_NAME[name],
+    )
+
+    lines = ["flowchart TB"]
+    svg_boxes: list[tuple[str, str, str]] = []
+    for layer_name in ordered_layers_top_down:
+        members = sorted(
+            leaf.node_identifier
+            for leaf in manifest.leaves_by_identifier.values()
+            if leaf.vertical_layer == layer_name
+        )
+        horizontal_edges_in_layer = sum(
+            1
+            for edge in manifest.call_edges
+            if edge.membrane_orientation == "HORIZONTAL_PEER_MEMBRANE"
+            and manifest.leaves_by_identifier[edge.source_node].vertical_layer == layer_name
+        )
+        title = layer_descriptions[layer_name]
+        lines.append(
+            f'  {layer_name}["{_sanitize_mermaid_label(title)} ({len(members)} Nodes · {horizontal_edges_in_layer} Horizontal Peer Wires)"]'
+        )
+        svg_boxes.append(
+            (
+                layer_name,
+                title,
+                f"Black Boxes ({len(members)}): {', '.join(members[:6])}{'...' if len(members) > 6 else ''} · Horizontal Wires: {horizontal_edges_in_layer}",
+            )
+        )
+
+    grouped_vertical_saps: dict[tuple[str, str], list[str]] = {}
+    for edge in manifest.call_edges:
+        if edge.membrane_orientation == "VERTICAL_LAYER_SAP":
+            src_layer = manifest.leaves_by_identifier[edge.source_node].vertical_layer
+            dst_layer = manifest.leaves_by_identifier[edge.target_node].vertical_layer
+            bits = shannon_bits[edge.asn1_contract_type]
+            label = f"{edge.asn1_contract_type} ({bits:.1f}b)"
+            bucket = grouped_vertical_saps.setdefault((src_layer, dst_layer), [])
+            if label not in bucket:
+                bucket.append(label)
+
+    edge_summaries: list[str] = []
+    for (src_layer, dst_layer), sap_contracts in sorted(grouped_vertical_saps.items()):
+        preview = " / ".join(sap_contracts[:5]) + (f" (+{len(sap_contracts) - 5} more)" if len(sap_contracts) > 5 else "")
+        lines.append(f'  {src_layer} -->|"VERTICAL SAP: {preview}"| {dst_layer}')
+        edge_summaries.append(f"VERTICAL SAP {src_layer} -> {dst_layer} : {preview}")
+
+    return "\n".join(lines) + "\n", svg_boxes, edge_summaries
 
 
 def render_accessible_architecture_diagrams(
@@ -350,6 +417,7 @@ def render_accessible_architecture_diagrams(
     )
 
     l1_mermaid, l1_boxes, l1_edges = _build_level1_quotient_mermaid(manifest, shannon_bits)
+    vstack_mermaid, vstack_boxes, vstack_edges = _build_vertical_abstraction_stack_mermaid(manifest, shannon_bits)
     tower_mermaid, tower_boxes, tower_edges = _build_subgraph_zoom_mermaid(
         manifest,
         shannon_bits,
@@ -360,7 +428,7 @@ def render_accessible_architecture_diagrams(
         manifest,
         shannon_bits,
         {"L1_PluginEcosystem"},
-        f"Level 2 Zoom-In: Complete {plugin_node_count}-Node Pure-Contract Cartridge Ecosystem & Membrane/Timeline Port Projections",
+        f"Level 2 Zoom-In: Complete {plugin_node_count}-Node Pure-Contract Cartridge Ecosystem & V2 Universal Waist Projections",
     )
     pod_mermaid, pod_boxes, pod_edges = _build_subgraph_zoom_mermaid(
         manifest,
@@ -377,17 +445,24 @@ def render_accessible_architecture_diagrams(
         l1_boxes,
         l1_edges,
     )
+    vstack_svg = _render_accessible_box_list_svg(
+        "level1-vertical-stack",
+        "Six-Layer Vertical Abstraction Stack (V5 -> V0) & Universal Entity/Time Hourglass Waist (V2)",
+        "OS/Networking-style vertical contract boundaries (VERTICAL_LAYER_SAP) and horizontal peer isolation membranes (HORIZONTAL_PEER_MEMBRANE) verified across all 6 layers.",
+        vstack_boxes,
+        vstack_edges,
+    )
     tower_svg = _render_accessible_box_list_svg(
         "level2-cell-tower",
         f"Level 2 Zoom-In: Cell-Tower Appliance, {plugin_node_count} Zero-DDL Cartridges & External Socket Storage",
-        "Internal L2 sub-graph showing T0..T8 Cell-Tower nodes (Elixir/Phoenix BEAM and Python + pure-UTC Time T7/T8), zero-DDL pure-contract cartridges, and external socket-isolated S1A/S1B/S1C/S3 storage daemons (0 C NIFs).",
+        "Internal L2 sub-graph showing T0..T8 Cell-Tower nodes (Elixir/Phoenix BEAM and Python + V2 Universal Entity/UTC Waist T5/T8 + V5 Timezone T7), V3/V4 cartridges, and V1 storage sockets (0 C NIFs).",
         tower_boxes,
         tower_edges,
     )
     plugin_svg = _render_accessible_box_list_svg(
         "level2-plugin-ecosystem",
-        f"Level 2 Zoom-In: Complete {plugin_node_count}-Node Pure-Contract Cartridge Ecosystem & Membrane Projections",
-        "Zoomed-in view of orthogonal Bigraph Entity, Membrane-Relationship, Compositional Financial Contract, Double-Entry Ledger, Pure-UTC Calendar, and starter cartridges mediated strictly via T5, T7, and T8 with 0 SQL or Plugin-to-Plugin bypasses.",
+        f"Level 2 Zoom-In: Complete {plugin_node_count}-Node V3/V4 Cartridge Ecosystem Over V2 Universal Entity Waist",
+        "Zoomed-in view of V3 Algebraic Cartridges (ACTUS Financial Waterfalls, Zero-Sum Ledger, Quota/Cascade) and V4 Emergent Workspaces (Entities, Multi-Window Appointments & Alarms) over V2 T5/T8.",
         plugin_boxes,
         plugin_edges,
     )
@@ -401,9 +476,9 @@ def render_accessible_architecture_diagrams(
 
     architecture_atlas_markdown = "\n".join(
         [
-            "# Auto-Generated Multi-Layer (`L0 -> L1 -> L2`) Closed-Contract Architecture Atlas",
+            "# Auto-Generated 2D (Horizontal + Vertical) Multi-Layer (`L0 -> L1 -> V5..V0 -> L2`) Closed-Contract Architecture Atlas",
             "",
-            "*Deterministically compiled by `open-contract-verifier render-diagrams` from verified `.asn` & topology XML (`0` manual edits, `WCAG 2.2 AA/AAA` screen-reader accessible).*",
+            "*Deterministically compiled by `open-contract-verifier render-diagrams` from verified `.asn` & 2D topology XML (`0` manual edits, `WCAG 2.2 AA/AAA` screen-reader accessible).*",
             "",
             "## 1. `Level 0 / Level 1` — Zoomed-Out Composite Black-Box Constellation",
             "",
@@ -413,7 +488,15 @@ def render_accessible_architecture_diagrams(
             "",
             "Accessible Vector Diagram: [level1_constellation.svg](level1_constellation.svg)",
             "",
-            "## 2. `Level 2` Zoom-In #1 — Inside `unchained-agent-harness` (Fixed 9-Slot Non-Root UID 1000 Glass-Box GPU Agent Pod)",
+            "## 2. `Vertical Dimension (V5 -> V0)` — Six-Layer OS/Networking Abstraction Stack & `V2` Universal Entity/Time Hourglass Waist",
+            "",
+            "```mermaid",
+            vstack_mermaid.strip(),
+            "```",
+            "",
+            "Accessible Vector Diagram: [level1_vertical_abstraction_stack.svg](level1_vertical_abstraction_stack.svg)",
+            "",
+            "## 3. `Level 2` Zoom-In #1 — Inside `unchained-agent-harness` (Fixed 9-Slot Non-Root UID 1000 Glass-Box GPU Agent Pod)",
             "",
             "```mermaid",
             pod_mermaid.strip(),
@@ -421,7 +504,7 @@ def render_accessible_architecture_diagrams(
             "",
             "Accessible Vector Diagram: [level2_glass_box_agent_pod.svg](level2_glass_box_agent_pod.svg)",
             "",
-            "## 3. `Level 2` Zoom-In #2 — Inside Cell-Tower Appliance, Zero-DDL Cartridges & External Socket Storage",
+            "## 4. `Level 2` Zoom-In #2 — Inside Cell-Tower Appliance, `V2` Universal Waist, `V3/V4` Cartridges & `V1` External Socket Storage",
             "",
             "```mermaid",
             tower_mermaid.strip(),
@@ -429,7 +512,7 @@ def render_accessible_architecture_diagrams(
             "",
             "Accessible Vector Diagram: [level2_cell_tower_plugins_storage.svg](level2_cell_tower_plugins_storage.svg)",
             "",
-            f"## 4. `Level 2` Zoom-In #3 — Complete {plugin_node_count}-Node Pure-Contract Cartridge Ecosystem & Membrane Projections",
+            f"## 5. `Level 2` Zoom-In #3 — Complete {plugin_node_count}-Node `V3/V4` Cartridge Ecosystem Over `V2` Universal Waist",
             "",
             "```mermaid",
             plugin_mermaid.strip(),
@@ -437,7 +520,7 @@ def render_accessible_architecture_diagrams(
             "",
             "Accessible Vector Diagram: [level2_plugin_ecosystem_contracts.svg](level2_plugin_ecosystem_contracts.svg)",
             "",
-            f"## 5. Screen-Reader-Accessible Complete {node_count}-Node Port & Secret-Isolation Matrix",
+            f"## 6. Screen-Reader-Accessible Complete {node_count}-Node 2D Port & Secret-Isolation Matrix",
             "",
             "Standalone HTML WCAG 2.2 Matrix: [accessible_port_adjacency_matrix.html](accessible_port_adjacency_matrix.html)",
             "",
@@ -449,6 +532,8 @@ def render_accessible_architecture_diagrams(
     rendered_files: dict[str, str] = {
         "level1_constellation.mmd": l1_mermaid,
         "level1_constellation.svg": l1_svg,
+        "level1_vertical_abstraction_stack.mmd": vstack_mermaid,
+        "level1_vertical_abstraction_stack.svg": vstack_svg,
         "level2_cell_tower_plugins_storage.mmd": tower_mermaid,
         "level2_cell_tower_plugins_storage.svg": tower_svg,
         "level2_plugin_ecosystem_contracts.mmd": plugin_mermaid,

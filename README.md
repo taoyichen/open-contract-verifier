@@ -48,9 +48,9 @@ Think of your software like LEGO bricks or cell-tower modules. Every box is a **
 | **`open-contract-verifier check-contracts`** | Blocks mystery wildcard fields and trailing-byte smuggling hacks across binary, XML, and JSON wires. |
 | **`open-contract-verifier check-plugin`** | 1-command check for plugin authors: proves a plugin needs **zero raw database access**, leaks zero vault secrets, and ships accessible UI labels. |
 | **`open-contract-verifier check-lenses`** | Proves `Version 1` and `Version 2` plugins can edit the exact same data together without losing a single field. |
-| **`open-contract-verifier check-topology`** | Proves your system has **zero circular deadlocks**, **zero secret-leak paths**, and clean hot-swappable components. |
+| **`open-contract-verifier check-topology`** | Proves your system has **zero circular deadlocks**, **zero secret-leak paths**, clean hot-swappable components, and strict **2D horizontal peer + vertical OS-layer (`V0`–`V5`) boundaries**. |
 | **`open-contract-verifier check-legal`** | Proves your **Anti-Anthropic bilateral contract** is contradiction-free and loophole-free, and compiles `LEGAL_CONTRACT.md` + Nginx/Caddy/Cloudflare/Python/Elixir `HTTP 451` firewalls. |
-| **`open-contract-verifier render-diagrams`** | Auto-draws zoomed-out and zoomed-in architecture maps (`Mermaid` + high-contrast `WCAG 2.2` SVGs + screen-reader HTML tables) straight from your contracts so docs never go stale. |
+| **`open-contract-verifier render-diagrams`** | Auto-draws zoomed-out, 6-layer vertical stack (`V5` -> `V0`), and zoomed-in architecture maps (`Mermaid` + high-contrast `WCAG 2.2` SVGs + screen-reader HTML tables) straight from your contracts so docs never go stale. |
 | **`open-contract-verifier check-publish-readiness`** | Scans your repo and Git history so you never accidentally publish personal IPs, emails, hardcoded workstation paths, or hand-rolled slop. |
 
 ---
@@ -87,11 +87,11 @@ Want to collaborate on **new models without chains, new training/inference torch
 ## 6. Under the Hood (For Systems Engineers, Auditors & Accessibility Reviewers)
 
 Underneath the simple CLI, `open-contract-verifier` connects battle-tested industrial wheels (`asn1tools`, Microsoft `z3-solver`, `networkx`, `xmlschema`, `lxml`):
-- **1-to-1 Closed `ITU-T ASN.1` $\leftrightarrow$ `ISO SMT-LIB v2` Bijection:** Runtime wires use compact telecom-grade `ASN.1` (`UPER` shrinks payloads by `>85%`; `DER` provides canonical cryptographic records) enforced by `CanonicalBijectionCodec` (`encode(decode(w)) == w`). At build/CI time, `.asn` ASTs compile automatically into `SMT-LIB v2` Algebraic Datatypes with positive `SAT` witness checks, `100%` out-of-bounds mutant kills (`UNSAT`), and AST-computed Shannon bit capacities ($\sum \log_2 |D_f|$).
-- **Zoomed-Out & Zoomed-In Architecture Atlas (`WCAG 2.2 AA/AAA`):** Browse the auto-generated diagrams in [docs/architecture/ARCHITECTURE_DIAGRAMS.md](docs/architecture/ARCHITECTURE_DIAGRAMS.md) and the screen-reader HTML matrix in [docs/architecture/accessible_port_adjacency_matrix.html](docs/architecture/accessible_port_adjacency_matrix.html).
+- **1-to-1 Closed `ITU-T ASN.1` $\leftrightarrow$ `ISO SMT-LIB v2` Bijection & 2D (`Horizontal` + `Vertical V0..V5`) Membranes:** Runtime wires use compact telecom-grade `ASN.1` (`UPER` shrinks payloads by `>85%`; `DER` provides canonical cryptographic records) enforced by `CanonicalBijectionCodec` (`encode(decode(w)) == w`) with zero direct `SEQUENCE`-inside-`SEQUENCE` coupling. At build/CI time, `.asn` ASTs compile automatically into `SMT-LIB v2` Algebraic Datatypes with positive `SAT` witness checks, `100%` out-of-bounds mutant kills (`UNSAT`), AST-computed Shannon bit capacities ($\sum \log_2 |D_f|$), Horizontal Peer Laws `H1`–`H4`, and Vertical Layer `SAP` / Abadi-Lamport Refinement Laws `V1`–`V4`.
+- **Zoomed-Out, 6-Layer Vertical Stack & Zoomed-In Architecture Atlas (`WCAG 2.2 AA/AAA`):** Browse the auto-generated diagrams in [docs/architecture/ARCHITECTURE_DIAGRAMS.md](docs/architecture/ARCHITECTURE_DIAGRAMS.md) and the screen-reader HTML matrix in [docs/architecture/accessible_port_adjacency_matrix.html](docs/architecture/accessible_port_adjacency_matrix.html).
 
 ```bash
-# Run the full 8-suite positive + adversarial negative proof test suite locally:
+# Run the full positive + adversarial negative 2D contract proof test suite locally:
 python3 -m pip install -e ".[development]"
 pytest -v
 ```

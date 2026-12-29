@@ -263,8 +263,12 @@ def execute_subcommand(parsed_arguments: argparse.Namespace) -> dict[str, Any]:
             "G_CONTRACT_3_and_4_topology_deadlock_taint_and_theories": {
                 "total_l2_leaf_black_boxes": topology_report["total_l2_leaf_black_boxes"],
                 "total_call_edges": topology_report["total_call_edges"],
+                "horizontal_peer_membrane_edges": topology_report["horizontal_peer_membrane_edges"],
+                "vertical_layer_sap_edges": topology_report["vertical_layer_sap_edges"],
+                "vertical_layer_node_counts": topology_report["vertical_layer_node_counts"],
                 "total_bidirectional_dataflow_edges": topology_report["total_bidirectional_dataflow_edges"],
                 "synchronous_rpc_call_graph_deadlock_free_dag": topology_report["synchronous_rpc_call_graph_deadlock_free_dag"],
+                "vertical_membrane_laws_v1_through_v4_verified": topology_report["vertical_membrane_laws_v1_through_v4_verified"],
                 "strict_plugin_private_contract_disjointness_verified": topology_report["strict_plugin_private_contract_disjointness_verified"],
                 "compositional_zoom_refinement_verified": topology_report["compositional_zoom_refinement_verified"],
                 "liskov_verified_swappable_groups": topology_report["liskov_verified_swappable_groups"],

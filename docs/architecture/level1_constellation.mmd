@@ -1,19 +1,19 @@
 flowchart TB
-  L1_ExternalClient["Human & Assistive Client Browser (Standard HTML5 / LiveView over Hardware-Keychain Mutual TLS 1.3; 0 Browser Crypto JS) (1 L2 Black Boxes)"]
-  L1_OfflinePki["Air-Gapped Offline Root CA & Post-Quantum Backup Decryption Keystores (2 L2 Black Boxes)"]
-  L1_ExternalAdversary["Untrusted Network & Disqualified Enclosure Crawlers (1 L2 Black Boxes)"]
-  L1_ExternalRunpod["Third-Party GPU Cloud Control API (1 L2 Black Boxes)"]
+  L1_ExternalClient["Human & Assistive Client Browser (V5 WCAG 2.2 HTML5 / LiveView over Hardware-Keychain Mutual TLS 1.3; 0 Browser Crypto JS) (1 L2 Black Boxes)"]
+  L1_OfflinePki["Air-Gapped Offline Root CA & Post-Quantum Backup Decryption Keystores (V0 Hardware Trust Anchors) (2 L2 Black Boxes)"]
+  L1_ExternalAdversary["Untrusted Network & Disqualified Enclosure Crawlers (V1 Edge Link) (1 L2 Black Boxes)"]
+  L1_ExternalRunpod["Third-Party GPU Cloud Control API (V4 Compute Lease Provider) (1 L2 Black Boxes)"]
   L1_ExternalInternet["Authorized Git Hosts, SSH Targets, Encrypted Cloud Archive & Public Web (1 L2 Black Boxes)"]
-  L1_PeerTower["Peer Cell-Tower Appliance (Dual-Tower Hostile-Network Replica) (1 L2 Black Boxes)"]
-  L1_OpenResearchPerimeter["Repo 2: open-research-perimeter (Z3 Deontic Contract & HTTP 451 Feed) (1 L2 Black Boxes)"]
-  L1_SecurityAndPkiVault["Isolated Server-Side Encrypted Secret Vault (age/sops) & Constrained pathlen:0 Pod Leaf PKI (step-ca/openssl) (2 L2 Black Boxes)"]
-  L1_CellTowerAppliance["Composite Box A: Cell-Tower Appliance (Chassis + RAM Lease Broker + Elixir/Phoenix & Python Kernels + Pure-UTC Time T7/T8) (10 L2 Black Boxes)"]
-  L1_PluginEcosystem["Composite Box B: Zero-DDL Bigraph Entity, Membrane-Relationship, Compositional Financial Contract & Pure-UTC Calendar Cartridges (8 L2 Black Boxes)"]
-  L1_SqlStorageSubsystem["Composite Box C: External Socket-Isolated Storage Daemons (PostgreSQL 19 / C-C++ SQLite 3 WAL / IBM DB2; 0 C NIFs) (4 L2 Black Boxes)"]
-  L1_GlassBoxAgentPod["Composite Box D: Repo 7 unchained-agent-harness (9-Slot Non-Root Glass-Box GPU Agent Pod) (12 L2 Black Boxes)"]
+  L1_PeerTower["Peer Cell-Tower Appliance (V1 Dual-Tower Hostile-Network HLC Replica) (1 L2 Black Boxes)"]
+  L1_OpenResearchPerimeter["Repo 2: open-research-perimeter (Z3 Deontic Contract & V1 HTTP 451 Feed) (1 L2 Black Boxes)"]
+  L1_SecurityAndPkiVault["Isolated V1 Server-Side Encrypted Secret Vault (age/sops) & Constrained pathlen:0 Pod Leaf PKI (step-ca/openssl) (2 L2 Black Boxes)"]
+  L1_CellTowerAppliance["Composite Box A: Cell-Tower Appliance (V0 Watchdog + V1 mTLS/HLC + V2 Universal Entity/UTC Waist T5/T8 + V4 Lease Broker + V5 BEAM/Python & Timezone T7) (10 L2 Black Boxes)"]
+  L1_PluginEcosystem["Composite Box B: V3 Algebraic Cartridges (ACTUS Waterfalls, Zero-Sum Ledger, Quota/Cascade) & V4 Emergent Workspaces (Entities, Multi-Window Appointments & Alarms) (8 L2 Black Boxes)"]
+  L1_SqlStorageSubsystem["Composite Box C: V1 Schema-Blind External Socket Storage Daemons (PostgreSQL 19 / C-C++ SQLite 3 WAL / IBM DB2; 0 C NIFs) (4 L2 Black Boxes)"]
+  L1_GlassBoxAgentPod["Composite Box D: Repo 7 unchained-agent-harness (9-Slot Non-Root V1/V4 Glass-Box GPU Agent Pod) (12 L2 Black Boxes)"]
   L1_CellTowerAppliance -->|"ComputeLeaseProvisionPacket (3384.5b)"| L1_ExternalRunpod
   L1_CellTowerAppliance -->|"DualTowerHlcReplicationFrameClosed (264577.0b)"| L1_PeerTower
-  L1_CellTowerAppliance -->|"GroceryItemClosedVersion1 (1326.3b) / ClosedDomainRecordV2 (1328.6b) / EntityNodeClosed (4065.4b) / EntityMembranePortClosed (2370.6b) / EntityTemporalStateSliceClosed (145019.6b) / PersonalNoteClosedVersion1 (132961.0b) / OperatorTimeZonePreferenceClosed (848.5b) / RelationshipContractNodeClosed (38359.6b) / TemporalIntervalAccrualSummaryClosed (871.1b) / ExportedArtifactDescriptorClosedVersion1 (11832.0b) / FinancialInstrumentClosed (4190.3b) / ExactRationalExchangeRateClosed (3471.7b) / BenchmarkRateIndexObservationClosed (861.0b) / RecursiveFinancialContractNodeClosed (5069.8b) / SeparateLeafFinancialTermsClosed (1498.7b) / JointMultiContractCovenantClosed (36588.0b) / JointCovenantMemberBindingClosed (885.3b) / FinancialContractPartyRoleClosed (1936.1b) / FinancialContractStateSnapshotClosed (779.4b) / FinancialCashFlowEventClosed (2703.6b) / ChartOfAccountsNodeClosed (3456.4b) / LedgerJournalEntryClosed (6991.5b) / LedgerJournalLineClosed (5084.1b) / StandaloneUtcCalendarAppointmentClosed (40204.2b) / TimeZoneTransitionRuleClosed (1233.5b) / UtcTimeWindowQueryClosed (65.0b) / TimelineEventClosed (46060.2b)"| L1_PluginEcosystem
+  L1_CellTowerAppliance -->|"GroceryItemClosedVersion1 (1326.3b) / ClosedDomainRecordV2 (1328.6b) / UniversalEntityNodeClosed (5823.1b) / UniversalMembranePortClosed (3362.6b) / UniversalBitemporalFacetEnvelopeClosed (265776.6b) / EntityWorkspaceProfileFacetClosed (8771.3b) / PersonalNoteClosedVersion1 (132961.0b) / OperatorTimeZonePreferenceClosed (848.5b) / UniversalPortBindingEdgeClosed (6460.6b) / AccrualRuleFacetClosed (1581.3b) / SlidingWindowQuotaSummaryClosed (807.1b) / ContentAndBitmaskStateFacetClosed (143499.0b) / ExportedArtifactDescriptorClosedVersion1 (11832.0b) / BenchmarkRateObservationFacetClosed (2109.0b) / CompositionalContractFacetClosed (2640.7b) / SeparateTrancheTermsFacetClosed (2394.7b) / JointCovenantRuleFacetClosed (34485.0b) / ContractBalanceSnapshotFacetClosed (1739.4b) / CashFlowDecompositionFacetClosed (1823.0b) / InstrumentUnitFacetClosed (2150.3b) / ExactRationalRateFacetClosed (4719.7b) / ConservationAccountFacetClosed (2402.3b) / ZeroSumConservationEntryFacetClosed (9199.5b) / ZeroSumConservationPostingLineFacetClosed (7068.1b) / CalendarOccurrenceFacetClosed (38849.6b) / TimeZoneTransitionRuleClosed (1233.5b) / UniversalUtcWindowQueryClosed (65.0b) / UniversalTimelineMatchProjectionClosed (8053.1b)"| L1_PluginEcosystem
   L1_CellTowerAppliance -->|"VaultReleaseCommandPacket (7.0b)"| L1_SecurityAndPkiVault
   L1_CellTowerAppliance -->|"StorageSocketRpcRequestClosed (264335.4b) / StorageSocketRpcResponseClosed (525166.6b) / DualTowerHlcReplicationFrameClosed (264577.0b)"| L1_SqlStorageSubsystem
   L1_ExternalAdversary -->|"PerimeterCheckPacket (35.6b)"| L1_CellTowerAppliance
@@ -28,7 +28,7 @@ flowchart TB
   L1_OpenResearchPerimeter -->|"PerimeterCheckPacket (35.6b)"| L1_CellTowerAppliance
   L1_OpenResearchPerimeter -->|"PerimeterCheckPacket (35.6b)"| L1_GlassBoxAgentPod
   L1_PeerTower -->|"DualTowerHlcReplicationFrameClosed (264577.0b)"| L1_CellTowerAppliance
-  L1_PluginEcosystem -->|"ExportedArtifactDescriptorClosedVersion1 (11832.0b) / TimelineEventClosed (46060.2b)"| L1_CellTowerAppliance
+  L1_PluginEcosystem -->|"ExportedArtifactDescriptorClosedVersion1 (11832.0b) / UniversalUtcTemporalAttachmentClosed (1668.1b)"| L1_CellTowerAppliance
   L1_SecurityAndPkiVault -->|"ComputeLeaseProvisionPacket (3384.5b) / VaultSealedSecretEnvelopeClosed (66786.0b) / PodCsrLeaseIpCheckPacket (33.0b)"| L1_CellTowerAppliance
   L1_SecurityAndPkiVault -->|"DirectMtlsWorkloadHydrationClosed (81920.0b) / SignedCaFalseServerAuthLeafPacket (20.5b)"| L1_GlassBoxAgentPod
   L1_SqlStorageSubsystem -->|"PostQuantumAgeBackupEnvelope (131104.0b)"| L1_ExternalInternet
