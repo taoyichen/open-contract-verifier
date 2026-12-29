@@ -1,8 +1,9 @@
 MainframeClosedSystemContracts DEFINITIONS AUTOMATIC TAGS ::= BEGIN
 
     -- =========================================================================
-    -- 1. Legal Perimeter, Slot Control, Server-Side Encrypted Vault, Constrained
-    --    Pod Leaf PKI (`0` Browser WebCrypto JS!) & GPU Compute Lease Contracts
+    -- 1. Legal Perimeter, Slot Control, Server-Side Encrypted Vault (`V1`),
+    --    Constrained Pod Leaf PKI (`V2`), and GPU Compute Lease Contracts
+    --    (`0` Direct Composite-to-Composite Contract Coupling!)
     -- =========================================================================
 
     PerimeterDecisionKind ::= ENUMERATED {
@@ -89,6 +90,7 @@ MainframeClosedSystemContracts DEFINITIONS AUTOMATIC TAGS ::= BEGIN
     }
 
     PodLoadingProfileClosed ::= SEQUENCE {
+        profileIdentifier           UTF8String (SIZE (1..64)),
         contextWindowTokens         INTEGER (4096..1048576),
         offloadedGpuLayers          INTEGER (0..999),
         flashAttentionEnabled       BOOLEAN,
@@ -135,7 +137,15 @@ MainframeClosedSystemContracts DEFINITIONS AUTOMATIC TAGS ::= BEGIN
 
     ComputeLeaseProvisionPacket ::= SEQUENCE {
         cloudProviderApiKey         UTF8String (SIZE (16..256)),
-        loadingProfile              PodLoadingProfileClosed
+        loadingProfileUri           UTF8String (SIZE (8..160)),
+        contextWindowTokens         INTEGER (4096..1048576),
+        offloadedGpuLayers          INTEGER (0..999),
+        flashAttentionEnabled       BOOLEAN,
+        cacheTypeKey                KeyValueQuantizationEnum,
+        cacheTypeValue              KeyValueQuantizationEnum,
+        maximumHourlyRateCentsUsd   INTEGER (1..250),
+        maximumRuntimeMinutes       INTEGER (1..360),
+        idleShutdownMinutes         INTEGER (1..60)
     }
 
     PodPublicPkcs10CsrPacket ::= SEQUENCE {
@@ -151,8 +161,14 @@ MainframeClosedSystemContracts DEFINITIONS AUTOMATIC TAGS ::= BEGIN
 
     PodContainerLaunchPacketClosed ::= SEQUENCE {
         leaseSlotIndex              INTEGER (0..15),
-        loadingProfile              PodLoadingProfileClosed,
-        enforcedLeafRole            ServerLeafRoleEnum
+        enforcedLeafRole            ServerLeafRoleEnum,
+        contextWindowTokens         INTEGER (4096..1048576),
+        offloadedGpuLayers          INTEGER (0..999),
+        flashAttentionEnabled       BOOLEAN,
+        cacheTypeKey                KeyValueQuantizationEnum,
+        cacheTypeValue              KeyValueQuantizationEnum,
+        maximumRuntimeMinutes       INTEGER (1..360),
+        idleShutdownMinutes         INTEGER (1..60)
     }
 
     LeaseExitReasonEnum ::= ENUMERATED {
@@ -197,7 +213,7 @@ MainframeClosedSystemContracts DEFINITIONS AUTOMATIC TAGS ::= BEGIN
 
     WorkspaceSystemConfigurationClosed ::= SEQUENCE {
         configurationIdentifier             UTF8String (SIZE (8..36)),
-        activeTimeZoneIdentifier            UTF8String (SIZE (1..128)),
+        activeOperatingIanaTimeZone         UTF8String (SIZE (3..64)),
         selfUpgradeQueued                   BOOLEAN,
         manualPeerSynchronizationQueued     BOOLEAN
     }
@@ -217,10 +233,8 @@ MainframeClosedSystemContracts DEFINITIONS AUTOMATIC TAGS ::= BEGIN
     }
 
     -- =========================================================================
-    -- 2. Socket-Isolated External Storage Engine Contracts (`0` C NIFs, `0` Baked-In DBs)
-    --    Every storage engine (`PostgreSQL 19`, standalone C/C++ `SQLite 3 WAL` socket
-    --    daemon, `IBM Mainframe DB2`) runs in its own external process speaking pure
-    --    canonical `ITU-T X.690 ASN.1 DER` over a Unix/TCP socket!
+    -- 2. Contract-Decoupled External Storage Socket & Dual-Tower HLC Replication
+    --    (`0` In-Process C NIFs, `0` Embedded Business Schemas!)
     -- =========================================================================
 
     StorageSocketOperationKindEnum ::= ENUMERATED {
@@ -254,8 +268,19 @@ MainframeClosedSystemContracts DEFINITIONS AUTOMATIC TAGS ::= BEGIN
         canonicalDerResultPayload       OCTET STRING (SIZE (0..65536))
     }
 
+    DualTowerHlcReplicationFrameClosed ::= SEQUENCE {
+        targetContractUri               UTF8String (SIZE (8..160)),
+        targetContractVersion           UTF8String (SIZE (5..32)),
+        recordIdentifier                UTF8String (SIZE (8..36)),
+        hybridLogicalClock              INTEGER (0..18446744073709551615),
+        recordedAtUtcSeconds            INTEGER (0..4294967295),
+        isTombstoneDelete               BOOLEAN,
+        canonicalDerSha256Hex           UTF8String (SIZE (64)),
+        canonicalDerPayloadBytes        OCTET STRING (SIZE (0..32768))
+    }
+
     -- =========================================================================
-    -- 3. Reference Template Plugins (Grocery Checklist Version 1 <-> Version 2)
+    -- 3. Standalone Template Starter Examples (Grocery V1 <-> V2 Lens & Starter)
     -- =========================================================================
 
     PurchaseStatusEnum ::= ENUMERATED {
@@ -286,99 +311,88 @@ MainframeClosedSystemContracts DEFINITIONS AUTOMATIC TAGS ::= BEGIN
         aisleCategory               AisleCategoryEnum
     }
 
-    ApplicationRecordClosedVersion1 ::= SEQUENCE {
+    PersonalNoteClosedVersion1 ::= SEQUENCE {
         recordIdentifier            UTF8String (SIZE (8..36)),
-        applicationSubjectTitle     UTF8String (SIZE (1..200)),
-        submissionDeadlineEpochDays INTEGER (1..100000),
-        requiresCalendarAlert       BOOLEAN
+        noteTitle                   UTF8String (SIZE (1..200)),
+        markdownBodyText            UTF8String (SIZE (1..16384)),
+        pinnedToDashboard           BOOLEAN
+    }
+
+    ApplicationRecordClosedVersion1 ::= SEQUENCE {
+        recordIdentifier                UTF8String (SIZE (8..36)),
+        applicationSubjectTitle         UTF8String (SIZE (1..200)),
+        submissionDeadlineUtcSeconds    INTEGER (0..4294967295),
+        requiresCalendarAlert           BOOLEAN
     }
 
     DeadlineProjectionEntryClosedVersion1 ::= SEQUENCE {
-        sourceRecordIdentifier      UTF8String (SIZE (8..36)),
-        calendarSummaryTitle        UTF8String (SIZE (1..200)),
-        deadlineEpochDays           INTEGER (1..100000),
-        alertActive                 BOOLEAN
+        sourceRecordIdentifier          UTF8String (SIZE (8..36)),
+        calendarSummaryTitle            UTF8String (SIZE (1..200)),
+        deadlineUtcSeconds              INTEGER (0..4294967295),
+        alertActive                     BOOLEAN
     }
 
     -- =========================================================================
-    -- 4. Separated Core Time Plumbing Contracts (`Node T7` & `Node T8`)
-    --    - `T7_ReferenceClockAndZoneAuthority`: Active Timezone & Today's Civil Date
-    --    - `T8_TemporalTimelineIndex`: Domain-Blind 3-Species Time Commitment Index
-    --    Unbundled pure contracts: zero reaching into any workspace black box!
+    -- 4. Pure UTC Time & IANA Timezone Boundary Translation Contracts (`T7` & `T8`)
+    --    - ONE time primitive everywhere: `[startUtcEpochSeconds, endUtcEpochSeconds]`
+    --    - Point events: `startUtcEpochSeconds == endUtcEpochSeconds` (duration = 0)
+    --    - Multi-day or timed spans: `startUtcEpochSeconds < endUtcEpochSeconds`
+    --    - Repeating series: concrete UTC events linked by `seriesGroupIdentifier`
+    --    - Timezone table (`TimeZoneTransitionRuleClosed`) + active operating timezone
+    --      (`OperatorTimeZonePreferenceClosed`, e.g. `Asia/Shanghai` Beijing Time)
+    --      translate purely at the human display & input boundary!
     -- =========================================================================
 
-    ReferenceClockAndTimeZoneContract ::= SEQUENCE {
-        activeIanaTimeZone              UTF8String (SIZE (3..64)),
-        currentUtcEpochSeconds          INTEGER (0..4294967295),
-        currentLocalCivilEpochDays      INTEGER (0..100000),
-        utcOffsetMinutes                INTEGER (-720..840)
+    TimeZoneTransitionRuleClosed ::= SEQUENCE {
+        ruleIdentifier                  UTF8String (SIZE (8..64)),
+        ianaTimeZoneIdentifier          UTF8String (SIZE (3..64)),
+        transitionStartUtcSeconds       INTEGER (0..4294967295),
+        transitionEndUtcSeconds         INTEGER (0..4294967295),
+        utcOffsetSeconds                INTEGER (-43200..50400),
+        isDaylightSavingOffset          BOOLEAN,
+        zoneAbbreviationLabel           UTF8String (SIZE (1..16))
     }
 
-    ExactUtcInstantSpanClosed ::= SEQUENCE {
+    OperatorTimeZonePreferenceClosed ::= SEQUENCE {
+        preferenceIdentifier            UTF8String (SIZE (8..36)),
+        activeOperatingIanaTimeZone     UTF8String (SIZE (3..64)),
+        currentActiveUtcOffsetSeconds   INTEGER (-43200..50400),
+        updatedAtUtcSeconds             INTEGER (0..4294967295)
+    }
+
+    TimelineEventClosed ::= SEQUENCE {
+        eventIdentifier                 UTF8String (SIZE (4..128)),
+        seriesGroupIdentifier           UTF8String (SIZE (0..64)),
+        sourceArtifactUri               UTF8String (SIZE (8..160)),
+        producerModuleIdentifier        UTF8String (SIZE (3..64)),
+        categoryBadgeLabel              UTF8String (SIZE (1..80)),
+        eventTitle                      UTF8String (SIZE (1..300)),
         startUtcEpochSeconds            INTEGER (0..4294967295),
-        endUtcEpochSeconds              INTEGER (0..4294967295)
-    }
-
-    FloatingCivilDateSpanClosed ::= SEQUENCE {
-        startCivilEpochDays             INTEGER (0..100000),
-        endInclusiveCivilEpochDays      INTEGER (0..100000)
-    }
-
-    RollingCadenceScheduleRuleClosed ::= SEQUENCE {
-        hasLastCompletedCivilDate       BOOLEAN,
-        lastCompletedCivilEpochDays     INTEGER (0..100000),
-        cadencePeriodDays               INTEGER (1..365)
-    }
-
-    TemporalScheduleSpecChoice ::= CHOICE {
-        exactUtcInstantSpan             ExactUtcInstantSpanClosed,
-        floatingCivilDateSpan           FloatingCivilDateSpanClosed,
-        rollingCadenceRule              RollingCadenceScheduleRuleClosed
-    }
-
-    TemporalCommitmentEnvelopeClosed ::= SEQUENCE {
-        commitmentIdentifier            UTF8String (SIZE (4..128)),
-        sourceRecordIdentifier          UTF8String (SIZE (8..36)),
-        producerPluginIdentifier        UTF8String (SIZE (3..64)),
-        scheduleSpec                    TemporalScheduleSpecChoice,
-        categoryBadgeLabel              UTF8String (SIZE (1..80)),
-        commitmentTitle                 UTF8String (SIZE (1..300)),
+        endUtcEpochSeconds              INTEGER (0..4294967295),
         isCompleted                     BOOLEAN,
+        reminderLeadSeconds             INTEGER (0..604800),
         deepLinkRoutePath               UTF8String (SIZE (1..255)),
         externalReferenceUrl            UTF8String (SIZE (0..600)),
-        summaryNotes                    UTF8String (SIZE (0..4096)),
-        rfc5545AlarmOffsetMinutes       INTEGER (-10080..0)
+        summaryNotes                    UTF8String (SIZE (0..4096))
     }
 
-    TemporalWindowQueryContract ::= SEQUENCE {
-        windowStartCivilEpochDays        INTEGER (0..100000),
-        windowEndInclusiveCivilEpochDays INTEGER (0..100000),
-        viewerIanaTimeZone               UTF8String (SIZE (3..64)),
-        viewerUtcOffsetMinutes           INTEGER (-720..840),
-        includeCompletedCommitments      BOOLEAN
-    }
-
-    ResolvedCalendarWindowItemClosed ::= SEQUENCE {
-        commitmentIdentifier            UTF8String (SIZE (4..128)),
-        sourceRecordIdentifier          UTF8String (SIZE (8..36)),
-        producerPluginIdentifier        UTF8String (SIZE (3..64)),
-        categoryBadgeLabel              UTF8String (SIZE (1..80)),
-        commitmentTitle                 UTF8String (SIZE (1..300)),
-        localStartCivilEpochDays        INTEGER (0..100000),
-        localEndInclusiveCivilEpochDays INTEGER (0..100000),
-        localizedStartUtcEpochSeconds   INTEGER (0..4294967295),
-        localizedEndUtcEpochSeconds     INTEGER (0..4294967295),
-        hasSpecificClockTime            BOOLEAN,
-        isCompleted                     BOOLEAN,
-        deepLinkRoutePath               UTF8String (SIZE (1..255)),
-        externalReferenceUrl            UTF8String (SIZE (0..600)),
-        summaryNotes                    UTF8String (SIZE (0..4096)),
-        rfc5545AlarmOffsetMinutes       INTEGER (-10080..0)
+    UtcTimeWindowQueryClosed ::= SEQUENCE {
+        windowStartUtcEpochSeconds      INTEGER (0..4294967295),
+        windowEndUtcEpochSeconds        INTEGER (0..4294967295),
+        includeCompletedEvents          BOOLEAN
     }
 
     -- =========================================================================
-    -- 5. Neutral Cross-Workspace Artifact Link Contracts (`Node T5`)
-    --    Opaque public handles (`Z3` non-interference) + typed URI relationships!
+    -- 5. Unified Recursive Entity & Cell-Membrane Relationship Graph Contracts
+    --    (Milner Bigraphs + Yoneda Membrane Ports + SQL:2011 Bitemporal UTC Slices)
+    --    - `EntityNodeClosed`: recursive `Entity -> Sub-Entity` containment forest
+    --      unifying people, schools, labs, employers, banks, embassies, IDs/visas,
+    --      leases/vehicles, knowledge notes/rules, external Drive/Git links,
+    --      applications/projects, and course units!
+    --    - `EntityMembranePortClosed`: the exposed cell membrane surface of an entity.
+    --    - `EntityTemporalStateSliceClosed`: append-only UTC validity history of an entity.
+    --    - `RelationshipContractNodeClosed`: recursive `Contract -> Sub-Contract`
+    --      relationships binding exposed membrane ports over UTC `[start, end]`!
     -- =========================================================================
 
     ExportedArtifactDescriptorClosedVersion1 ::= SEQUENCE {
@@ -391,401 +405,346 @@ MainframeClosedSystemContracts DEFINITIONS AUTOMATIC TAGS ::= BEGIN
         externalReferenceUrl            UTF8String (SIZE (0..600))
     }
 
-    ArtifactLinkRelationKindEnum ::= ENUMERATED {
-        issuedOrManagedByActor(0),
-        targetsActorOrSupervisor(1),
-        supportingReferenceAttachment(2),
-        annotatedByKnowledgeNode(3),
-        qualifiesUnderStatutoryRule(4),
-        citesProofOfWorkDeliverable(5),
-        counterpartyForContract(6),
-        relatedDependency(7)
+    EntityArchetypeKindEnum ::= ENUMERATED {
+        personOrIndividualContact(0),
+        organizationOrInstitution(1),
+        departmentLabOrSubUnit(2),
+        jurisdictionOrStatutoryProgram(3),
+        credentialPermitOrIdentityDocument(4),
+        accountLeaseVehicleOrPhysicalAsset(5),
+        knowledgeNoteResearchOrPolicyRule(6),
+        externalCloudOrGitFileReference(7),
+        ventureApplicationOrPublication(8),
+        curriculumCourseOrMasteryUnit(9)
     }
 
-    TypedCrossArtifactLinkClosedVersion1 ::= SEQUENCE {
+    MembranePortDirectionEnum ::= ENUMERATED {
+        providesCapabilityOut(0),
+        requiresDependencyIn(1),
+        bidirectionalPeerCommitment(2)
+    }
+
+    EntityNodeClosed ::= SEQUENCE {
         recordIdentifier                UTF8String (SIZE (8..36)),
-        subjectArtifactUri              UTF8String (SIZE (8..160)),
-        objectArtifactUri               UTF8String (SIZE (8..160)),
-        relationKind                    ArtifactLinkRelationKindEnum,
-        relationSummaryNote             UTF8String (SIZE (0..300))
+        entityUri                       UTF8String (SIZE (8..160)),
+        entityArchetype                 EntityArchetypeKindEnum,
+        hasParentEntity                 BOOLEAN,
+        parentEntityIdentifier          UTF8String (SIZE (0..36)),
+        containmentDepth                INTEGER (0..16),
+        canonicalName                   UTF8String (SIZE (1..255)),
+        isoCountryOrScopeCode           UTF8String (SIZE (0..16)),
+        createdAtUtcSeconds             INTEGER (0..4294967295),
+        isArchived                      BOOLEAN
     }
 
-    -- =========================================================================
-    -- 6. Workspace M1 — People, Schools & Organizations (`/directory/`)
-    --    One shared directory of universities, professors, employers, banks,
-    --    embassies, landlords, utilities, and contacts (0 duplicate institution lists!)
-    -- =========================================================================
-
-    DirectoryActorKindEnum ::= ENUMERATED {
-        governmentIssuingAgency(0),
-        embassyConsulateOrVisaPost(1),
-        financialInstitutionOrBank(2),
-        universitySchoolOrResearchLab(3),
-        employerOrCorporateEntity(4),
-        landlordPropertyOrUtilityProvider(5),
-        vehicleOrInsuranceAuthority(6),
-        individualSupervisorRecruiterOrContact(7),
-        generalCounterparty(8)
+    EntityMembranePortClosed ::= SEQUENCE {
+        recordIdentifier                UTF8String (SIZE (8..36)),
+        ownerEntityIdentifier           UTF8String (SIZE (8..36)),
+        membranePortName                UTF8String (SIZE (1..64)),
+        portDirection                   MembranePortDirectionEnum,
+        acceptedPortContractUri         UTF8String (SIZE (8..160)),
+        isActive                        BOOLEAN
     }
 
-    ContactOutreachStageEnum ::= ENUMERATED {
-        notApplicableOrDirectoryOnly(0),
-        identified(1),
-        reviewingBackgroundOrPapers(2),
-        readyToContact(3),
-        initialOutreachSent(4),
-        followUpDue(5),
-        repliedPositive(6),
-        meetingScheduled(7),
-        activeRelationshipOrSupervisor(8),
-        closedOrUnavailable(9)
+    EntityTemporalStateSliceClosed ::= SEQUENCE {
+        recordIdentifier                UTF8String (SIZE (8..36)),
+        ownerEntityIdentifier           UTF8String (SIZE (8..36)),
+        sliceSequenceNumber             INTEGER (1..100000),
+        validFromUtcSeconds             INTEGER (0..4294967295),
+        validUntilUtcSeconds            INTEGER (0..4294967295),
+        recordedAtUtcSeconds            INTEGER (0..4294967295),
+        lifecycleStatusTag              UTF8String (SIZE (1..64)),
+        headlineTitle                   UTF8String (SIZE (1..300)),
+        registrationOrReferenceCode     UTF8String (SIZE (0..128)),
+        externalLocatorUrl              UTF8String (SIZE (0..600)),
+        secondaryMirrorPath             UTF8String (SIZE (0..500)),
+        contentSha256Hex                UTF8String (SIZE (0..64)),
+        completionMaskBits              INTEGER (0..1024),
+        pinnedToOverview                BOOLEAN,
+        markdownOrStructuredBody        UTF8String (SIZE (0..16384))
     }
 
-    DirectoryActorNodeClosedVersion1 ::= SEQUENCE {
-        recordIdentifier                    UTF8String (SIZE (8..36)),
-        actorKind                           DirectoryActorKindEnum,
-        hasParentOrganization               BOOLEAN,
-        parentOrganizationIdentifier        UTF8String (SIZE (0..36)),
-        displayName                         UTF8String (SIZE (1..255)),
-        roleTitleOrSector                   UTF8String (SIZE (0..128)),
-        isoCountryCode                      UTF8String (SIZE (2)),
-        regionProvinceOrState               UTF8String (SIZE (0..128)),
-        cityOrBranchLocation                UTF8String (SIZE (0..300)),
-        officialRegistryOrDliCode           UTF8String (SIZE (0..64)),
-        portalOrHomepageUrl                 UTF8String (SIZE (0..500)),
-        scholarOrSecondaryUrl               UTF8String (SIZE (0..500)),
-        contactEmailOrPhone                 UTF8String (SIZE (0..300)),
-        supportsWorkPermitOrNomination      BOOLEAN,
-        outreachStage                       ContactOutreachStageEnum,
-        priorityRank                        INTEGER (1..10),
-        hasLastContactedDate                BOOLEAN,
-        lastContactedCivilEpochDays         INTEGER (0..100000),
-        hasNextFollowUpDate                 BOOLEAN,
-        nextFollowUpCivilEpochDays          INTEGER (0..100000),
-        proceduresAndAlignmentNotes         UTF8String (SIZE (0..4096))
+    RelationshipContractKindEnum ::= ENUMERATED {
+        issuedOrAuthorizedBy(0),
+        credentialOnFileRequiresRenewalSync(1),
+        affiliatedEmployedOrSupervisedBy(2),
+        applicationOrDossierSubmission(3),
+        deliverableSubContractRequirement(4),
+        jurisdictionStatusOrPresenceSpan(5),
+        skilledWorkAuthorizationSpan(6),
+        citesSupportingEvidenceOrRule(7),
+        generalBilateralMembraneContract(8)
     }
 
-    ActorInteractionLogClosedVersion1 ::= SEQUENCE {
-        recordIdentifier                    UTF8String (SIZE (8..36)),
-        actorIdentifier                     UTF8String (SIZE (8..36)),
-        interactionCivilEpochDays           INTEGER (0..100000),
-        communicationChannel                UTF8String (SIZE (1..64)),
-        subjectOrTopic                      UTF8String (SIZE (1..255)),
-        messageOrMeetingSummary             UTF8String (SIZE (0..4096)),
-        outcomeOrNextStep                   UTF8String (SIZE (0..255))
-    }
-
-    -- =========================================================================
-    -- 7. Workspace M2 — Notes, Rules & Document Links (`/notes-and-documents/`)
-    --    Editable hierarchical notes, research plans, pathway rules & policy updates
-    --    (with raw `.txt` export) + zero-blob Google Drive / iCloud / Git document links!
-    -- =========================================================================
-
-    PersonalNoteClosedVersion1 ::= SEQUENCE {
-        recordIdentifier                    UTF8String (SIZE (8..36)),
-        noteTitle                           UTF8String (SIZE (1..200)),
-        markdownBodyText                    UTF8String (SIZE (1..16384)),
-        pinnedToDashboard                   BOOLEAN
-    }
-
-    KnowledgeNodeArchetypeEnum ::= ENUMERATED {
-        generalNoteScratchOrChecklist(0),
-        researchTopicOrLiteratureNode(1),
-        statutoryPathwayOrEligibilityRule(2),
-        policyAnnouncementOrChangeLog(3)
-    }
-
-    HierarchicalKnowledgeNodeClosedVersion2 ::= SEQUENCE {
-        recordIdentifier                    UTF8String (SIZE (8..36)),
-        hasParentNode                       BOOLEAN,
-        parentNodeIdentifier                UTF8String (SIZE (0..36)),
-        nodeArchetype                       KnowledgeNodeArchetypeEnum,
-        nodeTitle                           UTF8String (SIZE (1..255)),
-        jurisdictionOrDomainTag             UTF8String (SIZE (0..128)),
-        statuteOrStreamReference            UTF8String (SIZE (0..255)),
-        officialSourceUrl                   UTF8String (SIZE (0..500)),
-        requiresSponsorOrOffer              BOOLEAN,
-        qualifiesGraduateWithoutOffer       BOOLEAN,
-        minimumLanguageOrScoreNote          UTF8String (SIZE (0..128)),
-        hasEffectiveOrVerifiedDate          BOOLEAN,
-        effectiveOrVerifiedCivilEpochDays   INTEGER (0..100000),
-        markdownBodyText                    UTF8String (SIZE (0..16384)),
-        pinnedToDashboard                   BOOLEAN,
-        isActive                            BOOLEAN
-    }
-
-    ExternalReferenceCategoryEnum ::= ENUMERATED {
-        identityOrCivilDocumentScan(0),
-        academicTranscriptOrDiploma(1),
-        regulatoryOrVisaPacket(2),
-        careerResumeOrReferenceLetter(3),
-        languageOrStandardizedTestReport(4),
-        financialStatementOrTaxRecord(5),
-        contractLeaseOrInsurancePolicy(6),
-        gitRepositoryOrCodeArchive(7),
-        researchPaperOrGeneralReference(8)
-    }
-
-    ExternalArtifactReferenceClosedVersion1 ::= SEQUENCE {
-        recordIdentifier                    UTF8String (SIZE (8..36)),
-        fullEnglishTitle                    UTF8String (SIZE (1..300)),
-        referenceCategory                   ExternalReferenceCategoryEnum,
-        hasDocumentDate                     BOOLEAN,
-        documentCivilEpochDays              INTEGER (0..100000),
-        hasExpirationDate                   BOOLEAN,
-        expirationCivilEpochDays            INTEGER (0..100000),
-        plainEnglishSummary                 UTF8String (SIZE (0..4000)),
-        searchableExtractedText             UTF8String (SIZE (0..16384)),
-        cloudDriveOrMirrorUrl               UTF8String (SIZE (0..600)),
-        secondarySyncRelativePath           UTF8String (SIZE (0..500)),
-        localWorkstationFilePath            UTF8String (SIZE (0..600)),
-        originalFilename                    UTF8String (SIZE (0..300)),
-        mimeType                            UTF8String (SIZE (0..128)),
-        fileSizeBytes                       INTEGER (0..1099511627776),
-        sha256ChecksumHex                   UTF8String (SIZE (0..64))
-    }
-
-    -- =========================================================================
-    -- 8. Workspace M3 — IDs, Leases, Vehicles & Update Checklists (`/ids-and-assets/`)
-    --    Passports, IDs, visas, bank cards, leases, utilities, driver licenses, and cars
-    --    + 1-click renewal checklist ("who has my old passport/address on file?")
-    -- =========================================================================
-
-    HeldAssetCategoryEnum ::= ENUMERATED {
-        nationalIdentityCard(0),
-        passport(1),
-        visaOrStatusPermit(2),
-        officialCertificateOrClearance(3),
-        diplomaOrAcademicCredential(4),
-        bankCardOrFinancialAccount(5),
-        leaseOrTenancyAgreement(6),
-        utilityOrTelecomAccount(7),
-        driverLicense(8),
-        vehicleRegistration(9),
-        insurancePolicy(10),
-        registeredAddressOrContactProfile(11),
-        otherHeldAsset(12)
-    }
-
-    HeldAssetLifecycleStatusEnum ::= ENUMERATED {
-        active(0),
-        pendingRenewalOrUpdate(1),
-        expired(2),
-        supersededOrClosed(3)
-    }
-
-    DependencyCascadeRoleEnum ::= ENUMERATED {
-        credentialOnFileAtInstitution(0),
-        endorsementAttachedToAsset(1),
-        tiedLeaseOrSublease(2),
-        tiedUtilityOrPropertyService(3),
-        vehicleLicenseOrRegistrationTie(4),
-        supportingRequirementDependency(5),
-        generalDownstreamDependency(6)
-    }
-
-    HeldCredentialOrAssetClosedVersion1 ::= SEQUENCE {
-        recordIdentifier                    UTF8String (SIZE (8..36)),
-        assetTitle                          UTF8String (SIZE (1..300)),
-        assetCategory                       HeldAssetCategoryEnum,
-        lifecycleStatus                     HeldAssetLifecycleStatusEnum,
-        documentAccountOrRegistrationNumber UTF8String (SIZE (0..255)),
-        issuingCountryOrJurisdiction        UTF8String (SIZE (0..128)),
-        hasIssueDate                        BOOLEAN,
-        issueCivilEpochDays                 INTEGER (0..100000),
-        hasExpirationDate                   BOOLEAN,
-        expirationCivilEpochDays            INTEGER (0..100000),
-        addressOnFile                       UTF8String (SIZE (0..500)),
-        phoneOrContactOnFile                UTF8String (SIZE (0..255)),
-        emitToTemporalIndex                 BOOLEAN,
-        hasCustomReminderDate               BOOLEAN,
-        customReminderCivilEpochDays        INTEGER (0..100000),
-        hasSupersededByAsset                BOOLEAN,
-        supersededByAssetIdentifier         UTF8String (SIZE (0..36)),
-        assetNotes                          UTF8String (SIZE (0..4096))
-    }
-
-    DownstreamUpdateDependencyClosedVersion1 ::= SEQUENCE {
-        recordIdentifier                    UTF8String (SIZE (8..36)),
-        sourceAssetIdentifier               UTF8String (SIZE (8..36)),
-        targetActorOrAssetArtifactUri       UTF8String (SIZE (8..160)),
-        cascadeRole                         DependencyCascadeRoleEnum,
-        isUpdatedAndCurrent                 BOOLEAN,
-        updateRequiredReason                UTF8String (SIZE (0..300)),
-        hasLastVerifiedOrVisitedDate        BOOLEAN,
-        lastVerifiedOrVisitedCivilEpochDays INTEGER (0..100000),
-        emitTargetVisitToTemporalIndex      BOOLEAN,
-        hasTargetVisitDate                  BOOLEAN,
-        targetVisitCivilEpochDays           INTEGER (0..100000),
-        visitLogAndNotes                    UTF8String (SIZE (0..4096))
-    }
-
-    -- =========================================================================
-    -- 9. Workspace M4 — Applications, Projects & Publishing (`/applications-and-publishing/`)
-    --    Grad school applications, job applications, immigration filings, and public
-    --    proof-of-work posts — all with deliverable checklists & publishing cadences!
-    -- =========================================================================
-
-    VenturePipelineLaneEnum ::= ENUMERATED {
-        academicProgramAdmission(0),
-        careerOpportunityOrRole(1),
-        regulatoryOrImmigrationDossier(2),
-        publicProofOfWorkPublication(3),
-        generalStrategicVenture(4)
-    }
-
-    VentureLifecycleStageEnum ::= ENUMERATED {
-        ideaOrMonitoring(0),
-        researchingOrDrafting(1),
-        preparingEvidenceOrDocuments(2),
-        readyOrEligibleInPool(3),
-        invitationOrReferralReceived(4),
-        submittedOrApplied(5),
-        interviewingOrUnderReview(6),
-        succeededAdmittedOfferedOrPublished(7),
-        featuredProofOfWork(8),
-        closedDeclinedOrSuperseded(9)
-    }
-
-    StageGatedVentureClosedVersion1 ::= SEQUENCE {
-        recordIdentifier                           UTF8String (SIZE (8..36)),
-        ventureLane                                VenturePipelineLaneEnum,
-        lifecycleStage                             VentureLifecycleStageEnum,
-        ventureTitle                               UTF8String (SIZE (1..255)),
-        programDepartmentOrRoleSubtitle            UTF8String (SIZE (0..255)),
-        intakeTermOrCategoryTag                    UTF8String (SIZE (0..64)),
-        hasOutputChannel                           BOOLEAN,
-        outputChannelIdentifier                    UTF8String (SIZE (0..36)),
-        occupationOrDegreeClassificationCode       UTF8String (SIZE (0..32)),
-        includesCoopOrWorkAuthorizationEligibility BOOLEAN,
-        externalPortalOrPublicUrl                  UTF8String (SIZE (0..500)),
-        referenceNumberOrCompensationNote          UTF8String (SIZE (0..160)),
-        financialEstimateMinorUnits                INTEGER (0..1000000000),
-        hasEarlyPriorityDeadline                   BOOLEAN,
-        earlyPriorityDeadlineCivilEpochDays        INTEGER (0..100000),
-        hasPrimaryDeadlineOrActionDate             BOOLEAN,
-        primaryDeadlineOrActionCivilEpochDays      INTEGER (0..100000),
-        hasSubmittedOrPublishedDate                BOOLEAN,
-        submittedOrPublishedCivilEpochDays         INTEGER (0..100000),
-        strategyRequirementsAndOutcomeNotes        UTF8String (SIZE (0..4096))
-    }
-
-    VentureDeliverableChecklistItemClosedVersion1 ::= SEQUENCE {
-        recordIdentifier                        UTF8String (SIZE (8..36)),
-        ventureIdentifier                       UTF8String (SIZE (8..36)),
-        deliverableTitle                        UTF8String (SIZE (1..255)),
-        isCompleted                             BOOLEAN,
-        hasDueDate                              BOOLEAN,
-        dueCivilEpochDays                       INTEGER (0..100000),
-        verificationNotes                       UTF8String (SIZE (0..300))
-    }
-
-    RecurringOutputChannelClosedVersion1 ::= SEQUENCE {
-        recordIdentifier                        UTF8String (SIZE (8..36)),
-        platformOrChannelName                   UTF8String (SIZE (1..64)),
-        handleOrIdentifier                      UTF8String (SIZE (1..128)),
-        channelProfileUrl                       UTF8String (SIZE (1..500)),
-        positioningHeadline                     UTF8String (SIZE (0..280)),
-        currentFocusGoal                        UTF8String (SIZE (0..2000)),
-        targetCadenceDays                       INTEGER (1..365),
-        hasLastPublishedDate                    BOOLEAN,
-        lastPublishedCivilEpochDays             INTEGER (0..100000),
-        isActive                                BOOLEAN
-    }
-
-    -- =========================================================================
-    -- 10. Workspace M5 — Residency, Visas & Work History (`/residency-and-visas/`)
-    --     Non-overlapping `[start, end)` visa validity, travel/physical presence, and
-    --     skilled work periods + Citizenship (`1,095`-day `0.5x`-capped) & PR calculators!
-    -- =========================================================================
-
-    ComplianceTimelinePartitionEnum ::= ENUMERATED {
-        legalStatusValidityTimeline(0),
-        physicalPresenceLocationTimeline(1),
-        skilledEmploymentTimeline(2)
-    }
-
-    AccrualCreditWeightKindEnum ::= ENUMERATED {
-        zeroExcludedCredit(0),
+    AccrualWeightCategoryEnum ::= ENUMERATED {
+        zeroExcludedWeight(0),
         halfWeightTemporaryCapped(1),
         fullWeightQualifying(2)
     }
 
-    OccupationSkillTierEnum ::= ENUMERATED {
-        tier0Management(0),
-        tier1DegreeProfessional(1),
-        tier2TechnicalSupervisory(2),
-        tier3IntermediateSkilled(3),
-        tier4Or5Entry(4)
-    }
-
-    NonOverlappingComplianceIntervalClosedVersion1 ::= SEQUENCE {
+    RelationshipContractNodeClosed ::= SEQUENCE {
         recordIdentifier                        UTF8String (SIZE (8..36)),
-        timelinePartition                       ComplianceTimelinePartitionEnum,
-        partitionScopeKey                       UTF8String (SIZE (1..64)),
-        intervalTitleOrPermitDescription        UTF8String (SIZE (1..255)),
-        startCivilEpochDays                     INTEGER (0..100000),
-        endExclusiveCivilEpochDays              INTEGER (1..100001),
-        isoCountryCode                          UTF8String (SIZE (2)),
-        regionProvinceOrLocation                UTF8String (SIZE (0..128)),
-        countsInTargetJurisdiction              BOOLEAN,
-        accrualWeightKind                       AccrualCreditWeightKindEnum,
-        hoursPerWeekTenths                      INTEGER (0..1680),
-        occupationClassificationCode            UTF8String (SIZE (0..16)),
-        skillTier                               OccupationSkillTierEnum,
+        relationshipContractUri                 UTF8String (SIZE (8..160)),
+        relationshipKind                        RelationshipContractKindEnum,
+        hasParentRelationshipContract           BOOLEAN,
+        parentRelationshipContractIdentifier    UTF8String (SIZE (0..36)),
+        subContractDepth                        INTEGER (0..16),
+        subjectEntityUri                        UTF8String (SIZE (8..160)),
+        subjectMembranePortName                 UTF8String (SIZE (1..64)),
+        objectEntityUri                         UTF8String (SIZE (8..160)),
+        objectMembranePortName                  UTF8String (SIZE (1..64)),
+        effectiveStartUtcSeconds                INTEGER (0..4294967295),
+        effectiveEndUtcSeconds                  INTEGER (0..4294967295),
+        recordedAtUtcSeconds                    INTEGER (0..4294967295),
+        accrualWeightCategory                   AccrualWeightCategoryEnum,
         authorizedUnderFullTimeStudyPermit      BOOLEAN,
-        countsTowardSkilledExperienceQuota      BOOLEAN,
-        hasRenewalReminderDate                  BOOLEAN,
-        renewalReminderCivilEpochDays           INTEGER (0..100000),
-        evidenceCompensationAndConditionsNotes  UTF8String (SIZE (0..2000))
+        weeklyHoursTenths                       INTEGER (0..1680),
+        requiresDownstreamSync                  BOOLEAN,
+        lastVerifiedOrSyncedAtUtcSeconds        INTEGER (0..4294967295),
+        emitToUtcTimeline                       BOOLEAN,
+        contractTermsAndStatusNotes             UTF8String (SIZE (0..4096))
     }
 
-    SlidingWindowAccrualRuleSummaryClosed ::= SEQUENCE {
+    TemporalIntervalAccrualSummaryClosed ::= SEQUENCE {
         ruleIdentifier                          UTF8String (SIZE (3..64)),
-        targetJurisdictionIsoCountryCode        UTF8String (SIZE (2)),
-        evaluationCivilEpochDays                INTEGER (0..100000),
-        slidingWindowStartCivilEpochDays        INTEGER (0..100000),
-        halfWeightRawDays                       INTEGER (0..1826),
-        halfWeightCreditedHalfDays              INTEGER (0..730),
-        fullWeightQualifyingDays                INTEGER (0..1826),
-        totalEffectiveHalfDays                  INTEGER (0..3652),
-        targetQuotaHalfDays                     INTEGER (1..3652),
-        remainingQuotaHalfDays                  INTEGER (0..3652)
+        targetJurisdictionScopeCode             UTF8String (SIZE (2..16)),
+        evaluatedAtUtcSeconds                   INTEGER (0..4294967295),
+        windowStartUtcSeconds                   INTEGER (0..4294967295),
+        halfWeightRawSeconds                    INTEGER (0..315576000),
+        halfWeightCreditedSeconds               INTEGER (0..63115200),
+        fullWeightQualifyingSeconds             INTEGER (0..315576000),
+        totalCreditedSeconds                    INTEGER (0..315576000),
+        targetQuotaSeconds                      INTEGER (1..315576000),
+        remainingQuotaSeconds                   INTEGER (0..315576000)
     }
 
     -- =========================================================================
-    -- 11. Workspace M6 — Courses & Language Practice (`/courses/`)
-    --     Structured `Levels x Lessons x Skill Checkboxes` progress grid (e.g. 150 French lessons)
+    -- 6. Deep Uncollapsed Pure-Contract Financial Engineering (`ACTUS` +
+    --    Peyton Jones/Eber Compositional Contract Trees + Separate Tranche Terms +
+    --    Joint Cross-Subcontract Covenants/Waterfalls + Zero-Sum Multi-Currency Ledger)
     -- =========================================================================
 
-    MasteryCurriculumTrackClosedVersion1 ::= SEQUENCE {
+    FinancialInstrumentCategoryEnum ::= ENUMERATED {
+        fiatCurrency(0),
+        sovereignOrCorporateDebt(1),
+        publicOrPrivateEquity(2),
+        commodityOrRealAsset(3),
+        digitalOrCryptoAsset(4),
+        syntheticIndexOrCreditUnit(5)
+    }
+
+    FinancialInstrumentClosed ::= SEQUENCE {
         recordIdentifier                        UTF8String (SIZE (8..36)),
-        trackSlug                               UTF8String (SIZE (2..64)),
-        trackTitle                              UTF8String (SIZE (1..200)),
-        totalLevels                             INTEGER (1..20),
-        unitsPerLevel                           INTEGER (1..100),
-        dimensionOneLabel                       UTF8String (SIZE (1..64)),
-        dimensionTwoLabel                       UTF8String (SIZE (1..64)),
-        dimensionThreeLabel                     UTF8String (SIZE (1..64))
+        instrumentUri                           UTF8String (SIZE (8..160)),
+        instrumentCode                          UTF8String (SIZE (1..64)),
+        instrumentName                          UTF8String (SIZE (1..255)),
+        instrumentCategory                      FinancialInstrumentCategoryEnum,
+        isoCurrencyCode                         UTF8String (SIZE (1..8)),
+        settlementScaleDecimals                 INTEGER (0..12)
     }
 
-    MasteryUnitProgressClosedVersion1 ::= SEQUENCE {
+    ExactRationalExchangeRateClosed ::= SEQUENCE {
         recordIdentifier                        UTF8String (SIZE (8..36)),
-        trackIdentifier                         UTF8String (SIZE (8..36)),
-        levelNumber                             INTEGER (1..20),
-        unitNumber                              INTEGER (1..100),
-        dimensionOneCompleted                   BOOLEAN,
-        dimensionTwoCompleted                   BOOLEAN,
-        dimensionThreeCompleted                 BOOLEAN,
-        hasCompletedTimestamp                   BOOLEAN,
-        completedUtcEpochSeconds                INTEGER (0..4294967295),
-        customUnitNotes                         UTF8String (SIZE (0..4096))
+        observedAtUtcSeconds                    INTEGER (0..4294967295),
+        baseInstrumentUri                       UTF8String (SIZE (8..160)),
+        quoteInstrumentUri                      UTF8String (SIZE (8..160)),
+        rateNumerator                           INTEGER (1..1000000000000),
+        rateDenominator                         INTEGER (1..1000000000000),
+        observationSourceTag                    UTF8String (SIZE (1..64))
     }
 
-    -- =========================================================================
-    -- 12. Workspace M7 — Accounts, Loans & Cash Flow (`/finance/`)
-    --     Zero-sum double-entry multi-currency ledger & scheduled payment legs!
-    -- =========================================================================
+    BenchmarkRateIndexObservationClosed ::= SEQUENCE {
+        recordIdentifier                        UTF8String (SIZE (8..36)),
+        benchmarkIndexCode                      UTF8String (SIZE (2..64)),
+        observedAtUtcSeconds                    INTEGER (0..4294967295),
+        annualRateMicroBasisPoints              INTEGER (-50000000..500000000)
+    }
+
+    ContractCombinatorKindEnum ::= ENUMERATED {
+        atomicLeafMechanism(0),
+        allOfConjunctionPortfolio(1),
+        oneOfOptionChoice(2),
+        scaleNotionalMultiplier(3),
+        giveReverseDirection(4),
+        conditionalWhenTrigger(5)
+    }
+
+    ActusContractMechanismEnum ::= ENUMERATED {
+        compositeFacilityContainer(0),
+        actusPamPrincipalAtMaturity(1),
+        actusAnnAmortizingAnnuity(2),
+        actusLamLinearAmortizer(3),
+        actusNamNegativeAmortizer(4),
+        actusClmCallRevolvingCreditLine(5),
+        actusFxoutForeignExchangeOutright(6),
+        actusSwppvInterestRateSwap(7),
+        actusCegCreditEnhancementGuarantee(8),
+        actusCecCollateralSecurityPledge(9),
+        scheduledFeeOrTuitionObligation(10)
+    }
+
+    FinancialContractLifecycleEnum ::= ENUMERATED {
+        draftProposed(0),
+        activePerforming(1),
+        inGraceOrDeferral(2),
+        restructuredOrAmended(3),
+        inDefaultAccelerated(4),
+        maturedSettled(5),
+        terminatedCancelled(6)
+    }
+
+    RecursiveFinancialContractNodeClosed ::= SEQUENCE {
+        recordIdentifier                        UTF8String (SIZE (8..36)),
+        financialContractUri                    UTF8String (SIZE (8..160)),
+        contractCode                            UTF8String (SIZE (1..128)),
+        contractTitle                           UTF8String (SIZE (1..255)),
+        hasParentContract                       BOOLEAN,
+        parentContractIdentifier                UTF8String (SIZE (0..36)),
+        hierarchyDepth                          INTEGER (0..16),
+        combinatorKind                          ContractCombinatorKindEnum,
+        actusMechanism                          ActusContractMechanismEnum,
+        lifecycleStatus                         FinancialContractLifecycleEnum,
+        scaleNumerator                          INTEGER (1..1000000),
+        scaleDenominator                        INTEGER (1..1000000),
+        effectiveStartUtcSeconds                INTEGER (0..4294967295),
+        maturityOrEndUtcSeconds                 INTEGER (0..4294967295),
+        recordedAtUtcSeconds                    INTEGER (0..4294967295)
+    }
+
+    InterestCalculationModeEnum ::= ENUMERATED {
+        zeroInterest(0),
+        fixedAnnualRate(1),
+        floatingBenchmarkPlusSpread(2),
+        steppedScheduleRate(3)
+    }
+
+    ActusDayCountConventionEnum ::= ENUMERATED {
+        dayCount30E360(0),
+        dayCountActual365Fixed(1),
+        dayCountActual360(2),
+        dayCountActualActualIsda(3)
+    }
+
+    SeparateLeafFinancialTermsClosed ::= SEQUENCE {
+        recordIdentifier                        UTF8String (SIZE (8..36)),
+        ownerFinancialContractIdentifier        UTF8String (SIZE (8..36)),
+        termsVersionNumber                      INTEGER (1..10000),
+        validFromUtcSeconds                     INTEGER (0..4294967295),
+        validUntilUtcSeconds                    INTEGER (0..4294967295),
+        isoCurrencyCode                         UTF8String (SIZE (1..8)),
+        notionalPrincipalMinorUnits             INTEGER (0..100000000000000),
+        interestCalculationMode                 InterestCalculationModeEnum,
+        fixedAnnualRateMicroBasisPoints         INTEGER (-50000000..500000000),
+        floatingBenchmarkIndexCode              UTF8String (SIZE (0..64)),
+        floatingSpreadMicroBasisPoints          INTEGER (-50000000..500000000),
+        rateFloorMicroBasisPoints               INTEGER (-50000000..500000000),
+        rateCapMicroBasisPoints                 INTEGER (-50000000..500000000),
+        dayCountConvention                      ActusDayCountConventionEnum,
+        compoundingPeriodSeconds                INTEGER (0..315576000),
+        paymentCycleSeconds                     INTEGER (0..315576000),
+        gracePeriodEndUtcSeconds                INTEGER (0..4294967295),
+        prepaymentPenaltyBasisPoints            INTEGER (0..10000),
+        openPartialPrepaymentPermitted          BOOLEAN
+    }
+
+    JointFinancialTermKindEnum ::= ENUMERATED {
+        sharedCreditLimitCeiling(0),
+        crossDefaultAndAcceleration(1),
+        jointAndSeveralLiabilityObligation(2),
+        sharedCollateralPoolCrossMargin(3),
+        orderedPaymentWaterfallAllocation(4),
+        combinedAnnualPrepaymentAllowance(5)
+    }
+
+    JointMultiContractCovenantClosed ::= SEQUENCE {
+        recordIdentifier                        UTF8String (SIZE (8..36)),
+        covenantUri                             UTF8String (SIZE (8..160)),
+        covenantTitle                           UTF8String (SIZE (1..255)),
+        jointTermKind                           JointFinancialTermKindEnum,
+        isoCurrencyCode                         UTF8String (SIZE (1..8)),
+        sharedCeilingOrThresholdMinorUnits      INTEGER (0..100000000000000),
+        maximumLoanToValuePermille              INTEGER (0..1000),
+        graceCureWindowSeconds                  INTEGER (0..31557600),
+        effectiveStartUtcSeconds                INTEGER (0..4294967295),
+        effectiveEndUtcSeconds                  INTEGER (0..4294967295),
+        covenantSpecificationNotes              UTF8String (SIZE (0..4096))
+    }
+
+    JointCovenantMemberBindingClosed ::= SEQUENCE {
+        recordIdentifier                        UTF8String (SIZE (8..36)),
+        covenantIdentifier                      UTF8String (SIZE (8..36)),
+        memberFinancialContractIdentifier       UTF8String (SIZE (8..36)),
+        waterfallPriorityRank                   INTEGER (1..64),
+        proRataShareBasisPoints                 INTEGER (0..10000),
+        triggersCrossDefaultForGroup            BOOLEAN,
+        isActive                                BOOLEAN
+    }
+
+    FinancialPartyRoleKindEnum ::= ENUMERATED {
+        lenderOrCreditor(0),
+        primaryBorrowerOrDebtor(1),
+        coBorrowerJointDebtor(2),
+        guarantorOrSurety(3),
+        collateralPledgor(4),
+        servicerOrCustodian(5),
+        beneficiaryPayee(6)
+    }
+
+    FinancialContractPartyRoleClosed ::= SEQUENCE {
+        recordIdentifier                        UTF8String (SIZE (8..36)),
+        financialContractIdentifier             UTF8String (SIZE (8..36)),
+        partyEntityUri                          UTF8String (SIZE (8..160)),
+        partyRole                               FinancialPartyRoleKindEnum,
+        obligationShareBasisPoints              INTEGER (0..10000),
+        validFromUtcSeconds                     INTEGER (0..4294967295),
+        validUntilUtcSeconds                    INTEGER (0..4294967295)
+    }
+
+    FinancialContractStateSnapshotClosed ::= SEQUENCE {
+        recordIdentifier                        UTF8String (SIZE (8..36)),
+        financialContractIdentifier             UTF8String (SIZE (8..36)),
+        asOfUtcSeconds                          INTEGER (0..4294967295),
+        outstandingPrincipalMinorUnits          INTEGER (0..100000000000000),
+        accruedInterestMinorUnits               INTEGER (0..100000000000000),
+        accruedFeeOrPenaltyMinorUnits           INTEGER (0..100000000000000),
+        effectiveRateMicroBasisPoints           INTEGER (-50000000..500000000),
+        lifecycleStatus                         FinancialContractLifecycleEnum
+    }
+
+    CashFlowEventKindEnum ::= ENUMERATED {
+        principalDrawdownDisbursement(0),
+        scheduledInstallmentPayment(1),
+        waterfallAllocatedPayment(2),
+        voluntaryPrepayment(3),
+        interestCapitalizationOrAccrual(4),
+        feeOrPenaltyAssessment(5),
+        foreignExchangeSettlementLeg(6),
+        defaultAccelerationDemand(7)
+    }
+
+    SettlementLifecycleStateEnum ::= ENUMERATED {
+        projected(0),
+        settledInLedger(1),
+        waivedOrSuperseded(2),
+        cancelled(3)
+    }
+
+    FinancialCashFlowEventClosed ::= SEQUENCE {
+        recordIdentifier                        UTF8String (SIZE (8..36)),
+        cashFlowEventUri                        UTF8String (SIZE (8..160)),
+        financialContractIdentifier             UTF8String (SIZE (8..36)),
+        seriesGroupIdentifier                   UTF8String (SIZE (0..64)),
+        eventSequenceNumber                     INTEGER (1..100000),
+        eventKind                               CashFlowEventKindEnum,
+        dueStartUtcSeconds                      INTEGER (0..4294967295),
+        dueEndUtcSeconds                        INTEGER (0..4294967295),
+        isoCurrencyCode                         UTF8String (SIZE (1..8)),
+        totalCashFlowMinorUnits                 INTEGER (0..100000000000000),
+        principalComponentMinorUnits            INTEGER (0..100000000000000),
+        interestComponentMinorUnits             INTEGER (0..100000000000000),
+        feeOrPenaltyComponentMinorUnits         INTEGER (0..100000000000000),
+        settlementState                         SettlementLifecycleStateEnum
+    }
 
     AccountClassificationEnum ::= ENUMERATED {
         asset(0),
@@ -795,35 +754,11 @@ MainframeClosedSystemContracts DEFINITIONS AUTOMATIC TAGS ::= BEGIN
         expense(4)
     }
 
-    SettlementLifecycleStateEnum ::= ENUMERATED {
-        projected(0),
-        settled(1),
-        cancelled(2)
-    }
-
-    FinancialInstrumentClosedVersion1 ::= SEQUENCE {
-        recordIdentifier                        UTF8String (SIZE (8..36)),
-        instrumentCode                          UTF8String (SIZE (1..64)),
-        instrumentName                          UTF8String (SIZE (1..255)),
-        instrumentCategory                      UTF8String (SIZE (1..64)),
-        isoCurrencyCode                         UTF8String (SIZE (0..8)),
-        decimalSettlementScale                  INTEGER (0..10)
-    }
-
-    RationalExchangeRateObservationClosedVersion1 ::= SEQUENCE {
-        recordIdentifier                        UTF8String (SIZE (8..36)),
-        valuationCivilEpochDays                 INTEGER (0..100000),
-        baseInstrumentIdentifier                UTF8String (SIZE (8..36)),
-        quoteInstrumentIdentifier               UTF8String (SIZE (8..36)),
-        rateNumerator                           INTEGER (1..1000000000000),
-        rateDenominator                         INTEGER (1..1000000000000),
-        observationKind                         UTF8String (SIZE (1..64))
-    }
-
-    ChartOfAccountsNodeClosedVersion1 ::= SEQUENCE {
+    ChartOfAccountsNodeClosed ::= SEQUENCE {
         recordIdentifier                        UTF8String (SIZE (8..36)),
         hasParentAccount                        BOOLEAN,
         parentAccountIdentifier                 UTF8String (SIZE (0..36)),
+        hierarchyDepth                          INTEGER (0..16),
         accountCode                             UTF8String (SIZE (1..64)),
         accountName                             UTF8String (SIZE (1..255)),
         classification                          AccountClassificationEnum,
@@ -832,89 +767,46 @@ MainframeClosedSystemContracts DEFINITIONS AUTOMATIC TAGS ::= BEGIN
         isActive                                BOOLEAN
     }
 
-    LedgerJournalEntryClosedVersion1 ::= SEQUENCE {
+    LedgerJournalEntryClosed ::= SEQUENCE {
         recordIdentifier                        UTF8String (SIZE (8..36)),
         idempotencyReference                    UTF8String (SIZE (1..128)),
-        accountingCivilEpochDays                INTEGER (0..100000),
-        effectiveCivilEpochDays                 INTEGER (0..100000),
+        effectiveAtUtcSeconds                   INTEGER (0..4294967295),
+        recordedAtUtcSeconds                    INTEGER (0..4294967295),
         narration                               UTF8String (SIZE (1..500)),
         hasReversalTarget                       BOOLEAN,
         reversesJournalEntryIdentifier          UTF8String (SIZE (0..36)),
-        totalBalancedAmountMinorUnits           INTEGER (1..1000000000000)
+        settledCashFlowEventUri                 UTF8String (SIZE (0..160)),
+        totalBalancedAmountMinorUnits           INTEGER (1..100000000000000)
     }
 
-    LedgerJournalLineClosedVersion1 ::= SEQUENCE {
+    LedgerJournalLineClosed ::= SEQUENCE {
         recordIdentifier                        UTF8String (SIZE (8..36)),
         journalEntryIdentifier                  UTF8String (SIZE (8..36)),
         lineNumber                              INTEGER (1..10000),
         accountIdentifier                       UTF8String (SIZE (8..36)),
         isoCurrencyCode                         UTF8String (SIZE (1..8)),
-        debitAmountMinorUnits                   INTEGER (0..1000000000000),
-        creditAmountMinorUnits                  INTEGER (0..1000000000000),
+        debitAmountMinorUnits                   INTEGER (0..100000000000000),
+        creditAmountMinorUnits                  INTEGER (0..100000000000000),
+        scaledInstrumentUnits                   INTEGER (0..1000000000000000),
         memoText                                UTF8String (SIZE (0..500))
     }
 
-    FinancialContractClosedVersion1 ::= SEQUENCE {
-        recordIdentifier                        UTF8String (SIZE (8..36)),
-        contractCode                            UTF8String (SIZE (1..128)),
-        contractTitle                           UTF8String (SIZE (1..255)),
-        contractCategory                        UTF8String (SIZE (1..64)),
-        isoCurrencyCode                         UTF8String (SIZE (1..8)),
-        principalNotionalMinorUnits             INTEGER (0..1000000000000),
-        annualInterestBasisPoints               INTEGER (0..100000),
-        hasStartDate                            BOOLEAN,
-        startCivilEpochDays                     INTEGER (0..100000),
-        hasMaturityDate                         BOOLEAN,
-        maturityCivilEpochDays                  INTEGER (0..100000),
-        contractTermsSummary                    UTF8String (SIZE (0..4096))
-    }
-
-    ScheduledCashFlowLegClosedVersion1 ::= SEQUENCE {
-        recordIdentifier                        UTF8String (SIZE (8..36)),
-        contractIdentifier                      UTF8String (SIZE (8..36)),
-        legSequenceNumber                       INTEGER (1..10000),
-        eventCategory                           UTF8String (SIZE (1..64)),
-        nominalScheduleCivilEpochDays           INTEGER (0..100000),
-        adjustedSettlementCivilEpochDays        INTEGER (0..100000),
-        isoCurrencyCode                         UTF8String (SIZE (1..8)),
-        totalCashFlowMinorUnits                 INTEGER (0..1000000000000),
-        principalComponentMinorUnits            INTEGER (0..1000000000000),
-        interestOrFeeComponentMinorUnits        INTEGER (0..1000000000000),
-        settlementState                         SettlementLifecycleStateEnum,
-        hasSettledJournalEntry                  BOOLEAN,
-        settledJournalEntryIdentifier           UTF8String (SIZE (0..36))
-    }
-
     -- =========================================================================
-    -- 13. Workspace M8 — Unified Calendar & Month Ahead (`/calendar/`)
-    --     Owns ONLY standalone personal appointments; displays the entire month across
-    --     ALL workspaces in ONE screen by querying `T8_TemporalTimelineIndex` + `T7`!
+    -- 7. Pure UTC Standalone Calendar View, Plugin Manifest, Pod Hydration & Backup
     -- =========================================================================
 
-    AppointmentCategoryEnum ::= ENUMERATED {
-        applicationOrCredentialCheck(0),
-        communityOrSocial(1),
-        academicOrResearch(2),
-        careerOrNetworking(3),
-        regulatoryOrLegal(4),
-        personalOrTravel(5),
-        otherAppointment(6)
-    }
-
-    StandaloneAppointmentClosedVersion1 ::= SEQUENCE {
+    StandaloneUtcCalendarAppointmentClosed ::= SEQUENCE {
         recordIdentifier                        UTF8String (SIZE (8..36)),
+        seriesGroupIdentifier                   UTF8String (SIZE (0..64)),
         appointmentTitle                        UTF8String (SIZE (1..255)),
-        appointmentCategory                     AppointmentCategoryEnum,
+        categoryLabel                           UTF8String (SIZE (1..64)),
         startUtcEpochSeconds                    INTEGER (0..4294967295),
         endUtcEpochSeconds                      INTEGER (0..4294967295),
+        reminderLeadSeconds                     INTEGER (0..604800),
         locationOrUrl                           UTF8String (SIZE (0..500)),
         isCompleted                             BOOLEAN,
         appointmentNotes                        UTF8String (SIZE (0..4096))
     }
-
-    -- =========================================================================
-    -- 14. Zero-DDL Plugin Manifest, Dual-Tower HLC Sync, Pod Hydration & Backup
-    -- =========================================================================
 
     PluginExecutionTierEnum ::= ENUMERATED {
         tier1DeclarativeZeroRam(0),
@@ -933,13 +825,6 @@ MainframeClosedSystemContracts DEFINITIONS AUTOMATIC TAGS ::= BEGIN
         targetContractVersion       UTF8String (SIZE (5..32)),
         requestedAccessMode         PluginAccessModeEnum,
         wcagAccessibleLabelsReady   BOOLEAN
-    }
-
-    DualTowerHlcReplicationFrameClosed ::= SEQUENCE {
-        hybridLogicalClock          INTEGER (0..18446744073709551615),
-        isTombstoneDelete           BOOLEAN,
-        domainRecord                ClosedDomainRecordV2,
-        encryptedVaultEnvelope      VaultSealedSecretEnvelopeClosed
     }
 
     DirectMtlsWorkloadHydrationClosed ::= SEQUENCE {

@@ -28,7 +28,7 @@ flowchart TB
   P1_PodCsrAndRamTlsKeygen -->|"PodPublicPkcs10CsrPacket (1056.0 bits)"| V2_ConstrainedPodLeafPkiDaemon
   V2_ConstrainedPodLeafPkiDaemon -->|"SignedCaFalseServerAuthLeafPacket (20.5 bits)"| P1_PodCsrAndRamTlsKeygen
   P1_PodCsrAndRamTlsKeygen -->|"SignedCaFalseServerAuthLeafPacket (20.5 bits)"| P2_PodMutualTlsAndHttp451Nginx
-  EXT_RunpodCloudApi -->|"PodContainerLaunchPacketClosed (60.5 bits)"| P4_ZeroPrivLeaseMonitorAndExitSync
+  EXT_RunpodCloudApi -->|"PodContainerLaunchPacketClosed (52.5 bits)"| P4_ZeroPrivLeaseMonitorAndExitSync
   P4_ZeroPrivLeaseMonitorAndExitSync -->|"SinglePodLeaseReleaseWebhookClosed (6.0 bits)"| T3_ComputeLeaseBroker_RamOnly
   P7_WorkspaceSandbox_OpenTerminal <-->|"GlassBoxAgentRpcPacketClosed (131584.0 bits)"| P3_DirectMtlsWorkloadSecretBroker
   P8_DynamicMcpBus_Mcpo <-->|"GlassBoxAgentRpcPacketClosed (131584.0 bits)"| P3_DirectMtlsWorkloadSecretBroker
@@ -36,8 +36,8 @@ flowchart TB
   P3_DirectMtlsWorkloadSecretBroker -->|"DirectMtlsWorkloadHydrationClosed (81920.0 bits)"| EXT_Git_Ssh_CloudDrive_Web
   P4_ZeroPrivLeaseMonitorAndExitSync -->|"PostQuantumAgeBackupEnvelope (131104.0 bits) [Sealed:OfflineAgePqPrivateKey]"| EXT_Git_Ssh_CloudDrive_Web
   P7_WorkspaceSandbox_OpenTerminal -->|"GlassBoxAgentRpcPacketClosed (131584.0 bits)"| EXT_Git_Ssh_CloudDrive_Web
-  EXT_RunpodCloudApi -->|"PodContainerLaunchPacketClosed (60.5 bits)"| P6A_InferenceAlu_LlamaServer
-  EXT_RunpodCloudApi -->|"PodContainerLaunchPacketClosed (60.5 bits)"| P6B_InferenceAlu_vLLM
+  EXT_RunpodCloudApi -->|"PodContainerLaunchPacketClosed (52.5 bits)"| P6A_InferenceAlu_LlamaServer
+  EXT_RunpodCloudApi -->|"PodContainerLaunchPacketClosed (52.5 bits)"| P6B_InferenceAlu_vLLM
   P2_PodMutualTlsAndHttp451Nginx <-->|"GlassBoxAgentRpcPacketClosed (131584.0 bits)"| P5A_GlassBoxUi_OpenWebUI
   P2_PodMutualTlsAndHttp451Nginx <-->|"GlassBoxAgentRpcPacketClosed (131584.0 bits)"| P5B_AltAgentHarness_Headless
   P2_PodMutualTlsAndHttp451Nginx <-->|"InferenceSlotsScalarTelemetryClosed (42.4 bits)"| P6A_InferenceAlu_LlamaServer

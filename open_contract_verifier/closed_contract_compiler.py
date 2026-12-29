@@ -150,8 +150,22 @@ def _assert_zero_wildcards_in_type_node(
                 raise ClosedContractViolationError(
                     f"Illegal `...` or `[[...]]` extension marker inside {context_label}."
                 )
+            member_name = member_entry.get("name", "<unnamed>")
+            member_type = member_entry.get("type")
+            if asn1_kind == "SEQUENCE":
+                if member_type in {"SEQUENCE", "CHOICE"}:
+                    raise ClosedContractViolationError(
+                        f"Illegal direct coupling between composite contracts in {context_label}.{member_name}: "
+                        f"inline {member_type} embedding is forbidden."
+                    )
+                if member_type in module_types and module_types[member_type]["type"] in {"SEQUENCE", "CHOICE"}:
+                    raise ClosedContractViolationError(
+                        f"Illegal direct coupling between contracts in {context_label}.{member_name}: "
+                        f"`{context_label}` directly embeds composite contract `{member_type}`; "
+                        f"contracts must stay decoupled via opaque URIs or canonical DER envelopes."
+                    )
             _assert_zero_wildcards_in_type_node(
-                f"{context_label}.{member_entry.get('name', '<unnamed>')}",
+                f"{context_label}.{member_name}",
                 member_entry,
                 module_types,
             )

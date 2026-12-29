@@ -24,12 +24,11 @@ SCHEMAS_DIRECTORY = Path(__file__).resolve().parent / "schemas"
 SECRET_CAPABLE_SHANNON_BIT_THRESHOLD = 128.0
 NEUTRAL_BOUNDARY_PORT_ASN1_TYPES: frozenset[str] = frozenset(
     {
-        "ReferenceClockAndTimeZoneContract",
-        "TemporalCommitmentEnvelopeClosed",
-        "TemporalWindowQueryContract",
-        "ResolvedCalendarWindowItemClosed",
+        "TimeZoneTransitionRuleClosed",
+        "OperatorTimeZonePreferenceClosed",
+        "TimelineEventClosed",
+        "UtcTimeWindowQueryClosed",
         "ExportedArtifactDescriptorClosedVersion1",
-        "TypedCrossArtifactLinkClosedVersion1",
     }
 )
 

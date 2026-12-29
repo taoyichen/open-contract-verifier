@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 2052" width="980" height="2052" role="img" aria-labelledby="svg-title-level2-glass-box-pod" aria-describedby="svg-description-level2-glass-box-pod">
   <title id="svg-title-level2-glass-box-pod">Level 2 Zoom-In: unchained-agent-harness Fixed 9-Slot Glass-Box GPU Agent Pod</title>
-  <desc id="svg-description-level2-glass-box-pod">Internal L2 sub-graph showing P1..P9B Pod black boxes with zero cloud billing keys, local WebCrypto CSR leaf signing, and disjoint P8/P9 MCP/search planes.</desc>
+  <desc id="svg-description-level2-glass-box-pod">Internal L2 sub-graph showing P1..P9B Pod black boxes with zero cloud billing keys, server-side V2 constrained pathlen:0 serverAuth IP leaf signing (0 browser CSR JS), and disjoint P8/P9 MCP/search planes.</desc>
   <rect x="0" y="0" width="980" height="2052" fill="#0B132B"/>
   <text x="28" y="42" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700">Level 2 Zoom-In: unchained-agent-harness Fixed 9-Slot Glass-Box GPU Agent Pod</text>
-  <text x="28" y="70" fill="#E0FBFC" font-family="system-ui, -apple-system, sans-serif" font-size="14">Internal L2 sub-graph showing P1..P9B Pod black boxes with zero cloud billing keys, local WebCrypto CSR leaf signing, and disjoint P8/P9 MCP/search planes.</text>
+  <text x="28" y="70" fill="#E0FBFC" font-family="system-ui, -apple-system, sans-serif" font-size="14">Internal L2 sub-graph showing P1..P9B Pod black boxes with zero cloud billing keys, server-side V2 constrained pathlen:0 serverAuth IP leaf signing (0 browser CSR JS), and disjoint P8/P9 MCP/search planes.</text>
   <rect x="28" y="92" width="924" height="68" rx="8" ry="8" fill="#1C2541" stroke="#6FFFE9" stroke-width="2"/>
   <text x="46" y="120" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="700">P1_PodCsrAndRamTlsKeygen — P1: Ephemeral RAM ECDSA P-256 TLS Keygen &amp; Public PKCS#10 CSR Emitter</text>
   <text x="46" y="144" fill="#E0FBFC" font-family="system-ui, -apple-system, sans-serif" font-size="13">Privilege Ring: Pod UID 1000 /run/pod-tls 0400 · Swappable Group: fixed</text>
@@ -49,7 +49,7 @@
   <text x="36" y="1234" fill="#FFFFFF" font-family="monospace" font-size="13">P1_PodCsrAndRamTlsKeygen --&gt; V2_ConstrainedPodLeafPkiDaemon : PodPublicPkcs10CsrPacket (1056.0 bits)</text>
   <text x="36" y="1258" fill="#FFFFFF" font-family="monospace" font-size="13">V2_ConstrainedPodLeafPkiDaemon --&gt; P1_PodCsrAndRamTlsKeygen : SignedCaFalseServerAuthLeafPacket (20.5 bits)</text>
   <text x="36" y="1282" fill="#FFFFFF" font-family="monospace" font-size="13">P1_PodCsrAndRamTlsKeygen --&gt; P2_PodMutualTlsAndHttp451Nginx : SignedCaFalseServerAuthLeafPacket (20.5 bits)</text>
-  <text x="36" y="1306" fill="#FFFFFF" font-family="monospace" font-size="13">EXT_RunpodCloudApi --&gt; P4_ZeroPrivLeaseMonitorAndExitSync : PodContainerLaunchPacketClosed (60.5 bits)</text>
+  <text x="36" y="1306" fill="#FFFFFF" font-family="monospace" font-size="13">EXT_RunpodCloudApi --&gt; P4_ZeroPrivLeaseMonitorAndExitSync : PodContainerLaunchPacketClosed (52.5 bits)</text>
   <text x="36" y="1330" fill="#FFFFFF" font-family="monospace" font-size="13">P4_ZeroPrivLeaseMonitorAndExitSync --&gt; T3_ComputeLeaseBroker_RamOnly : SinglePodLeaseReleaseWebhookClosed (6.0 bits)</text>
   <text x="36" y="1354" fill="#FFFFFF" font-family="monospace" font-size="13">P7_WorkspaceSandbox_OpenTerminal &lt;--&gt; P3_DirectMtlsWorkloadSecretBroker : GlassBoxAgentRpcPacketClosed (131584.0 bits)</text>
   <text x="36" y="1378" fill="#FFFFFF" font-family="monospace" font-size="13">P8_DynamicMcpBus_Mcpo &lt;--&gt; P3_DirectMtlsWorkloadSecretBroker : GlassBoxAgentRpcPacketClosed (131584.0 bits)</text>
@@ -57,8 +57,8 @@
   <text x="36" y="1426" fill="#FFFFFF" font-family="monospace" font-size="13">P3_DirectMtlsWorkloadSecretBroker --&gt; EXT_Git_Ssh_CloudDrive_Web : DirectMtlsWorkloadHydrationClosed (81920.0 bits)</text>
   <text x="36" y="1450" fill="#FFFFFF" font-family="monospace" font-size="13">P4_ZeroPrivLeaseMonitorAndExitSync --&gt; EXT_Git_Ssh_CloudDrive_Web : PostQuantumAgeBackupEnvelope (131104.0 bits) [Sealed:OfflineAgePqPrivateKey]</text>
   <text x="36" y="1474" fill="#FFFFFF" font-family="monospace" font-size="13">P7_WorkspaceSandbox_OpenTerminal --&gt; EXT_Git_Ssh_CloudDrive_Web : GlassBoxAgentRpcPacketClosed (131584.0 bits)</text>
-  <text x="36" y="1498" fill="#FFFFFF" font-family="monospace" font-size="13">EXT_RunpodCloudApi --&gt; P6A_InferenceAlu_LlamaServer : PodContainerLaunchPacketClosed (60.5 bits)</text>
-  <text x="36" y="1522" fill="#FFFFFF" font-family="monospace" font-size="13">EXT_RunpodCloudApi --&gt; P6B_InferenceAlu_vLLM : PodContainerLaunchPacketClosed (60.5 bits)</text>
+  <text x="36" y="1498" fill="#FFFFFF" font-family="monospace" font-size="13">EXT_RunpodCloudApi --&gt; P6A_InferenceAlu_LlamaServer : PodContainerLaunchPacketClosed (52.5 bits)</text>
+  <text x="36" y="1522" fill="#FFFFFF" font-family="monospace" font-size="13">EXT_RunpodCloudApi --&gt; P6B_InferenceAlu_vLLM : PodContainerLaunchPacketClosed (52.5 bits)</text>
   <text x="36" y="1546" fill="#FFFFFF" font-family="monospace" font-size="13">P2_PodMutualTlsAndHttp451Nginx &lt;--&gt; P5A_GlassBoxUi_OpenWebUI : GlassBoxAgentRpcPacketClosed (131584.0 bits)</text>
   <text x="36" y="1570" fill="#FFFFFF" font-family="monospace" font-size="13">P2_PodMutualTlsAndHttp451Nginx &lt;--&gt; P5B_AltAgentHarness_Headless : GlassBoxAgentRpcPacketClosed (131584.0 bits)</text>
   <text x="36" y="1594" fill="#FFFFFF" font-family="monospace" font-size="13">P2_PodMutualTlsAndHttp451Nginx &lt;--&gt; P6A_InferenceAlu_LlamaServer : InferenceSlotsScalarTelemetryClosed (42.4 bits)</text>

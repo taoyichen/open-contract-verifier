@@ -48,7 +48,7 @@ def test_complete_reference_system_passes_all_subgates(tmp_path: Path) -> None:
     compiled_spec = compile_closed_asn1_specification(
         (CONTRACTS_DIRECTORY / "MainframeClosedSystemContracts.asn").read_text(encoding="utf-8")
     )
-    assert compiled_spec.total_types_compiled == 91
+    assert compiled_spec.total_types_compiled == 83
     render_accessible_architecture_diagrams(
         compiled_spec,
         CONTRACTS_DIRECTORY / "system_topology_35_nodes.xml",
@@ -57,7 +57,7 @@ def test_complete_reference_system_passes_all_subgates(tmp_path: Path) -> None:
     )
 
 
-def test_rejects_asn1_extension_wildcard_and_unbounded_fields() -> None:
+def test_rejects_asn1_extension_wildcard_unbounded_fields_and_direct_contract_coupling() -> None:
     wildcard_asn1 = """
     IllegalWildcardModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
         OpenPacket ::= SEQUENCE {
@@ -78,6 +78,20 @@ def test_rejects_asn1_extension_wildcard_and_unbounded_fields() -> None:
     """
     with pytest.raises(ClosedContractViolationError):
         compile_closed_asn1_specification(unbounded_integer_asn1)
+
+    directly_coupled_contracts_asn1 = """
+    IllegalCouplingModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+        InnerContractClosed ::= SEQUENCE {
+            innerIdentifier INTEGER (1..10)
+        }
+        OuterCoupledContractClosed ::= SEQUENCE {
+            outerIdentifier INTEGER (1..10),
+            directlyEmbeddedInner InnerContractClosed
+        }
+    END
+    """
+    with pytest.raises(ClosedContractViolationError, match="Illegal direct coupling between contracts"):
+        compile_closed_asn1_specification(directly_coupled_contracts_asn1)
 
 
 def test_rejects_xsd11_open_content_and_xs_any_wildcards() -> None:
@@ -130,13 +144,13 @@ def test_bidirectional_lens_prover_catches_vacuous_premises_and_broken_getput() 
 
     theory_files = sorted((CONTRACTS_DIRECTORY / "theories").glob("*.smt2"))
     theory_report = verify_bidirectional_lenses_and_projections(theory_files)
-    assert theory_report["total_lenses_and_projections_proven"] == 10
+    assert theory_report["total_lenses_and_projections_proven"] == 7
 
     compiled_spec = compile_closed_asn1_specification(
         (CONTRACTS_DIRECTORY / "MainframeClosedSystemContracts.asn").read_text(encoding="utf-8")
     )
     plugin_manifests = sorted((CONTRACTS_DIRECTORY / "plugins").glob("*.xml"))
-    assert len(plugin_manifests) == 9
+    assert len(plugin_manifests) == 6
     for manifest_file in plugin_manifests:
         manifest_report = verify_plugin_manifest_and_contracts(
             manifest_file,
@@ -213,13 +227,13 @@ def test_topology_prover_catches_deadlock_cycle_key_leak_cnif_baking_and_p8_p9_b
     with pytest.raises(ClosedContractViolationError, match="P8 -> P9"):
         verify_hierarchical_black_box_topology(compiled_spec, p8_p9_path)
 
-    # 4. Inject illegal direct `Plugin -> Plugin` bypass (`M5 -> M8` bypassing T5/T8) -> caught immediately!
+    # 4. Inject illegal direct `Plugin -> Plugin` bypass (`G2 -> G5` bypassing T5/T8) -> caught immediately!
     plugin_bypass_xml = base_topology_xml.replace(
         "</ContractEdges>",
         '  <ContractEdge edgeIdentifier="IllegalPluginToPluginBypass" '
-        'sourceNode="M5_ResidencyVisasAndWorkHistory" '
-        'targetNode="M8_UnifiedCalendarAndMonthView" '
-        'asn1ContractType="TemporalCommitmentEnvelopeClosed" '
+        'sourceNode="G2_MembraneRelationshipsAndSubcontracts" '
+        'targetNode="G5_PureUtcCalendarAndSeriesView" '
+        'asn1ContractType="TimelineEventClosed" '
         'interactionMode="SYNC_BLOCKING_RPC"/>\n  </ContractEdges>',
     )
     plugin_bypass_path = tmp_path / "plugin_bypass.xml"
@@ -227,13 +241,13 @@ def test_topology_prover_catches_deadlock_cycle_key_leak_cnif_baking_and_p8_p9_b
     with pytest.raises(ClosedContractViolationError, match="Plugin -> Plugin"):
         verify_hierarchical_black_box_topology(compiled_spec, plugin_bypass_path)
 
-    # 5. Inject illegal direct `Plugin -> SQL` bypass (`M7 -> S1A` bypassing Data Broker `T5`) -> caught immediately!
+    # 5. Inject illegal direct `Plugin -> SQL` bypass (`G4 -> S1A` bypassing Data Broker `T5`) -> caught immediately!
     sql_bypass_xml = base_topology_xml.replace(
         "</ContractEdges>",
         '  <ContractEdge edgeIdentifier="IllegalPluginToSqlBypass" '
-        'sourceNode="M7_AccountsLoansAndCashFlow" '
+        'sourceNode="G4_ZeroSumMultiCurrencyLedger" '
         'targetNode="S1A_StorageSocketDaemon_PostgreSQL19" '
-        'asn1ContractType="LedgerJournalEntryClosedVersion1" '
+        'asn1ContractType="LedgerJournalEntryClosed" '
         'interactionMode="SYNC_BLOCKING_RPC"/>\n  </ContractEdges>',
     )
     sql_bypass_path = tmp_path / "sql_bypass.xml"
@@ -255,13 +269,13 @@ def test_topology_prover_catches_deadlock_cycle_key_leak_cnif_baking_and_p8_p9_b
     with pytest.raises(ClosedContractViolationError, match="zero in-process C NIFs"):
         verify_hierarchical_black_box_topology(compiled_spec, cnif_path)
 
-    # 7. Law 5: Inject cross-plugin private-contract tentacle EVEN via T5 (`T5 -> M8` reading `ExternalArtifactReferenceClosedVersion1`) -> caught immediately!
+    # 7. Law 5: Inject cross-plugin private-contract tentacle EVEN via T5 (`T5 -> G5` reading `EntityNodeClosed`) -> caught immediately!
     cross_plugin_private_tentacle_xml = base_topology_xml.replace(
         "</ContractEdges>",
-        '  <ContractEdge edgeIdentifier="IllegalCalendarPrivateTentacleIntoDocuments" '
+        '  <ContractEdge edgeIdentifier="IllegalCalendarPrivateTentacleIntoEntities" '
         'sourceNode="T5_ClosedContractDataBrokerAndLenses" '
-        'targetNode="M8_UnifiedCalendarAndMonthView" '
-        'asn1ContractType="ExternalArtifactReferenceClosedVersion1" '
+        'targetNode="G5_PureUtcCalendarAndSeriesView" '
+        'asn1ContractType="EntityNodeClosed" '
         'interactionMode="SYNC_BLOCKING_RPC"/>\n  </ContractEdges>',
     )
     tentacle_path = tmp_path / "private_tentacle_topology.xml"
@@ -281,8 +295,8 @@ def test_plugin_verifier_rejects_database_url_wildcards_vault_uris_and_cross_plu
         ('permitsOpenWildcardFields="false"', 'permitsOpenWildcardFields="true"'),
         ('wcag22AccessibleLabelsComplete="true"', 'wcag22AccessibleLabelsComplete="false"'),
         ('targetContractUri="urn:cell-tower:contract:grocery-item"', 'targetContractUri="urn:cell-tower:vault:passkey-secrets"'),
-        # Law 5: Plugin tries to grant itself read access to another plugin's private contract (`document-reference`)!
-        ('targetContractUri="urn:cell-tower:contract:grocery-item"', 'targetContractUri="urn:cell-tower:contract:document-reference"'),
+        # Law 5: Plugin tries to grant itself read access to another plugin's private contract (`entity-node`)!
+        ('targetContractUri="urn:cell-tower:contract:grocery-item"', 'targetContractUri="urn:cell-tower:contract:entity-node"'),
     ):
         bad_manifest = tmp_path / "bad_plugin.xml"
         bad_manifest.write_text(valid_xml.replace(*bad_replacement), encoding="utf-8")
@@ -293,7 +307,7 @@ def test_plugin_verifier_rejects_database_url_wildcards_vault_uris_and_cross_plu
     smuggled_private_port_xml = valid_xml.replace(
         "</PluginManifest>",
         '  <EmitsNeutralBoundaryPort boundaryPortUri="urn:cell-tower:port:artifact-descriptor" '
-        'portVersion="1.0.0" asn1PortTypeName="DocumentReferenceClosedVersion1" '
+        'portVersion="1.0.0" asn1PortTypeName="EntityNodeClosed" '
         'verifiedProjectionMorphism="BlackBoxNeutralPortDecouplingAndLinkIntegrity.smt2"/>\n</PluginManifest>',
     )
     smuggled_manifest = tmp_path / "smuggled_private_port.xml"

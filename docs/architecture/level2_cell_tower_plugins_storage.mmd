@@ -1,16 +1,13 @@
 flowchart TB
-  subgraph ZoomedView["Level 2 Zoom-In: Cell-Tower Appliance (Elixir/Phoenix BEAM and Python), 13 Zero-DDL Plugins & Swappable SQL Storage"]
+  subgraph ZoomedView["Level 2 Zoom-In: Cell-Tower Appliance (Elixir/Phoenix BEAM and Python), 8 Zero-DDL Pure-Contract Cartridges & External Socket Storage"]
+    G1_HierarchicalEntitiesAndTemporalStates["G1: Milner Bigraph Entities, Recursive Sub-Entities, Membrane Ports & Bitemporal UTC State Slices (/entities/)"]
+    G2_MembraneRelationshipsAndSubcontracts["G2: Cell-Membrane Relationship Contracts, Recursive Sub-Contracts, Renewal Cascade & UTC Interval Accruals (/relationships/)"]
+    G3_HierarchicalFinancialContracts["G3: Uncollapsed ACTUS + Peyton Jones/Eber Recursive Financial Contracts, Sub-Loans, Sub-Sub-Loans, Separate Leaf Terms & Joint Covenants/Waterfalls (/financial-contracts/)"]
+    G4_ZeroSumMultiCurrencyLedger["G4: Zero-Sum Multi-Currency Double-Entry Chart of Accounts & Settlement Journal (/ledger/)"]
+    G5_PureUtcCalendarAndSeriesView["G5: Pure-UTC Unified Month Calendar, Series Occurrences & RFC 5545 .ics View (/calendar/ — Displayed in Active Timezone via T7)"]
     K1_Tier1DeclarativePlugin_V1["K1: Tier-1 Declarative Grocery Cartridge (0 MB RAM, Version 1 via Bidirectional Lens)"]
     K2_Tier2PolyglotSocketPlugin_V2["K2: Tier-2 Sandboxed Polyglot Unix-Socket Grocery Cartridge (ASN.1 DER + 5s Circuit Breaker)"]
     K3_DormantCollectionVaultViewer["K3: Dormant Closed-Record Collection Vault (/data/ Always-On Zero-Plugin Fallback & CSV/JSON Exporter)"]
-    M1_PeopleSchoolsAndOrganizations["M1: People, Schools & Organizations (/directory/ — Shared Universities, Professors, Employers, Banks & Contacts)"]
-    M2_NotesRulesAndDocumentLinks["M2: Notes, Rules & Document Links (/notes-and-documents/ — Hierarchical Notes, Pathway Rules & Zero-Blob Drive/iCloud/Git Links)"]
-    M3_IdsLeasesVehiclesAndUpdates["M3: IDs, Leases, Vehicles & Update Checklists (/ids-and-assets/ — Passports, Visas, Cards, Leases & Renewal Cascade)"]
-    M4_ApplicationsProjectsAndPublishing["M4: Applications, Projects & Publishing (/applications-and-publishing/ — Grad School, Jobs, Immigration Filings & Publishing Rhythms)"]
-    M5_ResidencyVisasAndWorkHistory["M5: Residency, Visas & Work History (/residency-and-visas/ — Disjoint Status, Travel & Work Timelines + 1,095-Day / 730-Day Quotas)"]
-    M6_CoursesAndLanguagePractice["M6: Courses & Language Practice (/courses/ — Structured Levels x Lessons x Skill Checkboxes Progress Grid)"]
-    M7_AccountsLoansAndCashFlow["M7: Accounts, Loans & Cash Flow (/finance/ — Zero-Sum Multi-Currency Double-Entry Ledger & Scheduled Payments)"]
-    M8_UnifiedCalendarAndMonthView["M8: Unified Calendar & Month Ahead (/calendar/ — Single-Screen Month Grid Across All Workspaces + +3/+7 Day Shift & .ics Feed)"]
     S1A_StorageSocketDaemon_PostgreSQL19["S1A: External PostgreSQL 19 Socket Storage Daemon (ASN.1 DER Socket Contract; 0 In-Process Kernel Drivers)"]
     S1B_StorageSocketDaemon_SQLite3Wal["S1B: External Standalone C/C++ SQLite 3 WAL Socket Storage Daemon (ASN.1 DER Socket Contract; 0 BEAM C NIFs)"]
     S1C_StorageSocketDaemon_IbmDb2["S1C: External IBM Mainframe DB2 Socket Storage Daemon (ASN.1 DER Socket Contract)"]
@@ -21,10 +18,10 @@ flowchart TB
     T3_ComputeLeaseBroker_RamOnly["T3: Isolated RAM-Only Compute Lease & Emergency Wind-Down Broker (0 SQL Edges, 0 Plugin Edges)"]
     T4A_OperationalKernel_BEAM["T4A: Operational Kernel Slot A (Elixir + Phoenix LiveView + Bandit + OTP :asn1 Pure Socket Orchestrator; 0 C NIFs)"]
     T4B_OperationalKernel_Python["T4B: Operational Kernel Slot B (Python FastAPI/Uvicorn + asn1tools Pure Socket Orchestrator; 0 Baked-In DB)"]
-    T5_ClosedContractDataBrokerAndLenses["T5: Closed-Contract Data Broker, Bidirectional Lenses & Cross-Artifact Link Bus (ASN.1 DER Socket to Storage)"]
-    T6_DualTowerHlcSyncEngine["T6: Dual-Tower HLC Join-Semilattice & Conflict-Preserving Replication Engine (ASN.1 UPER)"]
-    T7_ReferenceClockAndZoneAuthority["T7: Separated Core Time Plumbing #1 — Reference Clock & Active Timezone Authority"]
-    T8_TemporalTimelineIndex["T8: Separated Core Time Plumbing #2 — Domain-Blind 3-Species Timeline Index & Single-Query Month Window Resolver"]
+    T5_ClosedContractDataBrokerAndLenses["T5: Closed-Contract Data Broker, Bidirectional Lenses & Membrane Descriptor Bus (ASN.1 DER Socket to Storage)"]
+    T6_DualTowerHlcSyncEngine["T6: Contract-Decoupled Dual-Tower HLC Join-Semilattice Replication Engine (ASN.1 UPER)"]
+    T7_TimeZoneTranslationAuthority["T7: IANA Timezone Offset Table & Operator Active Timezone Translation Boundary (e.g. Beijing UTC+8 (-) Pure UTC)"]
+    T8_PureUtcTimelineIndex["T8: Pure-UTC [start, end] Timeline Index (0-Duration Points, Spans & seriesGroupIdentifier Rhythms)"]
   end
   EXT_ClientBrowser_MutualTlsUi["External Boundary: Standard Accessible Browser over Hardware-Keychain Mutual TLS 1.3 (0 Custom WebCrypto or CSR JS)"]
   EXT_ExcludedCrawler_Anthropic["External Boundary: Disqualified Enclosure Crawler / AS399358 Adversary"]
@@ -42,14 +39,14 @@ flowchart TB
   EXT_ClientBrowser_MutualTlsUi <-->|"SystemHealthAndOperationsTelemetryClosed (93.6 bits)"| T1_MutualTlsAndHttp451Nginx
   T4A_OperationalKernel_BEAM <-->|"VaultReleaseCommandPacket (7.0 bits)"| V1_EncryptedSecretVaultDaemon
   T4B_OperationalKernel_Python <-->|"VaultReleaseCommandPacket (7.0 bits)"| V1_EncryptedSecretVaultDaemon
-  V1_EncryptedSecretVaultDaemon <-->|"ComputeLeaseProvisionPacket (2104.5 bits)"| T3_ComputeLeaseBroker_RamOnly
-  T3_ComputeLeaseBroker_RamOnly <-->|"ComputeLeaseProvisionPacket (2104.5 bits)"| EXT_RunpodCloudApi
+  V1_EncryptedSecretVaultDaemon <-->|"ComputeLeaseProvisionPacket (3384.5 bits)"| T3_ComputeLeaseBroker_RamOnly
+  T3_ComputeLeaseBroker_RamOnly <-->|"ComputeLeaseProvisionPacket (3384.5 bits)"| EXT_RunpodCloudApi
   V1_EncryptedSecretVaultDaemon -->|"VaultSealedSecretEnvelopeClosed (66786.0 bits) [Sealed:ServerAtRestVaultKey]"| T5_ClosedContractDataBrokerAndLenses
   V2_ConstrainedPodLeafPkiDaemon <-->|"PodCsrLeaseIpCheckPacket (33.0 bits)"| T3_ComputeLeaseBroker_RamOnly
   P4_ZeroPrivLeaseMonitorAndExitSync -->|"SinglePodLeaseReleaseWebhookClosed (6.0 bits)"| T3_ComputeLeaseBroker_RamOnly
   S3_PostQuantumAgeBackupDiode -->|"PostQuantumAgeBackupEnvelope (131104.0 bits) [Sealed:OfflineAgePqPrivateKey]"| EXT_Git_Ssh_CloudDrive_Web
-  T6_DualTowerHlcSyncEngine -->|"DualTowerHlcReplicationFrameClosed (68179.6 bits) [Sealed:ServerAtRestVaultKey]"| EXT_PeerCellTower
-  EXT_PeerCellTower -->|"DualTowerHlcReplicationFrameClosed (68179.6 bits) [Sealed:ServerAtRestVaultKey]"| T6_DualTowerHlcSyncEngine
+  T6_DualTowerHlcSyncEngine -->|"DualTowerHlcReplicationFrameClosed (264577.0 bits) [Sealed:ServerAtRestVaultKey]"| EXT_PeerCellTower
+  EXT_PeerCellTower -->|"DualTowerHlcReplicationFrameClosed (264577.0 bits) [Sealed:ServerAtRestVaultKey]"| T6_DualTowerHlcSyncEngine
   T1_MutualTlsAndHttp451Nginx <-->|"SystemHealthAndOperationsTelemetryClosed (93.6 bits)"| T4A_OperationalKernel_BEAM
   T1_MutualTlsAndHttp451Nginx <-->|"SystemHealthAndOperationsTelemetryClosed (93.6 bits)"| T4B_OperationalKernel_Python
   T2_Layer1SignedSlotUpgrader -->|"SlotControlSignalPacket (4.0 bits)"| T4A_OperationalKernel_BEAM
@@ -60,89 +57,75 @@ flowchart TB
   T3_ComputeLeaseBroker_RamOnly -->|"EmergencyPodWindDownReportClosed (28.0 bits)"| T4B_OperationalKernel_Python
   T4A_OperationalKernel_BEAM <-->|"ClosedDomainRecordV2 (1328.6 bits)"| T5_ClosedContractDataBrokerAndLenses
   T4B_OperationalKernel_Python <-->|"ClosedDomainRecordV2 (1328.6 bits)"| T5_ClosedContractDataBrokerAndLenses
-  T4A_OperationalKernel_BEAM <-->|"WorkspaceSystemConfigurationClosed (1314.0 bits)"| T5_ClosedContractDataBrokerAndLenses
-  T4B_OperationalKernel_Python <-->|"WorkspaceSystemConfigurationClosed (1314.0 bits)"| T5_ClosedContractDataBrokerAndLenses
+  T4A_OperationalKernel_BEAM <-->|"WorkspaceSystemConfigurationClosed (802.0 bits)"| T5_ClosedContractDataBrokerAndLenses
+  T4B_OperationalKernel_Python <-->|"WorkspaceSystemConfigurationClosed (802.0 bits)"| T5_ClosedContractDataBrokerAndLenses
   T4A_OperationalKernel_BEAM <-->|"ExtendedPodLoadingParametersClosed (80514.2 bits)"| T5_ClosedContractDataBrokerAndLenses
   T4B_OperationalKernel_Python <-->|"ExtendedPodLoadingParametersClosed (80514.2 bits)"| T5_ClosedContractDataBrokerAndLenses
   T4A_OperationalKernel_BEAM <-->|"ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)"| T5_ClosedContractDataBrokerAndLenses
   T4B_OperationalKernel_Python <-->|"ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)"| T5_ClosedContractDataBrokerAndLenses
-  T4A_OperationalKernel_BEAM <-->|"TypedCrossArtifactLinkClosedVersion1 (5251.0 bits)"| T5_ClosedContractDataBrokerAndLenses
-  T4B_OperationalKernel_Python <-->|"TypedCrossArtifactLinkClosedVersion1 (5251.0 bits)"| T5_ClosedContractDataBrokerAndLenses
-  T4A_OperationalKernel_BEAM -->|"DualTowerHlcReplicationFrameClosed (68179.6 bits) [Sealed:ServerAtRestVaultKey]"| T6_DualTowerHlcSyncEngine
-  T4B_OperationalKernel_Python -->|"DualTowerHlcReplicationFrameClosed (68179.6 bits) [Sealed:ServerAtRestVaultKey]"| T6_DualTowerHlcSyncEngine
+  T4A_OperationalKernel_BEAM -->|"DualTowerHlcReplicationFrameClosed (264577.0 bits) [Sealed:ServerAtRestVaultKey]"| T6_DualTowerHlcSyncEngine
+  T4B_OperationalKernel_Python -->|"DualTowerHlcReplicationFrameClosed (264577.0 bits) [Sealed:ServerAtRestVaultKey]"| T6_DualTowerHlcSyncEngine
   T6_DualTowerHlcSyncEngine -->|"SynchronizationConflictReviewEntryClosed (150593.0 bits)"| T5_ClosedContractDataBrokerAndLenses
-  T4A_OperationalKernel_BEAM <-->|"ReferenceClockAndTimeZoneContract (571.2 bits)"| T7_ReferenceClockAndZoneAuthority
-  T4B_OperationalKernel_Python <-->|"ReferenceClockAndTimeZoneContract (571.2 bits)"| T7_ReferenceClockAndZoneAuthority
-  T7_ReferenceClockAndZoneAuthority -->|"ReferenceClockAndTimeZoneContract (571.2 bits)"| T8_TemporalTimelineIndex
-  T4A_OperationalKernel_BEAM <-->|"TemporalWindowQueryContract (556.8 bits)"| T8_TemporalTimelineIndex
-  T4B_OperationalKernel_Python <-->|"TemporalWindowQueryContract (556.8 bits)"| T8_TemporalTimelineIndex
-  T4A_OperationalKernel_BEAM <-->|"ResolvedCalendarWindowItemClosed (44584.5 bits)"| T8_TemporalTimelineIndex
-  T4B_OperationalKernel_Python <-->|"ResolvedCalendarWindowItemClosed (44584.5 bits)"| T8_TemporalTimelineIndex
+  T4A_OperationalKernel_BEAM <-->|"OperatorTimeZonePreferenceClosed (848.5 bits)"| T7_TimeZoneTranslationAuthority
+  T4B_OperationalKernel_Python <-->|"OperatorTimeZonePreferenceClosed (848.5 bits)"| T7_TimeZoneTranslationAuthority
+  T4A_OperationalKernel_BEAM <-->|"TimeZoneTransitionRuleClosed (1233.5 bits)"| T7_TimeZoneTranslationAuthority
+  T4B_OperationalKernel_Python <-->|"TimeZoneTransitionRuleClosed (1233.5 bits)"| T7_TimeZoneTranslationAuthority
+  T7_TimeZoneTranslationAuthority -->|"OperatorTimeZonePreferenceClosed (848.5 bits)"| T8_PureUtcTimelineIndex
+  T4A_OperationalKernel_BEAM <-->|"UtcTimeWindowQueryClosed (65.0 bits)"| T8_PureUtcTimelineIndex
+  T4B_OperationalKernel_Python <-->|"UtcTimeWindowQueryClosed (65.0 bits)"| T8_PureUtcTimelineIndex
+  T4A_OperationalKernel_BEAM <-->|"TimelineEventClosed (46060.2 bits)"| T8_PureUtcTimelineIndex
+  T4B_OperationalKernel_Python <-->|"TimelineEventClosed (46060.2 bits)"| T8_PureUtcTimelineIndex
   T5_ClosedContractDataBrokerAndLenses <-->|"StorageSocketRpcRequestClosed (264335.4 bits) [Sealed:ServerAtRestVaultKey]"| S1A_StorageSocketDaemon_PostgreSQL19
   T5_ClosedContractDataBrokerAndLenses <-->|"StorageSocketRpcRequestClosed (264335.4 bits) [Sealed:ServerAtRestVaultKey]"| S1B_StorageSocketDaemon_SQLite3Wal
   T5_ClosedContractDataBrokerAndLenses <-->|"StorageSocketRpcRequestClosed (264335.4 bits) [Sealed:ServerAtRestVaultKey]"| S1C_StorageSocketDaemon_IbmDb2
   T5_ClosedContractDataBrokerAndLenses <-->|"StorageSocketRpcResponseClosed (525166.6 bits) [Sealed:ServerAtRestVaultKey]"| S1A_StorageSocketDaemon_PostgreSQL19
   T5_ClosedContractDataBrokerAndLenses <-->|"StorageSocketRpcResponseClosed (525166.6 bits) [Sealed:ServerAtRestVaultKey]"| S1B_StorageSocketDaemon_SQLite3Wal
   T5_ClosedContractDataBrokerAndLenses <-->|"StorageSocketRpcResponseClosed (525166.6 bits) [Sealed:ServerAtRestVaultKey]"| S1C_StorageSocketDaemon_IbmDb2
-  T6_DualTowerHlcSyncEngine <-->|"DualTowerHlcReplicationFrameClosed (68179.6 bits) [Sealed:ServerAtRestVaultKey]"| S1A_StorageSocketDaemon_PostgreSQL19
-  T6_DualTowerHlcSyncEngine <-->|"DualTowerHlcReplicationFrameClosed (68179.6 bits) [Sealed:ServerAtRestVaultKey]"| S1B_StorageSocketDaemon_SQLite3Wal
-  T6_DualTowerHlcSyncEngine <-->|"DualTowerHlcReplicationFrameClosed (68179.6 bits) [Sealed:ServerAtRestVaultKey]"| S1C_StorageSocketDaemon_IbmDb2
+  T6_DualTowerHlcSyncEngine <-->|"DualTowerHlcReplicationFrameClosed (264577.0 bits) [Sealed:ServerAtRestVaultKey]"| S1A_StorageSocketDaemon_PostgreSQL19
+  T6_DualTowerHlcSyncEngine <-->|"DualTowerHlcReplicationFrameClosed (264577.0 bits) [Sealed:ServerAtRestVaultKey]"| S1B_StorageSocketDaemon_SQLite3Wal
+  T6_DualTowerHlcSyncEngine <-->|"DualTowerHlcReplicationFrameClosed (264577.0 bits) [Sealed:ServerAtRestVaultKey]"| S1C_StorageSocketDaemon_IbmDb2
   S1A_StorageSocketDaemon_PostgreSQL19 -->|"PostQuantumAgeBackupEnvelope (131104.0 bits) [Sealed:OfflineAgePqPrivateKey]"| S3_PostQuantumAgeBackupDiode
   S1B_StorageSocketDaemon_SQLite3Wal -->|"PostQuantumAgeBackupEnvelope (131104.0 bits) [Sealed:OfflineAgePqPrivateKey]"| S3_PostQuantumAgeBackupDiode
   S1C_StorageSocketDaemon_IbmDb2 -->|"PostQuantumAgeBackupEnvelope (131104.0 bits) [Sealed:OfflineAgePqPrivateKey]"| S3_PostQuantumAgeBackupDiode
   T5_ClosedContractDataBrokerAndLenses <-->|"GroceryItemClosedVersion1 (1326.3 bits)"| K1_Tier1DeclarativePlugin_V1
   T5_ClosedContractDataBrokerAndLenses <-->|"ClosedDomainRecordV2 (1328.6 bits)"| K2_Tier2PolyglotSocketPlugin_V2
   T5_ClosedContractDataBrokerAndLenses <-->|"ClosedDomainRecordV2 (1328.6 bits)"| K3_DormantCollectionVaultViewer
-  T5_ClosedContractDataBrokerAndLenses <-->|"DirectoryActorNodeClosedVersion1 (50807.0 bits)"| M1_PeopleSchoolsAndOrganizations
-  T5_ClosedContractDataBrokerAndLenses <-->|"ActorInteractionLogClosedVersion1 (37952.6 bits)"| M1_PeopleSchoolsAndOrganizations
-  T7_ReferenceClockAndZoneAuthority -->|"ReferenceClockAndTimeZoneContract (571.2 bits)"| M1_PeopleSchoolsAndOrganizations
-  M1_PeopleSchoolsAndOrganizations -->|"ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)"| T5_ClosedContractDataBrokerAndLenses
-  M1_PeopleSchoolsAndOrganizations -->|"TemporalCommitmentEnvelopeClosed (44550.3 bits)"| T8_TemporalTimelineIndex
-  T5_ClosedContractDataBrokerAndLenses <-->|"HierarchicalKnowledgeNodeClosedVersion2 (141800.6 bits)"| M2_NotesRulesAndDocumentLinks
-  T5_ClosedContractDataBrokerAndLenses <-->|"PersonalNoteClosedVersion1 (132961.0 bits)"| M2_NotesRulesAndDocumentLinks
-  T5_ClosedContractDataBrokerAndLenses <-->|"ExternalArtifactReferenceClosedVersion1 (183374.4 bits)"| M2_NotesRulesAndDocumentLinks
-  T7_ReferenceClockAndZoneAuthority -->|"ReferenceClockAndTimeZoneContract (571.2 bits)"| M2_NotesRulesAndDocumentLinks
-  M2_NotesRulesAndDocumentLinks -->|"ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)"| T5_ClosedContractDataBrokerAndLenses
-  M2_NotesRulesAndDocumentLinks -->|"TemporalCommitmentEnvelopeClosed (44550.3 bits)"| T8_TemporalTimelineIndex
-  T5_ClosedContractDataBrokerAndLenses <-->|"HeldCredentialOrAssetClosedVersion1 (44908.5 bits)"| M3_IdsLeasesVehiclesAndUpdates
-  T5_ClosedContractDataBrokerAndLenses <-->|"DownstreamUpdateDependencyClosedVersion1 (37064.0 bits)"| M3_IdsLeasesVehiclesAndUpdates
-  T5_ClosedContractDataBrokerAndLenses <-->|"ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)"| M3_IdsLeasesVehiclesAndUpdates
-  T5_ClosedContractDataBrokerAndLenses <-->|"TypedCrossArtifactLinkClosedVersion1 (5251.0 bits)"| M3_IdsLeasesVehiclesAndUpdates
-  T7_ReferenceClockAndZoneAuthority -->|"ReferenceClockAndTimeZoneContract (571.2 bits)"| M3_IdsLeasesVehiclesAndUpdates
-  M3_IdsLeasesVehiclesAndUpdates -->|"ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)"| T5_ClosedContractDataBrokerAndLenses
-  M3_IdsLeasesVehiclesAndUpdates -->|"TemporalCommitmentEnvelopeClosed (44550.3 bits)"| T8_TemporalTimelineIndex
-  T5_ClosedContractDataBrokerAndLenses <-->|"StageGatedVentureClosedVersion1 (43562.4 bits)"| M4_ApplicationsProjectsAndPublishing
-  T5_ClosedContractDataBrokerAndLenses <-->|"VentureDeliverableChecklistItemClosedVersion1 (5034.6 bits)"| M4_ApplicationsProjectsAndPublishing
-  T5_ClosedContractDataBrokerAndLenses <-->|"RecurringOutputChannelClosedVersion1 (24091.1 bits)"| M4_ApplicationsProjectsAndPublishing
-  T5_ClosedContractDataBrokerAndLenses <-->|"ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)"| M4_ApplicationsProjectsAndPublishing
-  T5_ClosedContractDataBrokerAndLenses <-->|"TypedCrossArtifactLinkClosedVersion1 (5251.0 bits)"| M4_ApplicationsProjectsAndPublishing
-  T7_ReferenceClockAndZoneAuthority -->|"ReferenceClockAndTimeZoneContract (571.2 bits)"| M4_ApplicationsProjectsAndPublishing
-  M4_ApplicationsProjectsAndPublishing -->|"ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)"| T5_ClosedContractDataBrokerAndLenses
-  M4_ApplicationsProjectsAndPublishing -->|"TemporalCommitmentEnvelopeClosed (44550.3 bits)"| T8_TemporalTimelineIndex
-  T5_ClosedContractDataBrokerAndLenses <-->|"NonOverlappingComplianceIntervalClosedVersion1 (20078.0 bits)"| M5_ResidencyVisasAndWorkHistory
-  T5_ClosedContractDataBrokerAndLenses <-->|"SlidingWindowAccrualRuleSummaryClosed (627.9 bits)"| M5_ResidencyVisasAndWorkHistory
-  T5_ClosedContractDataBrokerAndLenses <-->|"ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)"| M5_ResidencyVisasAndWorkHistory
-  T5_ClosedContractDataBrokerAndLenses <-->|"TypedCrossArtifactLinkClosedVersion1 (5251.0 bits)"| M5_ResidencyVisasAndWorkHistory
-  T7_ReferenceClockAndZoneAuthority -->|"ReferenceClockAndTimeZoneContract (571.2 bits)"| M5_ResidencyVisasAndWorkHistory
-  M5_ResidencyVisasAndWorkHistory -->|"ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)"| T5_ClosedContractDataBrokerAndLenses
-  M5_ResidencyVisasAndWorkHistory -->|"TemporalCommitmentEnvelopeClosed (44550.3 bits)"| T8_TemporalTimelineIndex
-  T5_ClosedContractDataBrokerAndLenses <-->|"MasteryCurriculumTrackClosedVersion1 (3947.0 bits)"| M6_CoursesAndLanguagePractice
-  T5_ClosedContractDataBrokerAndLenses <-->|"MasteryUnitProgressClosedVersion1 (33391.0 bits)"| M6_CoursesAndLanguagePractice
-  T7_ReferenceClockAndZoneAuthority -->|"ReferenceClockAndTimeZoneContract (571.2 bits)"| M6_CoursesAndLanguagePractice
-  M6_CoursesAndLanguagePractice -->|"ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)"| T5_ClosedContractDataBrokerAndLenses
-  T5_ClosedContractDataBrokerAndLenses <-->|"FinancialInstrumentClosedVersion1 (3419.5 bits)"| M7_AccountsLoansAndCashFlow
-  T5_ClosedContractDataBrokerAndLenses <-->|"RationalExchangeRateObservationClosedVersion1 (1472.3 bits)"| M7_AccountsLoansAndCashFlow
-  T5_ClosedContractDataBrokerAndLenses <-->|"ChartOfAccountsNodeClosedVersion1 (3452.3 bits)"| M7_AccountsLoansAndCashFlow
-  T5_ClosedContractDataBrokerAndLenses <-->|"LedgerJournalEntryClosedVersion1 (5674.1 bits)"| M7_AccountsLoansAndCashFlow
-  T5_ClosedContractDataBrokerAndLenses <-->|"LedgerJournalLineClosedVersion1 (5021.0 bits)"| M7_AccountsLoansAndCashFlow
-  T5_ClosedContractDataBrokerAndLenses <-->|"FinancialContractClosedVersion1 (36787.7 bits)"| M7_AccountsLoansAndCashFlow
-  T5_ClosedContractDataBrokerAndLenses <-->|"ScheduledCashFlowLegClosedVersion1 (1608.7 bits)"| M7_AccountsLoansAndCashFlow
-  T5_ClosedContractDataBrokerAndLenses <-->|"ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)"| M7_AccountsLoansAndCashFlow
-  T5_ClosedContractDataBrokerAndLenses <-->|"TypedCrossArtifactLinkClosedVersion1 (5251.0 bits)"| M7_AccountsLoansAndCashFlow
-  M7_AccountsLoansAndCashFlow -->|"ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)"| T5_ClosedContractDataBrokerAndLenses
-  M7_AccountsLoansAndCashFlow -->|"TemporalCommitmentEnvelopeClosed (44550.3 bits)"| T8_TemporalTimelineIndex
-  T5_ClosedContractDataBrokerAndLenses <-->|"StandaloneAppointmentClosedVersion1 (39163.8 bits)"| M8_UnifiedCalendarAndMonthView
-  T7_ReferenceClockAndZoneAuthority -->|"ReferenceClockAndTimeZoneContract (571.2 bits)"| M8_UnifiedCalendarAndMonthView
-  M8_UnifiedCalendarAndMonthView -->|"TemporalCommitmentEnvelopeClosed (44550.3 bits)"| T8_TemporalTimelineIndex
-  T8_TemporalTimelineIndex <-->|"TemporalWindowQueryContract (556.8 bits)"| M8_UnifiedCalendarAndMonthView
-  T8_TemporalTimelineIndex <-->|"ResolvedCalendarWindowItemClosed (44584.5 bits)"| M8_UnifiedCalendarAndMonthView
+  T5_ClosedContractDataBrokerAndLenses <-->|"EntityNodeClosed (4065.4 bits)"| G1_HierarchicalEntitiesAndTemporalStates
+  T5_ClosedContractDataBrokerAndLenses <-->|"EntityMembranePortClosed (2370.6 bits)"| G1_HierarchicalEntitiesAndTemporalStates
+  T5_ClosedContractDataBrokerAndLenses <-->|"EntityTemporalStateSliceClosed (145019.6 bits)"| G1_HierarchicalEntitiesAndTemporalStates
+  T5_ClosedContractDataBrokerAndLenses <-->|"PersonalNoteClosedVersion1 (132961.0 bits)"| G1_HierarchicalEntitiesAndTemporalStates
+  T7_TimeZoneTranslationAuthority -->|"OperatorTimeZonePreferenceClosed (848.5 bits)"| G1_HierarchicalEntitiesAndTemporalStates
+  G1_HierarchicalEntitiesAndTemporalStates -->|"ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)"| T5_ClosedContractDataBrokerAndLenses
+  G1_HierarchicalEntitiesAndTemporalStates -->|"TimelineEventClosed (46060.2 bits)"| T8_PureUtcTimelineIndex
+  T5_ClosedContractDataBrokerAndLenses <-->|"RelationshipContractNodeClosed (38359.6 bits)"| G2_MembraneRelationshipsAndSubcontracts
+  T5_ClosedContractDataBrokerAndLenses <-->|"TemporalIntervalAccrualSummaryClosed (871.1 bits)"| G2_MembraneRelationshipsAndSubcontracts
+  T5_ClosedContractDataBrokerAndLenses <-->|"ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)"| G2_MembraneRelationshipsAndSubcontracts
+  T7_TimeZoneTranslationAuthority -->|"OperatorTimeZonePreferenceClosed (848.5 bits)"| G2_MembraneRelationshipsAndSubcontracts
+  G2_MembraneRelationshipsAndSubcontracts -->|"ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)"| T5_ClosedContractDataBrokerAndLenses
+  G2_MembraneRelationshipsAndSubcontracts -->|"TimelineEventClosed (46060.2 bits)"| T8_PureUtcTimelineIndex
+  T5_ClosedContractDataBrokerAndLenses <-->|"FinancialInstrumentClosed (4190.3 bits)"| G3_HierarchicalFinancialContracts
+  T5_ClosedContractDataBrokerAndLenses <-->|"ExactRationalExchangeRateClosed (3471.7 bits)"| G3_HierarchicalFinancialContracts
+  T5_ClosedContractDataBrokerAndLenses <-->|"BenchmarkRateIndexObservationClosed (861.0 bits)"| G3_HierarchicalFinancialContracts
+  T5_ClosedContractDataBrokerAndLenses <-->|"RecursiveFinancialContractNodeClosed (5069.8 bits)"| G3_HierarchicalFinancialContracts
+  T5_ClosedContractDataBrokerAndLenses <-->|"SeparateLeafFinancialTermsClosed (1498.7 bits)"| G3_HierarchicalFinancialContracts
+  T5_ClosedContractDataBrokerAndLenses <-->|"JointMultiContractCovenantClosed (36588.0 bits)"| G3_HierarchicalFinancialContracts
+  T5_ClosedContractDataBrokerAndLenses <-->|"JointCovenantMemberBindingClosed (885.3 bits)"| G3_HierarchicalFinancialContracts
+  T5_ClosedContractDataBrokerAndLenses <-->|"FinancialContractPartyRoleClosed (1936.1 bits)"| G3_HierarchicalFinancialContracts
+  T5_ClosedContractDataBrokerAndLenses <-->|"FinancialContractStateSnapshotClosed (779.4 bits)"| G3_HierarchicalFinancialContracts
+  T5_ClosedContractDataBrokerAndLenses <-->|"FinancialCashFlowEventClosed (2703.6 bits)"| G3_HierarchicalFinancialContracts
+  T5_ClosedContractDataBrokerAndLenses <-->|"ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)"| G3_HierarchicalFinancialContracts
+  T7_TimeZoneTranslationAuthority -->|"OperatorTimeZonePreferenceClosed (848.5 bits)"| G3_HierarchicalFinancialContracts
+  G3_HierarchicalFinancialContracts -->|"ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)"| T5_ClosedContractDataBrokerAndLenses
+  G3_HierarchicalFinancialContracts -->|"TimelineEventClosed (46060.2 bits)"| T8_PureUtcTimelineIndex
+  T5_ClosedContractDataBrokerAndLenses <-->|"ChartOfAccountsNodeClosed (3456.4 bits)"| G4_ZeroSumMultiCurrencyLedger
+  T5_ClosedContractDataBrokerAndLenses <-->|"LedgerJournalEntryClosed (6991.5 bits)"| G4_ZeroSumMultiCurrencyLedger
+  T5_ClosedContractDataBrokerAndLenses <-->|"LedgerJournalLineClosed (5084.1 bits)"| G4_ZeroSumMultiCurrencyLedger
+  T5_ClosedContractDataBrokerAndLenses <-->|"ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)"| G4_ZeroSumMultiCurrencyLedger
+  T7_TimeZoneTranslationAuthority -->|"OperatorTimeZonePreferenceClosed (848.5 bits)"| G4_ZeroSumMultiCurrencyLedger
+  G4_ZeroSumMultiCurrencyLedger -->|"ExportedArtifactDescriptorClosedVersion1 (11832.0 bits)"| T5_ClosedContractDataBrokerAndLenses
+  T5_ClosedContractDataBrokerAndLenses <-->|"StandaloneUtcCalendarAppointmentClosed (40204.2 bits)"| G5_PureUtcCalendarAndSeriesView
+  T7_TimeZoneTranslationAuthority -->|"OperatorTimeZonePreferenceClosed (848.5 bits)"| G5_PureUtcCalendarAndSeriesView
+  T7_TimeZoneTranslationAuthority -->|"TimeZoneTransitionRuleClosed (1233.5 bits)"| G5_PureUtcCalendarAndSeriesView
+  G5_PureUtcCalendarAndSeriesView -->|"TimelineEventClosed (46060.2 bits)"| T8_PureUtcTimelineIndex
+  T8_PureUtcTimelineIndex <-->|"UtcTimeWindowQueryClosed (65.0 bits)"| G5_PureUtcCalendarAndSeriesView
+  T8_PureUtcTimelineIndex <-->|"TimelineEventClosed (46060.2 bits)"| G5_PureUtcCalendarAndSeriesView

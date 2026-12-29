@@ -4,12 +4,12 @@
   ((make_application_record_version_1
     (application_record_identifier String)
     (application_subject_title String)
-    (submission_deadline_epoch_days Int)
+    (submission_deadline_utc_seconds Int)
     (requires_calendar_alert Bool)))
   ((make_deadline_projection_version_1
     (source_record_identifier String)
     (calendar_summary_title String)
-    (deadline_epoch_days Int)
+    (deadline_utc_seconds Int)
     (alert_active Bool)))
 ))
 
@@ -18,22 +18,22 @@
        (<= (str.len (application_record_identifier application_record)) 36)
        (>= (str.len (application_subject_title application_record)) 1)
        (<= (str.len (application_subject_title application_record)) 200)
-       (>= (submission_deadline_epoch_days application_record) 1)
-       (<= (submission_deadline_epoch_days application_record) 100000)))
+       (>= (submission_deadline_utc_seconds application_record) 0)
+       (<= (submission_deadline_utc_seconds application_record) 4294967295)))
 
 (define-fun valid_deadline_projection_version_1 ((deadline_entry DeadlineProjectionEntryClosedVersion1)) Bool
   (and (>= (str.len (source_record_identifier deadline_entry)) 8)
        (<= (str.len (source_record_identifier deadline_entry)) 36)
        (>= (str.len (calendar_summary_title deadline_entry)) 1)
        (<= (str.len (calendar_summary_title deadline_entry)) 200)
-       (>= (deadline_epoch_days deadline_entry) 1)
-       (<= (deadline_epoch_days deadline_entry) 100000)))
+       (>= (deadline_utc_seconds deadline_entry) 0)
+       (<= (deadline_utc_seconds deadline_entry) 4294967295)))
 
 (define-fun project_application_to_deadline ((application_record ApplicationRecordClosedVersion1)) DeadlineProjectionEntryClosedVersion1
   (make_deadline_projection_version_1
     (application_record_identifier application_record)
     (application_subject_title application_record)
-    (submission_deadline_epoch_days application_record)
+    (submission_deadline_utc_seconds application_record)
     (requires_calendar_alert application_record)))
 
 ;; [PREMISES_END]
@@ -50,7 +50,7 @@
          (project_application_to_deadline right_application)))
   (= (source_record_identifier (project_application_to_deadline left_application))
      (application_record_identifier left_application))
-  (= (deadline_epoch_days (project_application_to_deadline left_application))
-     (submission_deadline_epoch_days left_application))
+  (= (deadline_utc_seconds (project_application_to_deadline left_application))
+     (submission_deadline_utc_seconds left_application))
 )))
 (check-sat)
