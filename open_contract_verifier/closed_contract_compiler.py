@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import functools
 import hashlib
 import math
 from typing import Any
@@ -181,6 +182,7 @@ def verify_closed_xml_schema_without_wildcards(xml_schema_text: str) -> dict[str
     }
 
 
+@functools.lru_cache(maxsize=8)
 def compile_closed_asn1_specification(asn1_source_text: str) -> CompiledClosedAsn1Specification:
     """
     Compiles Closed ITU-T ASN.1 1-to-1 into ISO SMT-LIB v2 Algebraic Datatypes,
@@ -324,8 +326,18 @@ def compile_closed_asn1_specification(asn1_source_text: str) -> CompiledClosedAs
             smtlib2_declarations.append(
                 f"(declare-datatypes (({composite_name} 0)) (({branch_constructors})))"
             )
+            choice_branch_guards: list[str] = ["true"]
+            for member_entry in composite_definition["members"]:
+                branch_tag = f"branch_{composite_name}_{member_entry['name'].replace('-', '_')}"
+                branch_accessor = f"({composite_name}__{member_entry['name'].replace('-', '_')} candidate_value)"
+                member_type = member_entry["type"]
+                if member_type in module_types and module_types[member_type]["type"] in {"SEQUENCE", "CHOICE"}:
+                    choice_branch_guards.append(
+                        f"(=> ((_ is {branch_tag}) candidate_value) (valid_{member_type} {branch_accessor}))"
+                    )
             invariant_definitions.append(
-                f"(define-fun valid_{composite_name} ((candidate_value {composite_name})) Bool true)"
+                f"(define-fun valid_{composite_name} ((candidate_value {composite_name})) Bool "
+                f"(and {' '.join(choice_branch_guards)}))"
             )
 
     compiled_smtlib2_theory = "\n".join(smtlib2_declarations + invariant_definitions)

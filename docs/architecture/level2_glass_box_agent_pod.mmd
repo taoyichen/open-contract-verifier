@@ -13,21 +13,23 @@ flowchart TB
     P9A_WebSearch_Ddgs["P9A: Disjoint Public Web Grounding (ddgs Zero-Key Search + mcp-server-fetch)"]
     P9B_WebSearch_Searxng["P9B: Swappable Alternative SearXNG Public Web Search Engine"]
   end
-  EXT_ClientBrowser_PasskeyOrigin["External Boundary: Client Browser WebCrypto (Passkey PRF + Local @peculiar/x509 CSR Signer)"]
+  EXT_ClientBrowser_MutualTlsUi["External Boundary: Standard Accessible Browser over Hardware-Keychain Mutual TLS 1.3 (0 Custom WebCrypto or CSR JS)"]
   EXT_ExcludedCrawler_Anthropic["External Boundary: Disqualified Enclosure Crawler / AS399358 Adversary"]
   EXT_Git_Ssh_CloudDrive_Web["External Boundary: External Git Hosts, SSH Servers, Encrypted Cloud Backup & Public Web"]
   EXT_RunpodCloudApi["External Boundary: GPU Cloud Provider Control Plane API"]
   R1_LegalRuleMlAndOverlayFeed["External Boundary: R1: Verified Deontic Legal & Banned-Entity HTTP 451 Rule Feed"]
   T3_ComputeLeaseBroker_RamOnly["External Boundary: T3: Isolated RAM-Only Compute Lease & Emergency Wind-Down Broker (0 SQL Edges, 0 Plugin Edges)"]
+  V1_EncryptedSecretVaultDaemon["External Boundary: V1: Socket-Isolated Encrypted Secret Vault Daemon (age/sops Sealed At Rest; Scoped Socket Release)"]
+  V2_ConstrainedPodLeafPkiDaemon["External Boundary: V2: Socket-Isolated Constrained Pod Leaf PKI Daemon (step-ca/openssl pathlen:0 EKU=serverAuth Only)"]
   R1_LegalRuleMlAndOverlayFeed -->|"PerimeterCheckPacket (35.6 bits)"| P2_PodMutualTlsAndHttp451Nginx
   EXT_ExcludedCrawler_Anthropic <-->|"PerimeterCheckPacket (35.6 bits)"| P2_PodMutualTlsAndHttp451Nginx
-  P1_PodCsrAndRamTlsKeygen -->|"PodPublicPkcs10CsrPacket (1056.0 bits)"| EXT_ClientBrowser_PasskeyOrigin
-  EXT_ClientBrowser_PasskeyOrigin -->|"SignedCaFalseServerAuthLeafPacket (20.5 bits)"| P1_PodCsrAndRamTlsKeygen
+  EXT_ClientBrowser_MutualTlsUi <-->|"GlassBoxAgentRpcPacketClosed (131584.0 bits)"| P2_PodMutualTlsAndHttp451Nginx
+  V1_EncryptedSecretVaultDaemon <-->|"DirectMtlsWorkloadHydrationClosed (81920.0 bits)"| P3_DirectMtlsWorkloadSecretBroker
+  P1_PodCsrAndRamTlsKeygen -->|"PodPublicPkcs10CsrPacket (1056.0 bits)"| V2_ConstrainedPodLeafPkiDaemon
+  V2_ConstrainedPodLeafPkiDaemon -->|"SignedCaFalseServerAuthLeafPacket (20.5 bits)"| P1_PodCsrAndRamTlsKeygen
   P1_PodCsrAndRamTlsKeygen -->|"SignedCaFalseServerAuthLeafPacket (20.5 bits)"| P2_PodMutualTlsAndHttp451Nginx
   EXT_RunpodCloudApi -->|"PodContainerLaunchPacketClosed (60.5 bits)"| P4_ZeroPrivLeaseMonitorAndExitSync
   P4_ZeroPrivLeaseMonitorAndExitSync -->|"SinglePodLeaseReleaseWebhookClosed (6.0 bits)"| T3_ComputeLeaseBroker_RamOnly
-  EXT_ClientBrowser_PasskeyOrigin <-->|"DirectMtlsWorkloadHydrationClosed (81920.0 bits)"| P3_DirectMtlsWorkloadSecretBroker
-  EXT_ClientBrowser_PasskeyOrigin <-->|"GlassBoxAgentRpcPacketClosed (131584.0 bits)"| P2_PodMutualTlsAndHttp451Nginx
   P7_WorkspaceSandbox_OpenTerminal <-->|"GlassBoxAgentRpcPacketClosed (131584.0 bits)"| P3_DirectMtlsWorkloadSecretBroker
   P8_DynamicMcpBus_Mcpo <-->|"GlassBoxAgentRpcPacketClosed (131584.0 bits)"| P3_DirectMtlsWorkloadSecretBroker
   P4_ZeroPrivLeaseMonitorAndExitSync -->|"SlotControlSignalPacket (4.0 bits)"| P3_DirectMtlsWorkloadSecretBroker

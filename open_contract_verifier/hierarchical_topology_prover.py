@@ -24,7 +24,10 @@ SCHEMAS_DIRECTORY = Path(__file__).resolve().parent / "schemas"
 SECRET_CAPABLE_SHANNON_BIT_THRESHOLD = 128.0
 NEUTRAL_BOUNDARY_PORT_ASN1_TYPES: frozenset[str] = frozenset(
     {
-        "TimeBoundScheduleSignalClosedVersion1",
+        "ReferenceClockAndTimeZoneContract",
+        "TemporalCommitmentEnvelopeClosed",
+        "TemporalWindowQueryContract",
+        "ResolvedCalendarWindowItemClosed",
         "ExportedArtifactDescriptorClosedVersion1",
         "TypedCrossArtifactLinkClosedVersion1",
     }
@@ -284,6 +287,20 @@ def verify_hierarchical_black_box_topology(
                 f"Illegal direct Pod -> SQL bypass edge: {dataflow_edge.edge_identifier}"
             )
         if (
+            (
+                source_leaf.swappable_group == "swap_operational_kernel"
+                and target_leaf.parent_composite_identifier == "L1_SqlStorageSubsystem"
+            )
+            or (
+                target_leaf.swappable_group == "swap_operational_kernel"
+                and source_leaf.parent_composite_identifier == "L1_SqlStorageSubsystem"
+            )
+        ):
+            raise ClosedContractViolationError(
+                f"Illegal direct OperationalKernel <-> SQL Storage coupling (zero in-process C NIFs or baked-in DB drivers allowed; "
+                f"all storage must cross StorageSocketRpcRequestClosed via T5/T6): {dataflow_edge.edge_identifier}"
+            )
+        if (
             source_leaf.parent_composite_identifier == "L1_PluginEcosystem"
             and target_leaf.parent_composite_identifier == "L1_PluginEcosystem"
         ):
@@ -406,13 +423,15 @@ def verify_hierarchical_black_box_topology(
         for wrapping_key in sorted_wrapping_keys
     }
 
-    # Secrets sealed inside Passkey vault ciphertext envelopes
-    vault_wrapped_secrets = (
-        manifest.leaves_by_identifier["EXT_ClientBrowser_PasskeyOrigin"].initial_secrets
-        - {"PasskeyPrfWrappingKey"}
-        if "EXT_ClientBrowser_PasskeyOrigin" in manifest.leaves_by_identifier
-        else frozenset()
-    )
+    # General Cryptographic Sealing: any secret co-originating at an origin boundary holding `wrapping_key`
+    # is unsealable ONLY at a node possessing BOTH `Ciphertext(..., wrapping_key)` and `Plaintext(..., wrapping_key)`.
+    sealed_secrets_by_wrapping_key: dict[str, frozenset[str]] = {}
+    for wrapping_key in sorted_wrapping_keys:
+        co_sealed: set[str] = set()
+        for leaf_node in manifest.leaves_by_identifier.values():
+            if wrapping_key in leaf_node.initial_secrets:
+                co_sealed.update(leaf_node.initial_secrets - {wrapping_key})
+        sealed_secrets_by_wrapping_key[wrapping_key] = frozenset(co_sealed)
 
     for node_identifier in sorted_node_identifiers:
         leaf_node = manifest.leaves_by_identifier[node_identifier]
@@ -452,13 +471,14 @@ def verify_hierarchical_black_box_topology(
 
             for secret_name in sorted_secret_names:
                 propagation_terms = [plaintext_state[(hop_index - 1, destination_node, secret_name)]]
-                if secret_name in vault_wrapped_secrets and "PasskeyPrfWrappingKey" in sorted_wrapping_keys:
-                    propagation_terms.append(
-                        z3.And(
-                            ciphertext_state[(hop_index - 1, destination_node, "PasskeyPrfWrappingKey")],
-                            plaintext_state[(hop_index - 1, destination_node, "PasskeyPrfWrappingKey")],
+                for wrapping_key in sorted_wrapping_keys:
+                    if secret_name in sealed_secrets_by_wrapping_key[wrapping_key]:
+                        propagation_terms.append(
+                            z3.And(
+                                ciphertext_state[(hop_index - 1, destination_node, wrapping_key)],
+                                plaintext_state[(hop_index - 1, destination_node, wrapping_key)],
+                            )
                         )
-                    )
                 for edge_item in incoming_edges:
                     source_leaf = manifest.leaves_by_identifier[edge_item.source_node]
                     edge_bits = shannon_bits[edge_item.asn1_contract_type]
@@ -498,10 +518,7 @@ def verify_hierarchical_black_box_topology(
     # Verify every node's ForbiddenSecret assertions in Z3 (`UNSAT` required for any forbidden reachability!)
     for node_identifier, leaf_node in manifest.leaves_by_identifier.items():
         for forbidden_secret in sorted(leaf_node.forbidden_secrets):
-            violation_solver = z3.Solver()
-            violation_solver.add(taint_solver.assertions())
-            violation_solver.add(plaintext_state[(maximum_hop_bound, node_identifier, forbidden_secret)])
-            if violation_solver.check() != z3.unsat:
+            if taint_solver.check(plaintext_state[(maximum_hop_bound, node_identifier, forbidden_secret)]) != z3.unsat:
                 raise ClosedContractViolationError(
                     f"Z3 Black-Box Information-Flow Violation: secret `{forbidden_secret}` can reach "
                     f"forbidden node `{node_identifier}` (reachable set: {secret_reachability.get(forbidden_secret)})!"

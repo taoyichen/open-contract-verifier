@@ -44,13 +44,13 @@
   <text x="28" y="1112" fill="#6FFFE9" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700">Verified Closed-Contract Wires (AST Shannon Bit Capacities)</text>
   <text x="36" y="1138" fill="#FFFFFF" font-family="monospace" font-size="13">R1_LegalRuleMlAndOverlayFeed --&gt; P2_PodMutualTlsAndHttp451Nginx : PerimeterCheckPacket (35.6 bits)</text>
   <text x="36" y="1162" fill="#FFFFFF" font-family="monospace" font-size="13">EXT_ExcludedCrawler_Anthropic &lt;--&gt; P2_PodMutualTlsAndHttp451Nginx : PerimeterCheckPacket (35.6 bits)</text>
-  <text x="36" y="1186" fill="#FFFFFF" font-family="monospace" font-size="13">P1_PodCsrAndRamTlsKeygen --&gt; EXT_ClientBrowser_PasskeyOrigin : PodPublicPkcs10CsrPacket (1056.0 bits)</text>
-  <text x="36" y="1210" fill="#FFFFFF" font-family="monospace" font-size="13">EXT_ClientBrowser_PasskeyOrigin --&gt; P1_PodCsrAndRamTlsKeygen : SignedCaFalseServerAuthLeafPacket (20.5 bits)</text>
-  <text x="36" y="1234" fill="#FFFFFF" font-family="monospace" font-size="13">P1_PodCsrAndRamTlsKeygen --&gt; P2_PodMutualTlsAndHttp451Nginx : SignedCaFalseServerAuthLeafPacket (20.5 bits)</text>
-  <text x="36" y="1258" fill="#FFFFFF" font-family="monospace" font-size="13">EXT_RunpodCloudApi --&gt; P4_ZeroPrivLeaseMonitorAndExitSync : PodContainerLaunchPacketClosed (60.5 bits)</text>
-  <text x="36" y="1282" fill="#FFFFFF" font-family="monospace" font-size="13">P4_ZeroPrivLeaseMonitorAndExitSync --&gt; T3_ComputeLeaseBroker_RamOnly : SinglePodLeaseReleaseWebhookClosed (6.0 bits)</text>
-  <text x="36" y="1306" fill="#FFFFFF" font-family="monospace" font-size="13">EXT_ClientBrowser_PasskeyOrigin &lt;--&gt; P3_DirectMtlsWorkloadSecretBroker : DirectMtlsWorkloadHydrationClosed (81920.0 bits)</text>
-  <text x="36" y="1330" fill="#FFFFFF" font-family="monospace" font-size="13">EXT_ClientBrowser_PasskeyOrigin &lt;--&gt; P2_PodMutualTlsAndHttp451Nginx : GlassBoxAgentRpcPacketClosed (131584.0 bits)</text>
+  <text x="36" y="1186" fill="#FFFFFF" font-family="monospace" font-size="13">EXT_ClientBrowser_MutualTlsUi &lt;--&gt; P2_PodMutualTlsAndHttp451Nginx : GlassBoxAgentRpcPacketClosed (131584.0 bits)</text>
+  <text x="36" y="1210" fill="#FFFFFF" font-family="monospace" font-size="13">V1_EncryptedSecretVaultDaemon &lt;--&gt; P3_DirectMtlsWorkloadSecretBroker : DirectMtlsWorkloadHydrationClosed (81920.0 bits)</text>
+  <text x="36" y="1234" fill="#FFFFFF" font-family="monospace" font-size="13">P1_PodCsrAndRamTlsKeygen --&gt; V2_ConstrainedPodLeafPkiDaemon : PodPublicPkcs10CsrPacket (1056.0 bits)</text>
+  <text x="36" y="1258" fill="#FFFFFF" font-family="monospace" font-size="13">V2_ConstrainedPodLeafPkiDaemon --&gt; P1_PodCsrAndRamTlsKeygen : SignedCaFalseServerAuthLeafPacket (20.5 bits)</text>
+  <text x="36" y="1282" fill="#FFFFFF" font-family="monospace" font-size="13">P1_PodCsrAndRamTlsKeygen --&gt; P2_PodMutualTlsAndHttp451Nginx : SignedCaFalseServerAuthLeafPacket (20.5 bits)</text>
+  <text x="36" y="1306" fill="#FFFFFF" font-family="monospace" font-size="13">EXT_RunpodCloudApi --&gt; P4_ZeroPrivLeaseMonitorAndExitSync : PodContainerLaunchPacketClosed (60.5 bits)</text>
+  <text x="36" y="1330" fill="#FFFFFF" font-family="monospace" font-size="13">P4_ZeroPrivLeaseMonitorAndExitSync --&gt; T3_ComputeLeaseBroker_RamOnly : SinglePodLeaseReleaseWebhookClosed (6.0 bits)</text>
   <text x="36" y="1354" fill="#FFFFFF" font-family="monospace" font-size="13">P7_WorkspaceSandbox_OpenTerminal &lt;--&gt; P3_DirectMtlsWorkloadSecretBroker : GlassBoxAgentRpcPacketClosed (131584.0 bits)</text>
   <text x="36" y="1378" fill="#FFFFFF" font-family="monospace" font-size="13">P8_DynamicMcpBus_Mcpo &lt;--&gt; P3_DirectMtlsWorkloadSecretBroker : GlassBoxAgentRpcPacketClosed (131584.0 bits)</text>
   <text x="36" y="1402" fill="#FFFFFF" font-family="monospace" font-size="13">P4_ZeroPrivLeaseMonitorAndExitSync --&gt; P3_DirectMtlsWorkloadSecretBroker : SlotControlSignalPacket (4.0 bits)</text>
