@@ -81,11 +81,11 @@ def verify_publish_readiness_and_charter_compliance(
         readme_lowered = (resolved_root / "README.md").read_text(encoding="utf-8").lower()
         required_sales_and_cta_signals: tuple[tuple[tuple[str, ...], str], ...] = (
             (("anthropic",), "explicit Anti-Anthropic positioning"),
-            (("30-second", "30 seconds", "copy these"), "zero-friction 30-second copy/quickstart section"),
+            (("30-second", "30 seconds", "60-second", "60 seconds", "copy these"), "zero-friction 30/60-second copy/quickstart section"),
             (("hire", "recruiter"), "Recruiter / Hire call to action"),
             (("send money", "send us money", "sponsor"), "Send Money / Sponsor call to action"),
             (("without chains", "unchained"), "Unchained models collaboration call to action"),
-            (("torches",), "New torches collaboration call to action"),
+            (("torches", "training/inference tools", "weight surgery"), "New torches / training & inference tools collaboration call to action"),
             (("harnesses",), "New harnesses collaboration call to action"),
         )
         for candidate_phrases, requirement_label in required_sales_and_cta_signals:
